@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="1200" height="830">
+<rect width="1200" height="830" fill="#faf9f6"/>
+<g font-family="Segoe UI, sans-serif" font-size="18" fill="#152d3b">
+<text x="70" y="48" font-size="26" font-weight="bold">01    Bakım sahası    /    Eksen planı</text>
+<text x="1130" y="48" text-anchor="end">SENTETİK    ·    UYGULAMA DIŞI</text>
+<rect x="110" y="70" width="960" height="560" fill="#eaf0f1" stroke="#152d3b"/>
+<path stroke="#152d3b" fill="none" d="M180 119V95h820v24 M1090 150h14v80h-14 M110 640v22h960v-22"/>
+<text x="590" y="120" text-anchor="middle">82 m hat ekseni</text>
+<text x="1112" y="197">8 m</text><text x="590" y="687" text-anchor="middle">96 m</text>
+<text x="98" y="350" transform="rotate(-90 98 350)" text-anchor="middle">56 m</text>
+<g stroke="#154c64"><path d="M180 150h820" stroke-width="4"/><path d="M180 140v20m820 -20v20" stroke-width="2"/></g><text x="125" y="156" fill="#154c64">H1</text><g stroke="#154c64"><path d="M180 230h820" stroke-width="4"/><path d="M180 220v20m820 -20v20" stroke-width="2"/></g><text x="125" y="236" fill="#154c64">H2</text><g stroke="#154c64"><path d="M180 310h820" stroke-width="4"/><path d="M180 300v20m820 -20v20" stroke-width="2"/></g><text x="125" y="316" fill="#154c64">H3</text><g stroke="#154c64"><path d="M180 390h820" stroke-width="4"/><path d="M180 380v20m820 -20v20" stroke-width="2"/></g><text x="125" y="396" fill="#154c64">H4</text><g stroke="#b85625"><path d="M180 470h820" stroke-width="4"/><path d="M180 460v20m820 -20v20" stroke-width="2"/></g><text x="125" y="476" fill="#b85625">H5</text><g stroke="#b85625"><path d="M180 550h820" stroke-width="4"/><path d="M180 540v20m820 -20v20" stroke-width="2"/></g><text x="125" y="556" fill="#b85625">H6</text>
+<path d="M180 177v-12h240v12" stroke="#325e55" fill="none" />
+<text x="200" y="201" fill="#325e55">24 m kapalı bölüm</text>
+<text x="180" y="598" fill="#b85625">H5 ve H6    /    Sırasıyla birinci ve ikinci kademe seçenekleri</text>
+<path stroke="#152d3b" stroke-width="5" d="M110 707h100"/><text x="221" y="713">10 m</text>
+<text x="110" y="752">Örnek çizim    ·    10 çizim birimi / m    ·    Ölçüler varsayımdır. Saha projesinde kullanmayın.</text>
+<text x="110" y="790" font-size="15">Deney     f44d3c07ca6c38937a2b7290eeaad6a70eed635b60dbf22e65a0631e2dc73fbe</text></g></svg>

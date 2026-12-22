@@ -1,50 +1,37 @@
-# Simulation Studio Pro 0.5.1
+# Simulation Studio Pro 0.6.0
 
-**P2 sağlamlaştırma sürümü** · 22 Aralık 2026 · [Kanıt ve açık kayıtlar](KABUL.md) · [Ana skill](simulation-studio-pro/SKILL.md) · [Taşınabilir paket](simulation-studio-pro.zip)
+**P3 ilk sentetik çalışma** · 22 Aralık 2026
 
-## Önce bir değişikliği izleyin
+[Canlı demoyu aç](https://obzeybek-web.github.io/simulation-studio-pro/) · [Çevrimdışı karşılaştırmayı indir](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.0/karsilastirma.html) · [4K karşılaştırma](Deney.mp4) · [Ölçekli örnek çizim](Deney/yerlesim.svg) · [Düzenlenebilir Blender sahnesi](Saha.blend)
 
-1. [Akış Laboratuvarı](Akis-Laboratuvari.html) dosyasını çift tıklayarak açın. İnternet gerekmez. 24. dakikada **B · Güney** için **Kaynak ekle** düğmesine basın.
-2. Zamanı 90. dakikaya taşıyın. Aynı 45 girişte tamamlanan işler 33'ten 40'a, kuyruk 7'den 0'a değişir. Beş iş hâlâ sistemdedir. Ortalama bekleme yalnız hizmete başlayanları kapsar.
-3. Geçmişe dönüp iki hattı durdurun. Yeni bir dal açılır. Geri alın veya dalı kaydedip yeniden yükleyin. Önceki 0.5.0 dal dosyaları da açılır. Kayıt yalnız seçili dalın yeniden oynatma bilgisini taşır.
-4. İki eşzamanlı 3B görev sahnesini açmak için aşağıdaki komutlarla ocak örneğini üretin. Araç gecikse de uygun ikame görevi karşılıyorsa hizmet açığı oluşmaz. ZIP'ten bu raporu yeniden üretme komutları aşağıdadır.
+## Önce 2028'e bakın
 
-## Neyi değiştirdiğinizde karar değişir?
+1. Karşılaştırmayı çift tıklayın. İnternet gerekmez. **2028** düğmesine basın. Solda dört hat, sağda beş hat görünür. Beşinci hat 2027’de sipariş edilmiştir.
+2. Sağdaki planı **Ekip aktarımı** olarak değiştirin. Ek hat yokken tek başına ekip aktarımı darboğazı çözmez. 2028'de ortak kesinti altında iki tarafta da 376 iş karşılanamaz.
+3. **D13** planına dönüp **2029**’u seçin. Ortak kesintiyi kapatıp açın. Bu değişiklik sağdaki açığı sıfırdan 10’a çıkarır. Yatırım sıralaması her iki koşula dayanır. Seçim kutusu yalnız ekrandaki koşulu değiştirir.
+4. **2030** düğmesi ikinci kademeyi gösterir. Üstten görünüm iki yerleşimi karşılaştırır. Oynat düğmesi beş yılı 10 saniyede geçirir. Dar ekranda sahneler alt alta gelir.
 
-**Analizler** sekmesinde yatırım grafiğini açın. İki deneyde değişen tek veri yıllık reel iskonto oranıdır. Her satırın belgeleri kendi sonuç kaydına bağlıdır.
+**Saat yazımı** · CSV ve `--kesim` alanında saat on için `10:00` veya başlangıçtan itibaren `600` dakika girin. Birimsiz `10.00` girdisini okuyucu ondalık dakika olarak yorumlar ve 10 dakika kabul eder. Metinlerdeki noktalı saatleri doğrudan bu alanlara kopyalamayın.
 
-| Deney | Seçim | Baz plana göre bugünkü maliyet tasarrufu | Aynı kararın belgeleri |
-|---|---|---:|---|
-| [%10 paneli](Akis-Laboratuvari.html) | 1. yıl yatırımı | 2.906,62 TL | [PDF](Belgeler/karar.pdf) · [Word](Belgeler/karar.docx) · [Excel](Belgeler/karar.xlsx) · [Sunum](Belgeler/karar.pptx) · [Kayıt](Belgeler/sonuc.json) |
-| [%20 paneli](Analiz-20.html) | 2. yıl yatırımı | 810,35 TL | [PDF](Belgeler-20/karar.pdf) · [Word](Belgeler-20/karar.docx) · [Excel](Belgeler-20/karar.xlsx) · [Sunum](Belgeler-20/karar.pptx) · [Kayıt](Belgeler-20/sonuc.json) |
+## Bu deneyi ne için kullanabilirsiniz?
 
-İkinci deneyde üçüncü yıl yatırımı sıradaki seçenektir. 2027 TL ile verilen tutarlar sentetiktir. Gerçek tesis kararı çıkarmayın. Ağ ve diğer 16 grafik kendi örneklerini kullanır. Excel B3 hücresini düzenlemek diğer dosyaları yenilemez. Birlikte değişmeleri için girdiyi düzenleyip paneli ve belgeleri yeniden üretin.
+**Yöntemi sınamak için kullanın. Saha yatırımı için karar vermeyin.** Hangi yatırımın ne zaman gerektiğini sınamak için gerekli veriler ve mevcut sınırlar [koşullu fizibilite notunda](FIZIBILITE.md). [Hesap kaydı](Deney/sonuc.json) ve [test defteri](KABUL.md) aynı deneyi belgeler.
 
-## Türkçe yorumlama
-
-ZIP'i yeni bir klasöre açın. PowerShell'i içteki `simulation-studio-pro` klasöründe başlatın. Çekirdek için Python 3.12 yeterlidir. Komutları tek giriş olan `lab.py` üzerinden çalıştırın. `$simulation-studio-pro` adı skill’i yükleyen istemcide geçerlidir. Kalıcı kurulum yapılmadı.
+[Skill paketini](simulation-studio-pro.zip) yeni bir klasöre açın. İçteki `simulation-studio-pro` dizininde Python 3.12 ile çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py kontrol
-python -B -X utf8 scripts/lab.py yorumla "Beklemeyi 1,5 saat azalt, bir ekip ekle ama C’yi başlatma."
-python -B -X utf8 scripts/lab.py yorumla "Beklemeyi yarıya indir, ekip ekleme"
-python -B -X utf8 scripts/lab.py butce --ornek rail --amac "B’Yİ 12 DAKİKA ERKENE AL VE GÖREVLERİ KARŞILAŞTIR"
-python -B -X utf8 scripts/lab.py kiyas --dosya examples/enerji.json --yerel-izin
-python -B -X utf8 scripts/lab.py dene --ornek ay --cikti ocak1
-python -B -X utf8 scripts/lab.py dogrula --kayit ocak1
+python -B -X utf8 scripts/lab.py yorumla "A’yı 1 500 dakika erkene al ve görevleri karşılaştır"
+python -B -X utf8 scripts/lab.py saha ornek1
+python -B -X utf8 scripts/lab.py saha-dogrula ornek1
 ```
 
-İlk yorumda beklemeyi 90 dakika azaltmak hedeflenir, bir ekip istenir ve C yasaklanır. İkinci yorumda kaynak ekleme yasaktır. Yorumlama yetki vermez. Çelişkili komutlar inceleme gerektirir. B varsayılandır. C için açık onay zorunludur. Doğrulamadan sonra `ocak1/rapor.html` açılabilir.
+İkinci komutta dakika ve hedef boş kalır, inceleme gerekir. Açık sayı için `1500 dakika` yazın. Son iki komut birbiriyle tutarlı üç dosya üretip kontrol eder. Deney dizinine başka dosya koymayın. Film ve Blender dosyası ek araçlarla bağımsız üretilir.
 
-**Süreleri açık yazın.** `1.000 dakika` incelemeye gider. Bin dakika için `1000 dakika`, bir dakika için `1 dakika` yazın. `1,5 saat` 90 dakikadır. Yapılandırılmış dosyalarda süreleri binlik ayraçsız tam dakika olarak girin.
+[Ana skill](simulation-studio-pro/SKILL.md) · [Veri sözlüğü ve tekrar üretim](simulation-studio-pro/references/saha.md) · [53 P3 kaydı](simulation-studio-pro/references/p3.csv) · [391 hedef](simulation-studio-pro/references/scope.csv)
 
-## Kendi deneyinizi hazırlarken
-
-- [İzinli sektör karşılaştırması, yerel panel ve çözücüler](simulation-studio-pro/references/yenilikler.md) · [20 alanın veri sözlüğü](simulation-studio-pro/references/sectors.md)
-- [Belge üretimi](simulation-studio-pro/references/publish.md) · [Tahmin](simulation-studio-pro/references/forecast.md) · [Optimizasyon](simulation-studio-pro/references/optimize.md)
-- [P2 izlenebilirliği](simulation-studio-pro/references/status.csv) · [391 özgün hedef](simulation-studio-pro/references/scope.csv)
-- Karar dosyaları verileri içerebilir. İzin olmadan paylaşmayın. Yeni bir ad kullanın. Bu depo 0.5.1 sürümünü içerir. Önceki sürümde “bekleme” yanlışlıkla ekip ekleme yasağı sayılabiliyordu.
+Hesaplama yerel olarak çalışır. Önceki 0.5.1 paketini ayrı tutun. Görev okuyucusu değiştiği için aynı geçerli verinin yeni koşusu farklı deney kimliği alabilir. Eski karar kaydını değiştirmeyin, kendi sürümünde açın. Demo sunucuda Python çalıştırmaz. Gerçek arşive erişim gerekmez.
 
 ## English summary
 
-Version 0.5.1 separates a request to add a team from a prohibition, checks conflicts before execution and compares paired synthetic inputs in 20 domains. The two investment examples use different discount rates. The offline dashboards and editable documents remain bound to their respective inputs.
+This release fixes ambiguous Turkish durations and introduces a synthetic five-year comparison. Open the offline page to compare investment timing and capacity. No operational or investment approval is implied.

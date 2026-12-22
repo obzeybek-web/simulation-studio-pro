@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "format": "local-1",
   "runtime": [
     "CPython 3.12.10 · standard library · PSF-2.0 · external",
@@ -39,8 +39,20 @@
       "sha256": "05df15ff4695a8d961b2e85b1a98d483e3088073bed0cce6cd6be101c393bfb3"
     },
     {
+      "file": "assets/site.html",
+      "sha256": "4f597e29652d434022159c5e9febcdce4ec8fbc8465dc5b4f8f7c455edc5a9fd"
+    },
+    {
       "file": "assets/three.min.js",
       "sha256": "83eb523def0bc560940f8988f911b04bb57b077514f56b55862789a9bb05c920"
+    },
+    {
+      "file": "assets/yard.js",
+      "sha256": "40d7d7bc8b84c3dfb8677984df245b08289a09165702311a18cd2485d15f4cc3"
+    },
+    {
+      "file": "examples/archive.json",
+      "sha256": "fa2a467d339a4202c023bd28526b92e0daa01daff92a8bb5f5ba9a765080abaf"
     },
     {
       "file": "examples/ay.json",
@@ -87,6 +99,10 @@
       "sha256": "7690c0b1c4f1682eb67af0eb6239ef801c2d7875c052825574d2de4a91b9090f"
     },
     {
+      "file": "examples/site.json",
+      "sha256": "9cdf803bce9e76c3ac3e796cc8908f5640dee2114593386cde77606e3ee2d0bf"
+    },
+    {
       "file": "references/evidence.csv",
       "sha256": "a41604d4ca6dce2f67caae818d19be3f138fc744d6b2d1ea13e324ca55b9a192"
     },
@@ -111,12 +127,20 @@
       "sha256": "d84ddb9743a6056502e6804f9bd83462bfa6ef1bfa6540ec1c47e78cf7955d47"
     },
     {
+      "file": "references/p3.csv",
+      "sha256": "5ad39043cb41e7daceb695e56d01d75f70894de8071cd5ee9da3f34129429bf1"
+    },
+    {
       "file": "references/plots.md",
       "sha256": "aa8c6d5017f335374431636d80c280d49d1e739e6d7455067184fdb57fb2cca4"
     },
     {
       "file": "references/publish.md",
       "sha256": "cbc93e376de3c2f391f9171807206d6ab0040647d96903bbd33395e9cf546149"
+    },
+    {
+      "file": "references/saha.md",
+      "sha256": "687167daf4e38838afdb8368c5548a214ee21eda3497dd2d6ca756b76b8c5f5e"
     },
     {
       "file": "references/scope.csv",
@@ -132,15 +156,27 @@
     },
     {
       "file": "references/yenilikler.md",
-      "sha256": "bcce057d9ea0b75b63d240d633e2f894105d20ab95dec14d42b1af6ed413504d"
+      "sha256": "b7badca8998c22c6af84949ce62c6cc23fb1d6d294eb988cb8046a637fccb408"
+    },
+    {
+      "file": "scripts/blender_site.py",
+      "sha256": "36abf5b2329c8f880b46806328d16f62046f39b3da2f3db35f13a6235e3084a8"
+    },
+    {
+      "file": "scripts/capture_site.js",
+      "sha256": "b9b90e12754c2a3c2d72590bdbaaa8f616108f4aba64a9bb4e19bd028f140115"
     },
     {
       "file": "scripts/catalog.py",
-      "sha256": "1bc0013f40b98bbe7a7bcf03532e5ee080b68673f5c405de414f280be8537992"
+      "sha256": "c368650290c907ef9439d398f29b79bd147cd97f0dc677cfaf46e8ecf2ea3b2b"
     },
     {
       "file": "scripts/comparison.py",
       "sha256": "3fa75d8c216653448afe96ea9fdde434c7a14a06743e7f39feba5264fa609f28"
+    },
+    {
+      "file": "scripts/encode_site.py",
+      "sha256": "cf7a9b32729b1f5525477967b9d2738622dbfdf3c781970c91b67ee045ba15d8"
     },
     {
       "file": "scripts/engine.py",
@@ -156,7 +192,7 @@
     },
     {
       "file": "scripts/lab.py",
-      "sha256": "70124b237ba03f3ed06dfff52710313257226cebc325ccfd85c93261f8d6f808"
+      "sha256": "d6d0267180a6e08eb7fa543dcb21046ebc5de947b01e2a49d33bc472768ca3f6"
     },
     {
       "file": "scripts/operations.py",
@@ -176,15 +212,23 @@
     },
     {
       "file": "scripts/reader.py",
-      "sha256": "96127e5fc19e519cc60f8586c35e81af2ff2cf001f7866a4180786c353a675a1"
+      "sha256": "1dde2b15734fa2c8713c54f010dacb598831c38ac51e57bd02fd7d06507c0cb1"
+    },
+    {
+      "file": "scripts/reliability.py",
+      "sha256": "0123577a805c4209583d6e632ae7b7e6802cd9b74d89032005ea655cf88a9841"
     },
     {
       "file": "scripts/routing.py",
-      "sha256": "bdaa6ba82b6231b5431e0f1ec016c28d9b0905d0abd8151dfefa5f14b1af3935"
+      "sha256": "e8566f086d20b8846cc7757a943611f14b1bcb08c1a5272af5cbd75a1b48737f"
     },
     {
       "file": "scripts/sectors.py",
       "sha256": "5c0c9183ed91bcd2d61ca055572284f7871920a347d49404982943728709eb22"
+    },
+    {
+      "file": "scripts/site_plan.py",
+      "sha256": "f204090d1d7ed028fea3b9d22ca6cc3b9192319439aacbe9ce64919cba0a35c5"
     },
     {
       "file": "scripts/solvers.py",
@@ -195,12 +239,16 @@
       "sha256": "c503fcd6212cb58245b72bb7012571ae90df5533a1e8a6e74d5187cae58a145c"
     },
     {
+      "file": "scripts/study.py",
+      "sha256": "b681d1c8baa3af53722ae2a17855eec41d3ce80c72c3918c98e3133ba43fbc3b"
+    },
+    {
       "file": "scripts/turkce.py",
-      "sha256": "c92ce9f15b8e5ee346077f93b7c559b9781ad41df7080bf9aab1e3174dec4582"
+      "sha256": "077d62ed2d507226d23b5eb457cd5f82302c5bd86f26eea5af48cb6fd7c082ad"
     },
     {
       "file": "SKILL.md",
-      "sha256": "f9e85fa158eab4f395468d2aa09ee1fd5666a158d9baa6271159cef442137a55"
+      "sha256": "dbe79776fe8ce5513ac569e4d02951f2fbd049d4a0604e25c8fddfdd508fe825"
     },
     {
       "file": "tests/test_acceptance.py",
@@ -243,6 +291,10 @@
       "sha256": "3b05f37c8ab6d65f896c166f15b65ad9c4eb457911ef39be5a84a4072129f699"
     },
     {
+      "file": "tests/test_notation.py",
+      "sha256": "9ee7dc64530072b2aba0f8c09abf853e5ebc93cd630f711578c80d3a2c577245"
+    },
+    {
       "file": "tests/test_optimize.py",
       "sha256": "bc70c8797dc248c7043ca86e5759336a26bbd2e07c2eaeed16163acbc31d33ba"
     },
@@ -255,8 +307,16 @@
       "sha256": "73e2108044a09dbc8af407154a4971f4b3c8a89e3770bd2382b5c1cea2e3af3d"
     },
     {
+      "file": "tests/test_reliability.py",
+      "sha256": "998e429f48c8990132ac3bf495ab14fa386e872fd2bdc247b7c4236b4f90c64a"
+    },
+    {
       "file": "tests/test_sectors.py",
       "sha256": "e6c7f64f0a4f8f45eea80a358f43385909b2c0bb3b292f131e0c65d8c36caf0b"
+    },
+    {
+      "file": "tests/test_site.py",
+      "sha256": "94ed7e05c668d2bf426397bf91a64b5fc9ea47728da47c9e708b8ae7fed4c30e"
     },
     {
       "file": "tests/test_solvers.py",
@@ -275,7 +335,7 @@
       "sha256": "8cc4d8cdb4931cb856843d4d1ca782372f3ba8e5ea4f5c3766175ead6bbb05a6"
     }
   ],
-  "task_engine": "0.3.0",
+  "task_engine": "0.3.0 + 0.6.0 input validation",
   "investment_engine": "0.4.0",
   "reporting_optional": {
     "reportlab": "4.4.9",
@@ -289,5 +349,14 @@
   "solvers_optional": {
     "ortools": "9.15.6755",
     "highspy": "1.16.1"
+  },
+  "p3": {
+    "data": "synthetic only",
+    "render_optional": [
+      "Blender 5.3.1",
+      "Chrome 159",
+      "Node.js with playwright-core 1.66.0"
+    ],
+    "external_data": false
   }
 }

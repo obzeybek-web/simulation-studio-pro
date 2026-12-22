@@ -1,0 +1,76 @@
+{
+  "sema": "saha-1",
+  "kaynak": "sentetik",
+  "baslangic": "2027-01-01",
+  "fiyat_yili": 2027,
+  "para": "TL",
+  "iskonto_bp": 1000,
+  "filo": {
+    "L1": 24,
+    "L2": 26,
+    "L3": 18,
+    "L4": 12,
+    "L5": 20,
+    "D1": 12
+  },
+  "toplam": 112,
+  "gorev": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "bakim": [
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "ariza": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "butce": [
+    85000,
+    85000,
+    85000,
+    85000,
+    85000
+  ],
+  "kaynaklar": {
+    "hat": 8,
+    "diger_hat": 13,
+    "torna": 14,
+    "yikama": 14,
+    "kopru": 13,
+    "manevra": 13,
+    "vardiya": 15,
+    "ekip": 8,
+    "ambar": 16,
+    "parca": 14,
+    "bakim": 15,
+    "ariza": 15,
+    "sure": 14,
+    "serbest": 13,
+    "transfer": 15
+  },
+  "sinir": 12,
+  "ortak_gun": 10,
+  "devre": 1,
+  "kademe": [
+    54000,
+    72000
+  ],
+  "ekip_gider": 5400,
+  "isletme": 25000,
+  "bakim_gider": 9000,
+  "kademe_gider": 2600,
+  "durus": 1200,
+  "kayip": 140,
+  "kalinti_yuzde": 15
+}

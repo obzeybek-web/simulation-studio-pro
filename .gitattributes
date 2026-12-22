@@ -5,5 +5,9 @@
 *.xlsx binary
 *.pptx binary
 *.zip binary
+*.blend binary
+*.mp4 binary
+Deney/** -text
+docs/index.html -text
 # Preserve the exact bytes listed in references/lock.json, including mixed line endings.
 simulation-studio-pro/** -text

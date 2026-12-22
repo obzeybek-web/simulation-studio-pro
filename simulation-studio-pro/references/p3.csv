@@ -1,0 +1,54 @@
+﻿Anahtar;İstek;Paket;Durum;Kanıt veya sınır;Kabul için gereken
+SSP-30;Güvenilirlik ve bakım simülasyonu;R3;Sentetik;reliability.py, test_reliability.py;Tam olay ve maruziyet geçmişi, dış dönem, uzman incelemesi
+SSP-31;Arıza olasılığı ve yaşam döngüsü modellemesi;R3;Sentetik;reliability.py, test_reliability.py;Tam olay ve maruziyet geçmişi, dış dönem, uzman incelemesi
+SSP-211;Öngörücü bakım;R3;Açık;Gözlenen olaylar tahmin değildir;Gelecekte ölçülen fayda ve hata eşiği
+SSP-279;RAMS ve ECM;R3;Kısmi;reliability.py, test_reliability.py;Emniyet, mevzuat ve ECM için doğrulanmış yerel kaynak ve yetki
+SSP-268;Fizibilite ve yatırım raporu;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
+SSP-299;İlk kapsamlı saha;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-301;Kapsamlı uygulama;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-303;Filo anlık kaydı;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-305;Tip ve adet alanı;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-307;Filo grubu 1;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-308;Filo grubu 2;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-309;Filo grubu 3;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-310;Filo grubu 4;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-311;Filo grubu 5;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-312;Filo grubu 6;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-313;Filo toplamının uzlaşması;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-315;Kaynak envanteri;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-317;Ana araç bakım hatları;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-318;Diğer araç bakım hatları;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-319;Tekerlek işleme;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-320;Yıkama;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-321;Döner köprü;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-322;Manevra;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-323;Vardiya;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-324;Ekip ve yetki;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-325;Ambar;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-326;Kritik parça;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-327;Bakım türü;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-328;Arıza geçmişi;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-329;Bakım süresi;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-330;Kontrol ve serbest bırakma;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-331;Diğer işyerleri ve transfer;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-333;Gerçek kapasite;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-335;Yatırım sorusu;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
+SSP-337;Beş yıllık yatırım ve karşılaştırma;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
+SSP-61;Fotogerçekçi modelleme;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
+SSP-63;Gerçekçi metal, beton, cam ve diğer yüzeyler;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
+SSP-65;HDRI çevresel aydınlatma;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-66;Yansıma, kırılma ve atmosfer efektleri;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
+SSP-67;Gece-gündüz döngüsü;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-68;Hava koşulları;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-81;Sinematik kamera;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
+SSP-82;Drone kamerası;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
+SSP-83;Birinci ve üçüncü şahıs görünümü;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-87;Otomatik kamera hareketleri;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
+SSP-88;Akıllı sahne geçişleri;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
+SSP-89;Otomatik animasyon senaryosu oluşturma;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
+SSP-90;Profesyonel renk yönetimi;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
+SSP-91;4K ve gerektiğinde daha yüksek çözünürlüklü video üretimi;V3;Sentetik;capture_site.js, encode_site.py;3840 × 2160 örnek, üst çözünürlük ve farklı donanım açık
+SSP-262;Blender proje dosyası;V3;Sentetik;blender_site.py;Temsili varlık, yerinde ölçüm ve varlık doğrulaması
+SSP-263;Sinematik animasyon;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
+SSP-264;MP4 video;V3;Sentetik;capture_site.js, encode_site.py;3840 × 2160 örnek, üst çözünürlük ve farklı donanım açık
+SSP-265;Teknik çizimler;V3;Sentetik;study.py eksen çizimi;Onaylı teknik proje ve saha ölçüsü

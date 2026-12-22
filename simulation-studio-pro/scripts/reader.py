@@ -24,11 +24,17 @@ def folded(s):
     return s.replace("İ", "i").replace("I", "ı").lower().strip()
 
 
+# Durations have no thousands convention. A separated group of digits
+# must never be matched as a second, independent time. Currency has its own grammar.
+AMBIGUOUS_GROUP = re.compile(r"\d[.,]\d{3}(?!\d)|\d(?:[\s'‘’ʼ‛]+|[.,]\s+|\s+[.,])\d")
+
+
 def minutes(s):
     if type(s) is int:
         return s
     check(isinstance(s, str), "SÜRE · Tam dakika veya 1,5 saat bekleniyor.")
     v = folded(s)
+    check(not AMBIGUOUS_GROUP.search(v), "SÜRE · Süreyi binlik ayırıcı olmadan yazın.")
     if re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", v):
         h, m = v.split(":")
         return int(h)*60+int(m)

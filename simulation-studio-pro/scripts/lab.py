@@ -6,7 +6,7 @@ import sys
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.5.1"
+VERSION = "0.6.0"
 
 
 def read(path):
@@ -94,7 +94,7 @@ def task(args):
     import studio
     from comparison import local_path
     items = []
-    singles = {"--saniye","--mod","--amac","--yerel-izin","--kapsamli-onay","--dosya"}
+    singles = {"--kesim","--saniye","--mod","--amac","--yerel-izin","--kapsamli-onay","--dosya"}
     seen = {}
     # argparse accepts long option abbreviations. Refuse these at the new boundary.
     names = set(("--dosya --ornek --yerel-izin --amac --baslangic --kesim --alan --aralik "
@@ -108,7 +108,7 @@ def task(args):
             if name in singles:
                 require(name not in seen, "Tek seçenek gerekli.")
                 seen[name] = len(items)
-            if sep and name in ("--saniye","--mod","--amac","--dosya"):
+            if sep and name in ("--kesim","--saniye","--mod","--amac","--dosya"):
                 require(value and not value.startswith("--"),"Geçersiz değer.")
                 items.extend((name,value))
                 continue
@@ -119,12 +119,15 @@ def task(args):
         ix=seen[key]+1
         require(ix < len(items) and not items[ix].startswith("--"), "Değer gerekli.")
         return items[ix]
-    from turkce import AMBIGUOUS_GROUP
+    from reader import AMBIGUOUS_GROUP
     for i, token in enumerate(items):
         if token in ("--hazir", "--aralik", "--saniye"):
             start = i + (2 if token == "--hazir" else 1)
             for raw in items[start:start + (1 if token == "--saniye" else 2)]:
                 require(not AMBIGUOUS_GROUP.search(raw), "Belirsiz süre. Binlik ayırıcı kullanmayın.")
+    if "--kesim" in seen:
+        from reader import minutes
+        minutes(param("--kesim",""))
     goal = param("--amac","").strip()
     mode = param("--mod","B")
     if "--dosya" in seen:
@@ -189,7 +192,10 @@ def main(args):
     if len(args)>=2 and args[0]=="panel":
         return build(Path(args[1]),args[2:])
     if not args:
-        return {"surum":VERSION,"komutlar":["panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+        return {"surum":VERSION,"komutlar":["saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+    if args[0] in ("saha", "saha-dogrula"):
+        from study import run
+        return run(args[1:], verify=args[0]=="saha-dogrula")
     if args[0]=="kiyas":
         from comparison import sector_comparison
         return sector_comparison(args[1:])

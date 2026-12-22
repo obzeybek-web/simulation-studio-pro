@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 from reader import check, folded, minutes
+from routing import split_number
 
 
 # Ondalık ayırıcılar cümlecik sonu değildir.
@@ -29,12 +30,8 @@ WAIT = re.compile(
 WITHOUT = re.compile(rf"{RESOURCE} (?:eklemeden|olmadan) ")
 
 
-# An exact group of three can be a thousands separator or a fraction.
-AMBIGUOUS_GROUP = re.compile(r"\d[.,]\d{3}(?!\d)")
-
-
 def _duration(key):
-    if AMBIGUOUS_GROUP.search(key):
+    if split_number(key):
         return None, True
     matches = DURATION.findall(key)
     if not matches:

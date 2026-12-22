@@ -1,0 +1,51 @@
+{
+  "sema": "arsiv-1",
+  "veri": "sentetik",
+  "kesim_saat": 20,
+  "kontrol_saat": 32,
+  "arsiv": [
+    {
+      "id": "E1", "bas_saat": 0, "son_saat": 20, "kayit_saat": 20, "hizmet_saat": 12,
+      "olaylar": [
+        {
+          "id": "A1", "tur": "ariza", "saat": 4, "kayit_saat": 5, "teyit_saat": 6,
+          "is_emri": {"id": "I1", "bas_saat": 6, "son_saat": 8, "kayit_saat": 8}
+        },
+        {
+          "id": "A2", "tur": "ariza", "saat": 14, "kayit_saat": 15, "teyit_saat": 15,
+          "is_emri": {"id": "I2", "bas_saat": 16, "son_saat": 18, "kayit_saat": 19}
+        }
+      ]
+    },
+    {
+      "id": "E2", "bas_saat": 2, "son_saat": 14, "kayit_saat": 14, "hizmet_saat": 10,
+      "olaylar": [
+        {
+          "id": "A3", "tur": "ariza", "saat": 8, "kayit_saat": 8, "teyit_saat": 8,
+          "is_emri": {"id": "I3", "bas_saat": 8, "son_saat": 10, "kayit_saat": 10}
+        }
+      ]
+    },
+    {
+      "id": "E3", "bas_saat": 4, "son_saat": 10, "kayit_saat": 10, "hizmet_saat": 6,
+      "olaylar": [
+        {"id": "B1", "tur": "bildirim", "saat": 5, "kayit_saat": 7}
+      ]
+    },
+    {
+      "id": "E4", "bas_saat": 8, "son_saat": 20, "kayit_saat": 20, "hizmet_saat": 12,
+      "olaylar": []
+    }
+  ],
+  "dis_donem": [
+    {
+      "id": "E5", "bas_saat": 20, "son_saat": 32, "kayit_saat": 32, "hizmet_saat": 10,
+      "olaylar": [
+        {
+          "id": "A4", "tur": "ariza", "saat": 26, "kayit_saat": 26, "teyit_saat": 26,
+          "is_emri": {"id": "I4", "bas_saat": 26, "son_saat": 28, "kayit_saat": 29}
+        }
+      ]
+    }
+  ]
+}

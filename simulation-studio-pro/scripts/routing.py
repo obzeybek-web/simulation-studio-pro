@@ -1,7 +1,7 @@
 """Yerel, denetlenebilir yönlendirme. Hiçbir giriş komut veya izin üretmez."""
 from pathlib import Path
 import re
-from reader import folded, minutes, check
+from reader import AMBIGUOUS_GROUP, folded, minutes, check
 
 GUIDE = Path(__file__).resolve().parents[1]/"references"/"guide.md"
 def catalogue():
@@ -23,11 +23,19 @@ def route(prompt):
     return dict(code=None, boundary="Soru için amaç ve uygunluk kuralını netleştir.",automatic=False)
 
 
+def split_number(text):
+    """Avoid extracting the last group of a broken numeral as a duration."""
+    return bool(AMBIGUOUS_GROUP.search(text)
+                or re.search(r"\d(?![.,]\d)[\W_]+\d", text))
+
+
 def intent(prompt):
     """Sınırlı, açık ifadeler. Belirsizliği model kararıyla tamamlama."""
     key=folded(prompt)
     stop=bool(re.search(r"\b(?:ekleme|eklemeyin|artırma|arttırma|olmadan)\b",key))
     result=dict(no_add=stop, explicit_permission=False, shift=None, target=None)
+    if split_number(key):
+        return dict(result, review=True)
     negative=bool(re.search(r"\b(?:alma(?:yın|yınız)?|değiştirme(?:yin|yiniz)?|çekme(?:yin|yiniz)?|getirme(?:yin|yiniz)?|kısaltma(?:yın|yınız)?|yapma(?:yın|yınız)?|istemiyorum)\b",key))
     pattern=r"(?<![\w.,+\-])(\d+(?:[.,]\d+)?)\s*(dakika|dk|saat|sa)\s+(?:daha\s+)?(?:erken\w*|öne\b)"
     values=list(re.finditer(pattern,key))

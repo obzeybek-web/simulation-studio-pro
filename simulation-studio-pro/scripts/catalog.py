@@ -5,7 +5,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent
 DOSYALAR = {
     "operations.py": "e21e80375b089a814e3d7b5a4f4afda4adf06b4fc944b4afb758c7d2ef7b32d2",
-    "reader.py": "96127e5fc19e519cc60f8586c35e81af2ff2cf001f7866a4180786c353a675a1",
+    "reader.py": "1dde2b15734fa2c8713c54f010dacb598831c38ac51e57bd02fd7d06507c0cb1",
 }
 KIMLIK = {"kimlik": "operations.queue", "surum": "0.3.0", "sema": "queue-1", "birim": "dk"}
 ESIK = 0
@@ -80,7 +80,8 @@ def katalog():
                 haklar="Yerel proje içi. Dış dağıtım yok.",
                 bagimliliklar=["Python 3.12 standart kitaplığı", "reader.py"],
                 sha256=DOSYALAR.copy(),
-                kabul=dict(kapsam="Yerel P1 0.3.0, bağımsız Q3 (200 kuyruk, 3136 iz) ve T15a. Tutanak atıfları.",
+                kabul=dict(kapsam="P1 atıfları önceki bağımlılığa aittir. 0.6.0 okuyucusuyla yalnız sekiz yerleşik durum yeniden sınanır.",
+                           onceki_okuyucu_sha256="96127e5fc19e519cc60f8586c35e81af2ff2cf001f7866a4180786c353a675a1",
                            q3_on_muhur_sha256="39345de1235db00aca829843a45f8f174704720c15e3c6aac85efe333a771b31",
                            t15a_sha256="7fdd9aaad9469237a7a59a8a1e31f68274192b6f4d7b26c4c2abd992d660215d"),
                 dis_kayit="Karantina. Kayıt eklenemez.", aktarim=teyit)

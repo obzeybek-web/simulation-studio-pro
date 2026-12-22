@@ -1,0 +1,3350 @@
+{
+  "sema": "p3-1",
+  "surum": "0.6.0",
+  "girdi": {
+    "sema": "saha-1",
+    "kaynak": "sentetik",
+    "baslangic": "2027-01-01",
+    "fiyat_yili": 2027,
+    "para": "TL",
+    "iskonto_bp": 1000,
+    "filo": {
+      "L1": 24,
+      "L2": 26,
+      "L3": 18,
+      "L4": 12,
+      "L5": 20,
+      "D1": 12
+    },
+    "toplam": 112,
+    "gorev": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "bakim": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "ariza": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "butce": [
+      85000,
+      85000,
+      85000,
+      85000,
+      85000
+    ],
+    "kaynaklar": {
+      "hat": 8,
+      "diger_hat": 13,
+      "torna": 14,
+      "yikama": 14,
+      "kopru": 13,
+      "manevra": 13,
+      "vardiya": 15,
+      "ekip": 8,
+      "ambar": 16,
+      "parca": 14,
+      "bakim": 15,
+      "ariza": 15,
+      "sure": 14,
+      "serbest": 13,
+      "transfer": 15
+    },
+    "sinir": 12,
+    "ortak_gun": 10,
+    "devre": 1,
+    "kademe": [
+      54000,
+      72000
+    ],
+    "ekip_gider": 5400,
+    "isletme": 25000,
+    "bakim_gider": 9000,
+    "kademe_gider": 2600,
+    "durus": 1200,
+    "kayip": 140,
+    "kalinti_yuzde": 15
+  },
+  "arsiv_sha": "e68d6719121706f7c10e3e6bb34b3ed5d4874924073dcc41af444ae43d714c1c",
+  "guvenilirlik": {
+    "veri": "sentetik",
+    "saha_onayi": false,
+    "maruziyet_saat": 40,
+    "durus_saat": 10,
+    "onarim_saat": 6,
+    "ariza": 3,
+    "bildirim": 1,
+    "bas_saat": 0,
+    "son_saat": 20,
+    "ekipman": 4,
+    "ekipman_detay": [
+      {
+        "id": "E1",
+        "maruziyet_saat": 12,
+        "durus_saat": 8,
+        "onarim_saat": 4,
+        "ariza": 2,
+        "bildirim": 0,
+        "ilk_takip_saat": 4
+      },
+      {
+        "id": "E2",
+        "maruziyet_saat": 10,
+        "durus_saat": 2,
+        "onarim_saat": 2,
+        "ariza": 1,
+        "bildirim": 0,
+        "ilk_takip_saat": 6
+      },
+      {
+        "id": "E3",
+        "maruziyet_saat": 6,
+        "durus_saat": 0,
+        "onarim_saat": 0,
+        "ariza": 0,
+        "bildirim": 1,
+        "ilk_takip_saat": 6
+      },
+      {
+        "id": "E4",
+        "maruziyet_saat": 12,
+        "durus_saat": 0,
+        "onarim_saat": 0,
+        "ariza": 0,
+        "bildirim": 0,
+        "ilk_takip_saat": 12
+      }
+    ],
+    "sansur": 2,
+    "tekrar": 1,
+    "ariza_1000_saat": 75.0,
+    "mttr_saat": 2.0,
+    "kullanilabilirlik": 0.8,
+    "yasam": [
+      {
+        "saat": 4,
+        "risk": 4,
+        "ariza": 1,
+        "sansur": 0,
+        "sagkalim": 0.75
+      },
+      {
+        "saat": 6,
+        "risk": 3,
+        "ariza": 1,
+        "sansur": 1,
+        "sagkalim": 0.5
+      },
+      {
+        "saat": 12,
+        "risk": 1,
+        "ariza": 0,
+        "sansur": 1,
+        "sagkalim": 0.5
+      }
+    ],
+    "dis_donem": {
+      "maruziyet_saat": 10,
+      "durus_saat": 2,
+      "onarim_saat": 2,
+      "ariza": 1,
+      "bildirim": 0,
+      "bas_saat": 20,
+      "son_saat": 32,
+      "ekipman": 1,
+      "ekipman_detay": [
+        {
+          "id": "E5",
+          "maruziyet_saat": 10,
+          "durus_saat": 2,
+          "onarim_saat": 2,
+          "ariza": 1,
+          "bildirim": 0,
+          "ilk_takip_saat": 6
+        }
+      ],
+      "sansur": 0,
+      "tekrar": 0,
+      "ariza_1000_saat": 100.0,
+      "mttr_saat": 2.0,
+      "kullanilabilirlik": 0.8333333333333334,
+      "yasam": [
+        {
+          "saat": 6,
+          "risk": 1,
+          "ariza": 1,
+          "sansur": 0,
+          "sagkalim": 0.0
+        }
+      ]
+    },
+    "fark_1000_saat": 25.0,
+    "sinir": "Yalnız gözlenen sentetik dönemler. Tahmin ve uygunluk değerlendirmesi yapılmadı."
+  },
+  "karar": {
+    "planlar": {
+      "Y": {
+        "kod": "Y",
+        "dagitim": false,
+        "siparis": [],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13690000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 18800000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1460,
+            "ortak": 1470,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 20510000,
+            "kalinti_kr": 0,
+            "net_kr": 23910000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 48165770
+      },
+      "Y1": {
+        "kod": "Y1",
+        "dagitim": false,
+        "siparis": [
+          1
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8974000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13950000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19060000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1460,
+            "ortak": 1470,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 20510000,
+            "kalinti_kr": 810000,
+            "net_kr": 23360000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 53911238
+      },
+      "Y2": {
+        "kod": "Y2",
+        "dagitim": false,
+        "siparis": [
+          2
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14070000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19060000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1460,
+            "ortak": 1470,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 20510000,
+            "kalinti_kr": 810000,
+            "net_kr": 23360000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 53196437
+      },
+      "Y3": {
+        "kod": "Y3",
+        "dagitim": false,
+        "siparis": [
+          3
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13690000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19180000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1460,
+            "ortak": 1470,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 20510000,
+            "kalinti_kr": 810000,
+            "net_kr": 23360000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 52546618
+      },
+      "Y4": {
+        "kod": "Y4",
+        "dagitim": false,
+        "siparis": [
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13690000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 18800000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1460,
+            "ortak": 1470,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 20510000,
+            "kalinti_kr": 810000,
+            "net_kr": 23480000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 51955874
+      },
+      "Y12": {
+        "kod": "Y12",
+        "dagitim": false,
+        "siparis": [
+          1,
+          2
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8974000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4110000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9100000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 1890000,
+            "net_kr": 12320000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 39405970
+      },
+      "Y13": {
+        "kod": "Y13",
+        "dagitim": false,
+        "siparis": [
+          1,
+          3
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8974000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13950000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9220000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 1890000,
+            "net_kr": 12320000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 46285827
+      },
+      "Y14": {
+        "kod": "Y14",
+        "dagitim": false,
+        "siparis": [
+          1,
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8974000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13950000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19060000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 1890000,
+            "net_kr": 12440000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 52540244
+      },
+      "Y23": {
+        "kod": "Y23",
+        "dagitim": false,
+        "siparis": [
+          2,
+          3
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14070000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9220000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 1890000,
+            "net_kr": 12320000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 45571027
+      },
+      "Y24": {
+        "kod": "Y24",
+        "dagitim": false,
+        "siparis": [
+          2,
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14070000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19060000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 1890000,
+            "net_kr": 12440000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 51825443
+      },
+      "Y34": {
+        "kod": "Y34",
+        "dagitim": false,
+        "siparis": [
+          3,
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3400000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 8594000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 25000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 13690000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 27600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19180000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30200,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 1890000,
+            "net_kr": 12440000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 51175624
+      },
+      "D": {
+        "kod": "D",
+        "dagitim": true,
+        "siparis": [],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14230000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19340000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 1460,
+            "ortak": 1470,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 20510000,
+            "kalinti_kr": 0,
+            "net_kr": 24450000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 50212795
+      },
+      "D1": {
+        "kod": "D1",
+        "dagitim": true,
+        "siparis": [
+          1
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4320000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4270000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9380000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 810000,
+            "net_kr": 13680000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 30661050
+      },
+      "D2": {
+        "kod": "D2",
+        "dagitim": true,
+        "siparis": [
+          2
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4390000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9380000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 810000,
+            "net_kr": 13680000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 34238811
+      },
+      "D3": {
+        "kod": "D3",
+        "dagitim": true,
+        "siparis": [
+          3
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14230000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9500000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 810000,
+            "net_kr": 13680000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 41267430
+      },
+      "D4": {
+        "kod": "D4",
+        "dagitim": true,
+        "siparis": [
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14230000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 1095,
+            "ortak": 1105,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 15400000,
+            "kalinti_kr": 0,
+            "net_kr": 19340000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 810000,
+            "net_kr": 13800000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 47657083
+      },
+      "D12": {
+        "kod": "D12",
+        "dagitim": true,
+        "siparis": [
+          1,
+          2
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4320000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4580000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4460000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 70000,
+            "kalinti_kr": 1890000,
+            "net_kr": 2640000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          }
+        ],
+        "uygun": true,
+        "npv_kr": 27224015
+      },
+      "D13": {
+        "kod": "D13",
+        "dagitim": true,
+        "siparis": [
+          1,
+          3
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4320000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4270000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4580000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 70000,
+            "kalinti_kr": 1890000,
+            "net_kr": 2640000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          }
+        ],
+        "uygun": true,
+        "npv_kr": 26478027
+      },
+      "D14": {
+        "kod": "D14",
+        "dagitim": true,
+        "siparis": [
+          1,
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4320000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4270000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9380000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 1890000,
+            "net_kr": 2760000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 29290056
+      },
+      "D23": {
+        "kod": "D23",
+        "dagitim": true,
+        "siparis": [
+          2,
+          3
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4390000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 4580000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 70000,
+            "kalinti_kr": 1890000,
+            "net_kr": 2640000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 30055789
+      },
+      "D24": {
+        "kod": "D24",
+        "dagitim": true,
+        "siparis": [
+          2,
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 0,
+            "net_kr": 4390000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9380000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 1890000,
+            "net_kr": 2760000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 32867817
+      },
+      "D34": {
+        "kod": "D34",
+        "dagitim": true,
+        "siparis": [
+          3,
+          4
+        ],
+        "yillar": [
+          {
+            "yil": 2027,
+            "gun": 365,
+            "loko": 106,
+            "diger": 12,
+            "talep": 7,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 0,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 0,
+            "kalinti_kr": 0,
+            "net_kr": 3940000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          },
+          {
+            "yil": 2028,
+            "gun": 366,
+            "loko": 112,
+            "diger": 12,
+            "talep": 9,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 366,
+            "ortak": 376,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 5194000,
+            "kalinti_kr": 0,
+            "net_kr": 9134000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2029,
+            "gun": 365,
+            "loko": 118,
+            "diger": 12,
+            "talep": 10,
+            "kapasite": 8,
+            "dar": [
+              "hat"
+            ],
+            "kademe": 0,
+            "yatirim": 54000,
+            "butce": 85000,
+            "normal": 730,
+            "ortak": 740,
+            "isletme": 30400,
+            "bakim": 9000,
+            "durus": 0,
+            "kayip_kr": 10290000,
+            "kalinti_kr": 0,
+            "net_kr": 14230000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2030,
+            "gun": 365,
+            "loko": 124,
+            "diger": 12,
+            "talep": 11,
+            "kapasite": 10,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 1,
+            "yatirim": 72000,
+            "butce": 85000,
+            "normal": 365,
+            "ortak": 375,
+            "isletme": 33000,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 5180000,
+            "kalinti_kr": 0,
+            "net_kr": 9500000,
+            "butce_ok": true,
+            "hizmet_ok": false
+          },
+          {
+            "yil": 2031,
+            "gun": 365,
+            "loko": 130,
+            "diger": 12,
+            "talep": 12,
+            "kapasite": 12,
+            "dar": [
+              "hat",
+              "ekip"
+            ],
+            "kademe": 2,
+            "yatirim": 0,
+            "butce": 85000,
+            "normal": 0,
+            "ortak": 10,
+            "isletme": 35600,
+            "bakim": 9000,
+            "durus": 1200,
+            "kayip_kr": 70000,
+            "kalinti_kr": 1890000,
+            "net_kr": 2760000,
+            "butce_ok": true,
+            "hizmet_ok": true
+          }
+        ],
+        "uygun": false,
+        "npv_kr": 39896435
+      }
+    },
+    "sira": [
+      "D13",
+      "D12"
+    ],
+    "en_iyi": "D13",
+    "alternatif": "D12",
+    "esit": [
+      "D13"
+    ],
+    "esik": {
+      "ilk_gecis_kr": 745988,
+      "ek_maliyet_kr": 745987,
+      "asgari_limit": 10,
+      "yatirimsiz_limit": 1470
+    },
+    "duyarlilik": [
+      {
+        "bp": 0,
+        "secim": "D13",
+        "npv_kr": 32350000
+      },
+      {
+        "bp": 1000,
+        "secim": "D13",
+        "npv_kr": 26478027
+      },
+      {
+        "bp": 2000,
+        "secim": "D13",
+        "npv_kr": 22424074
+      }
+    ],
+    "pencereler": [
+      {
+        "gun": 30,
+        "yol": "normal",
+        "bitis": "2027-01-30",
+        "talep": 210,
+        "karsilanan": 210,
+        "acik": 0
+      },
+      {
+        "gun": 30,
+        "yol": "ortak",
+        "bitis": "2027-01-30",
+        "talep": 210,
+        "karsilanan": 210,
+        "acik": 0
+      },
+      {
+        "gun": 90,
+        "yol": "normal",
+        "bitis": "2027-03-31",
+        "talep": 630,
+        "karsilanan": 630,
+        "acik": 0
+      },
+      {
+        "gun": 90,
+        "yol": "ortak",
+        "bitis": "2027-03-31",
+        "talep": 630,
+        "karsilanan": 630,
+        "acik": 0
+      },
+      {
+        "gun": 365,
+        "yol": "normal",
+        "bitis": "2027-12-31",
+        "talep": 2555,
+        "karsilanan": 2555,
+        "acik": 0
+      },
+      {
+        "gun": 365,
+        "yol": "ortak",
+        "bitis": "2027-12-31",
+        "talep": 2555,
+        "karsilanan": 2555,
+        "acik": 0
+      }
+    ],
+    "kaynak_testi": [
+      {
+        "kod": "hat",
+        "ad": "Ana bakım hattı",
+        "kapasite": 8,
+        "tek_basina": 8,
+        "devre_disi": 0
+      },
+      {
+        "kod": "diger_hat",
+        "ad": "Destek hattı",
+        "kapasite": 13,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "torna",
+        "ad": "Tekerlek tornası",
+        "kapasite": 14,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "yikama",
+        "ad": "Yıkama",
+        "kapasite": 14,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "kopru",
+        "ad": "Döner köprü",
+        "kapasite": 13,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "manevra",
+        "ad": "Manevra",
+        "kapasite": 13,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "vardiya",
+        "ad": "Vardiya",
+        "kapasite": 15,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "ekip",
+        "ad": "Yetkili ekip",
+        "kapasite": 8,
+        "tek_basina": 8,
+        "devre_disi": 0
+      },
+      {
+        "kod": "ambar",
+        "ad": "Ambar",
+        "kapasite": 16,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "parca",
+        "ad": "Kritik parça",
+        "kapasite": 14,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "bakim",
+        "ad": "Bakım türü",
+        "kapasite": 15,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "ariza",
+        "ad": "Arıza giderimi",
+        "kapasite": 15,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "sure",
+        "ad": "Süre bütçesi",
+        "kapasite": 14,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "serbest",
+        "ad": "Test ve serbest bırakma",
+        "kapasite": 13,
+        "tek_basina": 12,
+        "devre_disi": 0
+      },
+      {
+        "kod": "transfer",
+        "ad": "Transfer",
+        "kapasite": 15,
+        "tek_basina": 12,
+        "devre_disi": 0
+      }
+    ],
+    "baslangic_loko": 100,
+    "saha_onayi": false
+  },
+  "olcu": {
+    "birim": "m",
+    "boy": 96,
+    "en": 56,
+    "aralik": 8,
+    "hat_boyu": 82,
+    "ilk_hat": 4,
+    "ilave": 2,
+    "lokomotif_boy": 17,
+    "lokomotif_en": 3,
+    "lokomotif_yukseklik": 4.2
+  },
+  "saha_onayi": false,
+  "deney": "f44d3c07ca6c38937a2b7290eeaad6a70eed635b60dbf22e65a0631e2dc73fbe"
+}

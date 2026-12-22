@@ -2,6 +2,8 @@
 
 Python 3.12'de tüm işlemleri skill kökünden `scripts/lab.py` ile başlatın. Aşağıdaki örnekler yalnız sentetik girdi içerir. Windows PowerShell'de Türkçe kesme işareti olan metinleri çift tırnak içine alın.
 
+0.6.0 sürümü bölünmüş süreyi ve tam üç haneli ayırıcıyı tablo ve kesim girişinde de reddeder. [Yeni sentetik bakım deneyi](saha.md).
+
 ## Türkçe isteğin anlamını kontrol edin
 
 ```powershell
