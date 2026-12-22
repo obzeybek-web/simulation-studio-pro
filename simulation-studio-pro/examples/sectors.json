@@ -1,0 +1,22 @@
+{
+  "277": {"donus_dk":35,"bekleme_dk":10,"kalkis_dk":40,"uygun":1,"ikame_uygun":1,"yetki":1},
+  "278": {"lokomotif":1,"loko_isi":3,"vagon_isi":2,"arac_sayisi":2,"parca_adet":5,"is_basina":2},
+  "280": {"cevrim_dk":4,"bosalma_dk":6,"ara_stok":2,"kapasite":2},
+  "281": {"toplama_dk":8,"hazirlama_dk":4,"sevk_dk":3,"transfer_dk":10,"hedef_dk":24},
+  "282": {"tedarik_gecikme_gun":4,"ara_gun":2,"ikinci_is_gun":3,"vade_gun":4},
+  "283": {"stok_adet":0,"talep_adet":6,"kayit_adet":0,"iade_adet":2},
+  "284": {"yanasma_dk":3,"pencere_bas_dk":5,"pencere_son_dk":15,"vinc_adet":1,"is_dk":5,"kapi_kuyruk":3,"gecis_dk":2},
+  "285": {"yolcu":90,"otobus":1,"otobus_koltuk":70,"rayli_koltuk":100,"alternatif_koltuk":12},
+  "286": {"onceki_bitim_gun":3,"vinc_bos_gun":5,"sure_gun":4,"teslim_gun":8},
+  "287": {"uretim_kw":5,"tuketim_kw":7,"sure_saat":3},
+  "288": {"yetki":1,"mola_saat":9,"asgari_saat":8,"yuk_saat":5,"ek_saat":2,"tavan_saat":8,"diger_saat":4,"fark_sinir_saat":2},
+  "289": {"oncelik_a":1,"oncelik_b":2,"gelis_a_dk":1,"gelis_b_dk":5},
+  "290": {"para_yili":2025,"kesim_yili":2025,"iskonto_yuzde":10,"kayip_pb":[22,33,110],"esik_pb":90},
+  "291": {"takvim_onay":1,"baslangic_gun":2,"teslim_sure_gun":6,"iptal_ek_gun":3,"vade_gun":10},
+  "292": {"temel_rps":10,"yuk_rps":20,"temel_ms":[4,5,8],"yuk_ms":[6,8,14],"asim_ms":10},
+  "293": {"hata_adet":[0,0],"maliyet_pb":[3,4],"sure_ms":[10,5],"butce_pb":6,"hedef_ms":16},
+  "294": {"hiz_m_s":3,"sure_s":4,"konum_m":12,"aciklama_m":10,"temsili":1},
+  "295": {"kor_x":2,"kor_y":4},
+  "296": {"adim_sayisi":4,"artis_birim":3,"islem_us":17000,"butce_us":16000},
+  "297": {"kosu":100,"olay":0,"ana_kapali":1,"alternatif_acik":1,"uzman":0}
+}

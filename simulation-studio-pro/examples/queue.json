@@ -1,0 +1,59 @@
+{
+  "schema": "queue-1",
+  "unit": "dk",
+  "horizon": 16,
+  "shifts": {
+    "A": [
+      [
+        0,
+        10
+      ],
+      [
+        12,
+        20
+      ]
+    ]
+  },
+  "jobs": [
+    {
+      "id": "J1",
+      "arrival": 0,
+      "duration": 8,
+      "eligible": [
+        "A"
+      ]
+    },
+    {
+      "id": "J2",
+      "arrival": 0,
+      "duration": 1,
+      "eligible": [
+        "A"
+      ]
+    },
+    {
+      "id": "J3",
+      "arrival": 0,
+      "duration": 1,
+      "eligible": [
+        "A"
+      ]
+    },
+    {
+      "id": "J4",
+      "arrival": 9,
+      "duration": 6,
+      "eligible": [
+        "A"
+      ]
+    },
+    {
+      "id": "J5",
+      "arrival": 12,
+      "duration": 1,
+      "eligible": [
+        "A"
+      ]
+    }
+  ]
+}

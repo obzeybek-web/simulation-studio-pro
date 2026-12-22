@@ -1,0 +1,7 @@
+interface:
+  display_name: "Simulation Studio Pro"
+  short_description: "Görev, ağ, maliyet, tahmin ve senaryo karşılaştırması"
+  brand_color: "#174AA2"
+  default_prompt: "$simulation-studio-pro ile bu veride sınanabilecek kararları ve ölçü sınırlarını göster. Seçtiğim yerel deneyi çalıştır."
+policy:
+  allow_implicit_invocation: true

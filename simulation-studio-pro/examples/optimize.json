@@ -1,0 +1,13 @@
+{
+  "sema": "opt-1",
+  "kaynak": "sentetik",
+  "para": "TL",
+  "talep": [40, 20],
+  "ek_yuk": [8, 4],
+  "butce_tl": 120,
+  "servis_yuzde": 95,
+  "is_degeri_tl": 10,
+  "deneme": 36,
+  "sure_ms": 2000,
+  "tohum": 17
+}

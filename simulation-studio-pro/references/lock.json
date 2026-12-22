@@ -1,0 +1,293 @@
+{
+  "version": "0.5.1",
+  "format": "local-1",
+  "runtime": [
+    "CPython 3.12.10 · standard library · PSF-2.0 · external",
+    "Three.js r187 · bundled classic IIFE with OrbitControls · MIT · assets/LICENSE-three.txt"
+  ],
+  "build_only": [
+    "esbuild 0.25.12",
+    "playwright-core 1.66.0"
+  ],
+  "files": [
+    {
+      "file": "agents/openai.yaml",
+      "sha256": "122db69a67f85aa7c5d28a12f1b5140a8e5ef7f695668747d33cc1973fb314b3"
+    },
+    {
+      "file": "assets/lab.html",
+      "sha256": "3b9b1ce94cace58e226b2446bdc8c2fb5154dadf49d3d3db56dd7b6e2bbcbc9d"
+    },
+    {
+      "file": "assets/lab.js",
+      "sha256": "c0515d89c9bb56f5edee4c8d61ebbc90955a963ae33b963e4ebaaad88294d19a"
+    },
+    {
+      "file": "assets/LICENSE-three.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "file": "assets/plots.js",
+      "sha256": "3efb482915bb156356d20d90ecae916e35699c11d28cc67c045c5afa9e002d44"
+    },
+    {
+      "file": "assets/report.html",
+      "sha256": "412bb41c5c1f08c2a2bb2e7c7f3c28c1aee6830fa64cbe2e119c30c10a8ef375"
+    },
+    {
+      "file": "assets/scene.js",
+      "sha256": "05df15ff4695a8d961b2e85b1a98d483e3088073bed0cce6cd6be101c393bfb3"
+    },
+    {
+      "file": "assets/three.min.js",
+      "sha256": "83eb523def0bc560940f8988f911b04bb57b077514f56b55862789a9bb05c920"
+    },
+    {
+      "file": "examples/ay.json",
+      "sha256": "300f3422a985db79bf4d78698099a0ccc60a59390e0b3d1b87d721d875c5436a"
+    },
+    {
+      "file": "examples/depot.json",
+      "sha256": "0130fc098891adac2418b2516e5f0aab5afb74d7a4ae23930997fd992b2b916f"
+    },
+    {
+      "file": "examples/enerji.json",
+      "sha256": "42554621bf24cf9d086eaae72c5e649e947c27de589c06cc3556458181a4fb2f"
+    },
+    {
+      "file": "examples/five.json",
+      "sha256": "01a0a1c6d2e2e422c7cb4d572cc8a55b558578010c4d9cbea38bb694d7fdc9b5"
+    },
+    {
+      "file": "examples/five20.json",
+      "sha256": "3d2b458b16eb05e53ab220c9dffea582fc799f7fdcfea7ce4d69ecb5a97dd7a7"
+    },
+    {
+      "file": "examples/optimize.json",
+      "sha256": "a8ad0df348338501378310a21b58c79c435950459491d25a33f40bad7fd893b8"
+    },
+    {
+      "file": "examples/plan.csv",
+      "sha256": "9c2262fa6b8f863798c718eecce9ac9822b085bfcad9c0599e32369a479eb0fc"
+    },
+    {
+      "file": "examples/queue.json",
+      "sha256": "fbbdace3bbe1214184e36cc8c1a03f2c86f8ca397615c7e7efefda563d6d54c4"
+    },
+    {
+      "file": "examples/rail.json",
+      "sha256": "1100a6a5e8dbafd28e5bdc0b09e3ac4cbf117a83a090bd54259e6e3633941d1c"
+    },
+    {
+      "file": "examples/sectors.json",
+      "sha256": "8d0b19a513439f634e3ef67144baee55d755112e2ff883fceab2424c0683e7e3"
+    },
+    {
+      "file": "examples/series.json",
+      "sha256": "7690c0b1c4f1682eb67af0eb6239ef801c2d7875c052825574d2de4a91b9090f"
+    },
+    {
+      "file": "references/evidence.csv",
+      "sha256": "a41604d4ca6dce2f67caae818d19be3f138fc744d6b2d1ea13e324ca55b9a192"
+    },
+    {
+      "file": "references/forecast.md",
+      "sha256": "ef7cb1e6b7269f5182a9e832365eaf741f9499f314c7cb87494b5c6029426bb0"
+    },
+    {
+      "file": "references/guide.md",
+      "sha256": "69a752c9b6e5d45a30bbfeff7673fbf779dd7966693ae06f256a61deff6b005c"
+    },
+    {
+      "file": "references/lab.md",
+      "sha256": "58ba4a6486702587ae3cdc678604ec0bf9986134db5f074d6c96354c0e7ec956"
+    },
+    {
+      "file": "references/optimize.md",
+      "sha256": "f5bc7626f0f0bc333bcd5dca0f43d8f7f7216eac2466d92344566b86f2b70ab5"
+    },
+    {
+      "file": "references/p2.md",
+      "sha256": "d84ddb9743a6056502e6804f9bd83462bfa6ef1bfa6540ec1c47e78cf7955d47"
+    },
+    {
+      "file": "references/plots.md",
+      "sha256": "aa8c6d5017f335374431636d80c280d49d1e739e6d7455067184fdb57fb2cca4"
+    },
+    {
+      "file": "references/publish.md",
+      "sha256": "cbc93e376de3c2f391f9171807206d6ab0040647d96903bbd33395e9cf546149"
+    },
+    {
+      "file": "references/scope.csv",
+      "sha256": "f1c140e41ddd68d4d6efe98b2a19e8ce7392b18844fe74aa772ec273a34d3a35"
+    },
+    {
+      "file": "references/sectors.md",
+      "sha256": "49a3c2172de02cd167cd1a0380fd638b6aaf5bb8449abb1191567a4b06e06f71"
+    },
+    {
+      "file": "references/status.csv",
+      "sha256": "223650e8d0441ec816225bff3a6f83e151bbb367a725f32b23fb20fcc697c6d6"
+    },
+    {
+      "file": "references/yenilikler.md",
+      "sha256": "bcce057d9ea0b75b63d240d633e2f894105d20ab95dec14d42b1af6ed413504d"
+    },
+    {
+      "file": "scripts/catalog.py",
+      "sha256": "1bc0013f40b98bbe7a7bcf03532e5ee080b68673f5c405de414f280be8537992"
+    },
+    {
+      "file": "scripts/comparison.py",
+      "sha256": "3fa75d8c216653448afe96ea9fdde434c7a14a06743e7f39feba5264fa609f28"
+    },
+    {
+      "file": "scripts/engine.py",
+      "sha256": "158c7491b0c8180b704d2b8403193b4db427ca5c02ab3d60d5b34172700ccefc"
+    },
+    {
+      "file": "scripts/forecast.py",
+      "sha256": "9389a3278621559c901f0b5f5581606747a959e589c6410453e0711026be0bd0"
+    },
+    {
+      "file": "scripts/horizon.py",
+      "sha256": "7563d5465d63bf54849328422132911a2c7b56edc803b8ecb8340f84ff8bddf6"
+    },
+    {
+      "file": "scripts/lab.py",
+      "sha256": "70124b237ba03f3ed06dfff52710313257226cebc325ccfd85c93261f8d6f808"
+    },
+    {
+      "file": "scripts/operations.py",
+      "sha256": "e21e80375b089a814e3d7b5a4f4afda4adf06b4fc944b4afb758c7d2ef7b32d2"
+    },
+    {
+      "file": "scripts/optimize.py",
+      "sha256": "6e884ed03c29b24b74207d271ef99743d9ae286782fdec6ad59012345f97bf35"
+    },
+    {
+      "file": "scripts/plots.py",
+      "sha256": "f826bddc1c457a2c8a7d9c7e01d50aa6b5a8b5ebc8703166cc40784dec3d4c6b"
+    },
+    {
+      "file": "scripts/publish.py",
+      "sha256": "4c64a285cfb94ac3f6304bfafd5b0026b4f66590afe5df910fe204789748ad69"
+    },
+    {
+      "file": "scripts/reader.py",
+      "sha256": "96127e5fc19e519cc60f8586c35e81af2ff2cf001f7866a4180786c353a675a1"
+    },
+    {
+      "file": "scripts/routing.py",
+      "sha256": "bdaa6ba82b6231b5431e0f1ec016c28d9b0905d0abd8151dfefa5f14b1af3935"
+    },
+    {
+      "file": "scripts/sectors.py",
+      "sha256": "5c0c9183ed91bcd2d61ca055572284f7871920a347d49404982943728709eb22"
+    },
+    {
+      "file": "scripts/solvers.py",
+      "sha256": "ba2622dcf5201ff668f8a5d7330a87508569e58405c687e52a0f20bb228f65eb"
+    },
+    {
+      "file": "scripts/studio.py",
+      "sha256": "c503fcd6212cb58245b72bb7012571ae90df5533a1e8a6e74d5187cae58a145c"
+    },
+    {
+      "file": "scripts/turkce.py",
+      "sha256": "c92ce9f15b8e5ee346077f93b7c559b9781ad41df7080bf9aab1e3174dec4582"
+    },
+    {
+      "file": "SKILL.md",
+      "sha256": "f9e85fa158eab4f395468d2aa09ee1fd5666a158d9baa6271159cef442137a55"
+    },
+    {
+      "file": "tests/test_acceptance.py",
+      "sha256": "ac31abb5a51c448e8496aef971fa99b045d30c79b3549233228fee81ad008df2"
+    },
+    {
+      "file": "tests/test_calendar.py",
+      "sha256": "f62f1fae09ddd43f0c8c69f00de508ce0b1d0a8361e9496ed300f54c64f23f2c"
+    },
+    {
+      "file": "tests/test_catalog.py",
+      "sha256": "8c0d5250803135adeed3581ff75ea765e5c679869b82df5035d5f2cdcfbdba7d"
+    },
+    {
+      "file": "tests/test_design.py",
+      "sha256": "8a5497c31230241aca1edabcfc6bac588fe043a438956c6e0c88394b689c456a"
+    },
+    {
+      "file": "tests/test_engine.py",
+      "sha256": "45e863fd33301b7cc1cb4a20f4af95db471905257705bfc545e4f6142352410e"
+    },
+    {
+      "file": "tests/test_forecast.py",
+      "sha256": "71012f1d3091fcb824577b7fc98459247ba84afe772f830d8b4ee03058bb0bce"
+    },
+    {
+      "file": "tests/test_harden.py",
+      "sha256": "78ac30155165ee8ea1b8f43b3789f24c8addca7cae246c5c0189c22b7f024a62"
+    },
+    {
+      "file": "tests/test_horizon.py",
+      "sha256": "23550c3b3dcbf571ccf86b701dd1dbc52e415d70ef03e687d75d9bf4cbdba423"
+    },
+    {
+      "file": "tests/test_lab.py",
+      "sha256": "2aa70e2a550b94b74d2a37827dd19e962ee0de7016c7d9fa9dd23bf6935ca137"
+    },
+    {
+      "file": "tests/test_month.py",
+      "sha256": "3b05f37c8ab6d65f896c166f15b65ad9c4eb457911ef39be5a84a4072129f699"
+    },
+    {
+      "file": "tests/test_optimize.py",
+      "sha256": "bc70c8797dc248c7043ca86e5759336a26bbd2e07c2eaeed16163acbc31d33ba"
+    },
+    {
+      "file": "tests/test_plots.py",
+      "sha256": "f63cf5b6f8cf90e0e29868b1048291c4a378097dc1e200dff98543d8ac5699c0"
+    },
+    {
+      "file": "tests/test_publish.py",
+      "sha256": "73e2108044a09dbc8af407154a4971f4b3c8a89e3770bd2382b5c1cea2e3af3d"
+    },
+    {
+      "file": "tests/test_sectors.py",
+      "sha256": "e6c7f64f0a4f8f45eea80a358f43385909b2c0bb3b292f131e0c65d8c36caf0b"
+    },
+    {
+      "file": "tests/test_solvers.py",
+      "sha256": "8dbd4a1e339d98792e252392681f8889f5ccdd86a9856fbba54b7933826fc8e2"
+    },
+    {
+      "file": "tests/test_studio.py",
+      "sha256": "84bcaabc735938ffa009673ba613cb3e8eadb2bb9c3a33fd5ae88df1f1853dc3"
+    },
+    {
+      "file": "tests/test_turkce.py",
+      "sha256": "1e9f1d756a5fd065e0ee12e09de354702f1fb5f63f78db14e7631313dca2802a"
+    },
+    {
+      "file": "tests/test_yayin_girdi.py",
+      "sha256": "8cc4d8cdb4931cb856843d4d1ca782372f3ba8e5ea4f5c3766175ead6bbb05a6"
+    }
+  ],
+  "task_engine": "0.3.0",
+  "investment_engine": "0.4.0",
+  "reporting_optional": {
+    "reportlab": "4.4.9",
+    "python-docx": "1.2.0",
+    "python-pptx": "1.0.2",
+    "xlsxwriter": "3.2.9",
+    "openpyxl": "3.1.5",
+    "pypdf": "6.21.4",
+    "pillow": "13.0.0"
+  },
+  "solvers_optional": {
+    "ortools": "9.15.6755",
+    "highspy": "1.16.1"
+  }
+}

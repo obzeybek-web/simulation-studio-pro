@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+# Preserve the exact bytes listed in references/lock.json, including mixed line endings.
+simulation-studio-pro/** -text

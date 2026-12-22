@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "title": "Soğuk depo sevkiyatı",
+  "kind": "depot",
+  "origin": "2027-01-04T00:00:00+03:00",
+  "cutoff": 540,
+  "source": "sentetik",
+  "resources": [
+    {
+      "id": "A",
+      "ready": 595,
+      "latest": 605,
+      "transfer": 0,
+      "known": 525
+    },
+    {
+      "id": "B",
+      "ready": 595,
+      "latest": 605,
+      "transfer": 0,
+      "known": 525
+    }
+  ],
+  "tasks": [
+    {
+      "id": "S01",
+      "at": 600,
+      "duration": 15,
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "known": 450
+    }
+  ],
+  "reserve": {
+    "task": "S01",
+    "fee": 8,
+    "loss": 20,
+    "dual": true,
+    "worlds": [
+      {
+        "A": 595,
+        "B": 605
+      },
+      {
+        "A": 605,
+        "B": 595
+      }
+    ]
+  }
+}

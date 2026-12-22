@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "title": "Ocak 2027 · Görev takvimi",
+  "kind": "rail",
+  "origin": "2027-01-01T00:00:00+03:00",
+  "cutoff": 420,
+  "source": "sentetik",
+  "resources": [
+    {
+      "id": "A",
+      "ready": 4920,
+      "latest": 4930,
+      "transfer": 2,
+      "known": 0
+    },
+    {
+      "id": "B",
+      "ready": 14990,
+      "latest": 15005,
+      "transfer": 2,
+      "known": 0
+    },
+    {
+      "id": "C",
+      "ready": 25076,
+      "latest": 25081,
+      "transfer": 2,
+      "known": 0
+    },
+    {
+      "id": "D",
+      "ready": 32272,
+      "latest": 32283,
+      "transfer": 2,
+      "known": 0
+    },
+    {
+      "id": "E",
+      "ready": 40905,
+      "latest": 40927,
+      "transfer": 2,
+      "known": 0
+    },
+    {
+      "id": "F",
+      "ready": 420,
+      "latest": 420,
+      "transfer": 2,
+      "known": 0
+    }
+  ],
+  "tasks": [
+    {
+      "id": "G01",
+      "at": 540,
+      "duration": 70,
+      "eligible": [
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G02",
+      "at": 1965,
+      "duration": 75,
+      "eligible": [
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G03",
+      "at": 4920,
+      "duration": 50,
+      "eligible": [
+        "A"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G04",
+      "at": 4932,
+      "duration": 40,
+      "eligible": [
+        "A",
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G05",
+      "at": 6270,
+      "duration": 90,
+      "eligible": [
+        "A",
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G06",
+      "at": 10065,
+      "duration": 40,
+      "eligible": [
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G07",
+      "at": 10095,
+      "duration": 24,
+      "eligible": [
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G08",
+      "at": 10107,
+      "duration": 52,
+      "eligible": [
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G09",
+      "at": 12020,
+      "duration": 30,
+      "eligible": [
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G10",
+      "at": 15000,
+      "duration": 45,
+      "eligible": [
+        "B",
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G11",
+      "at": 16620,
+      "duration": 60,
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G12",
+      "at": 19220,
+      "duration": 70,
+      "eligible": [
+        "B"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G13",
+      "at": 20715,
+      "duration": 45,
+      "eligible": [
+        "B",
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G14",
+      "at": 24120,
+      "duration": 55,
+      "eligible": [
+        "A"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G15",
+      "at": 25080,
+      "duration": 40,
+      "eligible": [
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G16",
+      "at": 25080,
+      "duration": 40,
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G17",
+      "at": 26630,
+      "duration": 30,
+      "eligible": [
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G18",
+      "at": 29500,
+      "duration": 35,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G19",
+      "at": 31040,
+      "duration": 52,
+      "eligible": [
+        "A"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G20",
+      "at": 32280,
+      "duration": 25,
+      "eligible": [
+        "D"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G21",
+      "at": 33720,
+      "duration": 50,
+      "eligible": [
+        "D",
+        "A"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G22",
+      "at": 35040,
+      "duration": 50,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G23",
+      "at": 35040,
+      "duration": 65,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G24",
+      "at": 35040,
+      "duration": 25,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G25",
+      "at": 35050,
+      "duration": 20,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G26",
+      "at": 36540,
+      "duration": 70,
+      "eligible": [
+        "A",
+        "B"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G27",
+      "at": 39540,
+      "duration": 65,
+      "eligible": [
+        "D",
+        "F"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G28",
+      "at": 40920,
+      "duration": 12,
+      "eligible": [
+        "E"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G29",
+      "at": 42300,
+      "duration": 50,
+      "eligible": [
+        "E"
+      ],
+      "known": 0
+    },
+    {
+      "id": "G30",
+      "at": 43670,
+      "duration": 20,
+      "eligible": [
+        "E",
+        "F"
+      ],
+      "known": 0
+    }
+  ],
+  "reserve": null
+}

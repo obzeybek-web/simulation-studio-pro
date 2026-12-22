@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "title": "Sabah vardiyası",
+  "kind": "rail",
+  "origin": "2027-01-04T00:00:00+03:00",
+  "cutoff": 540,
+  "source": "sentetik",
+  "resources": [
+    {
+      "id": "A",
+      "ready": 605,
+      "latest": 615,
+      "transfer": 2,
+      "known": 520
+    },
+    {
+      "id": "B",
+      "ready": 565,
+      "latest": 575,
+      "transfer": 3,
+      "known": 520
+    },
+    {
+      "id": "C",
+      "ready": 575,
+      "latest": 580,
+      "transfer": 2,
+      "known": 520
+    }
+  ],
+  "tasks": [
+    {
+      "id": "G01",
+      "at": 580,
+      "duration": 15,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 500
+    },
+    {
+      "id": "G02",
+      "at": 600,
+      "duration": 30,
+      "eligible": [
+        "A"
+      ],
+      "known": 500
+    },
+    {
+      "id": "G03",
+      "at": 600,
+      "duration": 20,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 500
+    },
+    {
+      "id": "G04",
+      "at": 613,
+      "duration": 15,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 500
+    },
+    {
+      "id": "G05",
+      "at": 629,
+      "duration": 25,
+      "eligible": [
+        "B",
+        "C"
+      ],
+      "known": 500
+    },
+    {
+      "id": "G06",
+      "at": 650,
+      "duration": 25,
+      "eligible": [
+        "A",
+        "C"
+      ],
+      "known": 500
+    }
+  ],
+  "reserve": null
+}

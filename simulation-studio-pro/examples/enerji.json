@@ -1,0 +1,15 @@
+{
+  "sema": "kiyas-1",
+  "alan": 287,
+  "kaynak": "sentetik",
+  "baz": {
+    "uretim_kw": 5,
+    "tuketim_kw": 7,
+    "sure_saat": 3
+  },
+  "aday": {
+    "uretim_kw": 7,
+    "tuketim_kw": 7,
+    "sure_saat": 3
+  }
+}

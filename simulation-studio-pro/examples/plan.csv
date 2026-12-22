@@ -1,0 +1,10 @@
+tür;kimlik;zaman;son;süre;uygun;geçiş;bilgi
+kaynak;A;605;615;;;2;520
+kaynak;B;565;575;;;3;520
+kaynak;C;575;580;;;2;520
+görev;G01;580;;15;B|C;;500
+görev;G02;600;;30;A;;500
+görev;G03;600;;20;B|C;;500
+görev;G04;613;;15;B|C;;500
+görev;G05;629;;25;B|C;;500
+görev;G06;650;;25;A|C;;500

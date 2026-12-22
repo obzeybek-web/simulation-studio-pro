@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Simulation Studio Pro · Karşılaştırma</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f2f5f9;--card:#fff;--fg:#132741;--soft:#51657b;--line:#dce4ed;--accent:#095ba9;--tint:#eaf3ff;--ok:#067564;--okbg:#def6ed;--bad:#aa430c;--badbg:#fff0de;margin:0;background:var(--bg);color:var(--fg);font:14px/1.46 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body.night{color-scheme:dark;--bg:#0e1725;--fg:#f1f5fd;--card:#152336;--soft:#b7c7d8;--line:#2c4058;--accent:#93ccff;--tint:#203b5b;--ok:#94e5ce;--okbg:#0d4339;--bad:#ffc58b;--badbg:#502e17}
+h1,h2,p{margin:0}h1{letter-spacing:-.8px;line-height:1.15;font-size:clamp(23px,2vw,31px)}h2{font-size:17px;letter-spacing:-.3px}
+button,select,input{font:inherit;color:inherit;accent-color:#176ecd}
+button,select{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:600}
+button:hover,button[aria-pressed=true],.active{background:var(--tint);color:var(--accent);border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d68e08;outline-offset:3px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{max-width:1536px;margin:auto;padding:0 clamp(14px,3vw,54px)}
+.flex,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row{justify-content:space-between}
+header .row{min-height:60px;padding-top:8px;padding-bottom:8px}
+.brand{font-weight:720;font-size:17px;letter-spacing:-.5px}
+.brand strong{color:var(--accent)}.muted,small{color:var(--soft)}small{font-size:12px}
+.sep{border-left:1px solid var(--line);padding-left:17px;margin-left:10px}
+main.wrap{padding-top:21px;padding-bottom:40px}
+.tag,.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:650;line-height:1.35;padding:5px 10px;border-radius:6px;color:var(--accent);background:var(--tint);max-width:100%}
+.chip{border-radius:25px}.ok{color:var(--ok);background:var(--okbg)}.bad{color:var(--bad);background:var(--badbg)}
+.mono{font:600 12px/1.55 Consolas,monospace}.lead,.section{margin:16px 0 12px}.lead{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:16px 21px;border-radius:14px;color:#fff;background:#102f4a;align-items:center}
+.lead h2{font-size:17px;font-weight:600}.lead p{color:#d3e5f4;font-size:13px}.lead p+p{margin-top:5px}.lead b{color:#fff}
+.label{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#64e0c4;margin-bottom:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 3px #224c6c05;min-width:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.card{overflow:hidden}.card>.row{padding:12px 16px}.card h2{font-size:15px;overflow-wrap:anywhere}
+.viewport{height:clamp(218px,21vw,360px);background:#e7eff4;position:relative;overflow:hidden}
+canvas{width:100%!important;height:100%!important;display:block;touch-action:none;outline-offset:-4px!important}
+.overlay{position:absolute;left:10px;bottom:9px;color:#243e52;pointer-events:none;font-size:11px;font-weight:650;border-radius:5px;padding:3px 8px;background:#ffffffdb}
+.error{position:absolute;inset:0;background:#f2f6fa;color:#193956;padding:9%;display:grid;align-content:center;gap:9px;justify-items:start}.error[hidden]{display:none}
+.note{padding:11px 16px;border-left:4px solid var(--line);min-height:58px;font-size:13px}.note strong{display:block;margin-bottom:2px}.note span{color:var(--soft)}.viewport .info{position:absolute;top:10px;right:12px;font-size:11px;font-weight:650;color:#22475b;background:#ffffffdd;padding:4px 7px;border-radius:5px;pointer-events:none}.card>.row{min-height:53px}.block th{word-break:normal;overflow-wrap:normal}#resources td{white-space:nowrap}
+.transport{padding:14px 18px;margin-top:14px}.track{display:flex;align-items:center;gap:14px}.track input{min-width:0;width:100%;margin:0;height:24px;cursor:pointer}.track output{font-size:20px;font-weight:700;white-space:nowrap}
+.primary,.primary:hover{background:#1169c4;color:white;border-color:#1169c4;min-width:42px;text-align:center}
+#rail{flex:1;min-width:110px;position:relative;display:flex;align-items:center}
+#ticks{position:absolute;left:8px;right:8px;bottom:-5px;height:6px;pointer-events:none}#ticks i{position:absolute;border-left:2px solid var(--soft);height:6px}#ticks .gold{border-color:#d77619;height:9px}
+.legend{font-size:12px;color:var(--soft)}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin:0 3px}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.block{padding:16px 18px;overflow-wrap:anywhere}.scroll{overflow:auto;max-height:340px;margin-top:10px}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:var(--card);color:var(--soft);font-weight:600}
+tr.sel td{background:var(--tint)}td button{padding:4px 8px;overflow-wrap:anywhere}td span.tag{font-size:11px}
+.detail{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px;overflow-wrap:anywhere}
+details>summary{cursor:pointer;font-weight:650}details p{margin-top:8px;max-width:105ch}
+#chart{margin:13px 0;max-height:295px;overflow:auto}
+.bar{display:grid;align-items:center;grid-template-columns:minmax(60px,1fr) 2fr minmax(48px,.6fr);gap:8px;margin:9px 0;font-size:13px}
+.bar i{display:block;border-radius:5px;height:12px;background:var(--bg);position:relative}.bar em{display:block;position:absolute;top:0;bottom:0;background:#2077c4;border-radius:4px}
+.bar button{text-align:left;padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar b{text-align:right}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:6px}
+.controls button,.controls select{padding:6px 9px}.controls{gap:6px}.foot{margin-top:14px}#limit{padding-top:10px}#status{max-width:100%}
+@media(max-width:860px){.lead,.charts{grid-template-columns:1fr}.lead{gap:9px}.track{flex-wrap:wrap}.viewport{height:220px}.sep{display:none}.card>.row{padding:10px}.card h2{font-size:14px}}
+@media(max-width:640px){.pair{grid-template-columns:1fr;gap:10px}.viewport{height:clamp(148px,51vw,225px)}.brand{font-size:15px}.lead{padding:13px}.note{padding:9px 12px;min-height:0}.block,.transport{padding:12px}.track{gap:8px}.track output{font-size:17px}.flex,.row{gap:7px}.track #rail{order:4;flex-basis:100%}.section{margin:12px 0}main.wrap{padding-top:15px}.controls button,.controls select{font-size:12px}.lead h2{font-size:15px}.card>.row{min-height:44px}.card h2{font-size:13px}.viewport .info{top:4px;right:5px}.overlay{bottom:4px;left:5px}.controls{gap:5px}.controls button{padding:6px 7px}header .chip{display:none}}
+@media print{.controls,.transport button,.transport select,header button{display:none}.scroll,#chart{max-height:none}.panel{break-inside:avoid}.lead{background:white;color:black}.lead *{color:black!important}}
+
+[hidden]{display:none!important}
+.agenda{margin:14px 0;padding:12px 16px 13px}
+.agenda h2{font-size:16px}.agenda .muted,.agenda small{font-size:12px}
+.agenda .scale{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--soft)}
+.scale i{background:#ce6c26;width:9px;height:9px;border-radius:3px;margin-left:8px}
+.scale i+i{background:#088375}
+#back,#forward{padding:2px 10px;font-size:16px}
+#days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(33px,1fr);gap:4px;overflow-x:auto;padding:6px;margin:3px -6px 0}
+#days button,#days .none{padding:4px 3px;min-width:0;border-radius:7px;display:grid;place-items:center;font-size:12px;line-height:1.2;gap:4px}
+#days .none{background:var(--bg);color:var(--soft);border:1px dashed var(--line)}
+#days .meter{width:100%;height:20px;display:flex;align-items:end;justify-content:center;gap:2px}
+.meter i{background:#ce6c26;border-radius:2px;width:32%;max-width:10px;min-height:2px}
+.meter i+i{background:#088375}.meter i.zero{background:var(--soft);opacity:.6}
+#days button[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent)}
+.dailyInfo{font-size:13px;justify-content:flex-start;gap:5px 15px;margin:4px 0 2px}
+.dailyInfo strong{color:var(--accent)}#sample{display:block}
+#boundary{font-size:12px;padding:5px 9px;color:var(--accent)}
+@media(min-width:641px) and (max-width:880px){.track{flex-wrap:wrap}.track #rail{flex-basis:100%;order:4}}
+@media(max-width:750px){#days{grid-auto-flow:row;grid-template-columns:repeat(7,1fr);gap:4px}#days .meter{height:12px}.agenda{padding:11px}.dailyInfo{line-height:1.45}.agenda .row{gap:4px}}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 2px var(--card)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+#taskJump{max-width:164px}#clock{font-size:clamp(14px,1.4vw,20px)}
+#methods span{overflow-wrap:anywhere}
+@media(max-width:440px){#filter,#taskJump{max-width:155px}}
+</style>
+<header><div class="wrap row"><div class="flex"><div class="brand flex"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#106aca"/><path d="M6 11L16 6L26 11L16 16Z" fill="#fff"/><path d="M6 16L16 21L26 16M6 21L16 26L26 21" stroke="#8de6d5" fill="none" stroke-width="2.3" stroke-linejoin="round"/></svg>Simulation Studio <strong>Pro</strong></div><span class="sep muted">Senaryo karşılaştırması</span></div>
+<div class="flex"><span class="chip ok">✓ Çevrimdışı</span><button id="theme">Koyu tema</button></div></div></header>
+<main class="wrap">
+<div class="row"><h1 id="title"></h1><div id="status" class="flex"><span class="tag" id="mode"></span><span class="tag bad" id="type"></span></div></div>
+<section class="lead"><div><div class="label">Öneri</div><h2 id="choice"></h2></div><div><p><b>Alternatif</b> · <span id="alt"></span></p><p><b>Ne zaman değişir?</b> <span id="sw"></span></p></div></section>
+<section class="panel agenda" id="agenda" aria-label="Günlük karşılaştırma" hidden>
+<div class="row"><div class="flex"><h2 id="month"></h2><span id="coverage" class="muted"></span></div>
+<div class="flex"><span class="scale"><i></i>Mevcut <i></i>Alternatif</span><button id="back" aria-label="Önceki ay">‹</button><button id="forward" aria-label="Sonraki ay">›</button></div></div>
+<div id="days" aria-label="Görev günü seçimi"></div>
+<div class="row dailyInfo"><strong id="dayLabel"></strong><span id="outcome" aria-live="polite"></span></div>
+<small id="sample"></small>
+</section>
+<section class="row section"><div class="flex"><h2>Ortak zaman</h2><span class="muted" id="clockDate"></span><span class="chip" id="realization"></span><select id="boundary" aria-label="Örnek hazır olma zamanı" hidden><option value="early">En erken</option><option value="late">En geç</option></select></div><div class="flex controls"><button id="sync" aria-pressed="true">Bağlı kameralar</button><button data-view="reset">Genel</button><button data-view="top">Üst</button><button data-view="side">Yan</button><button data-view="focus">Odak</button><button id="follow" aria-pressed="false">Takip</button></div></section>
+<div class="pair" id="pair"></div>
+<section class="panel transport">
+<div class="track"><button class="primary" id="play" aria-label="Oynat">▶</button><output id="clock"></output><div id="rail"><input type="range" id="time" step=".01" aria-label="Deney saati"><div id="ticks"></div></div><select id="rate" aria-label="Oynatma hızı"><option value="1">1×</option><option selected value="4">4×</option><option value="12">12×</option><option value="120">120×</option><option value="1440">1 gün/sn</option></select><button id="diff">İlk ayrışma</button></div>
+<div class="row" style="margin-top:13px"><div class="flex legend"><span><i class="dot" style="background:#df831f"></i> Bekliyor</span><span><i class="dot" style="background:#07936f"></i> Hazır</span><span><i class="dot" style="background:#146bcc"></i> Görevde</span></div><span id="range" class="muted"></span></div></section>
+<section class="charts">
+<div class="panel block"><div class="row"><h2>Görev akışı</h2><div class="flex controls"><select id="taskJump" aria-label="Göreve git"></select><select id="filter" aria-label="Kaynak filtresi"></select><button id="only" aria-pressed="false">Yalnız açıklar</button></div></div>
+<div class="scroll"><table><thead><tr><th>Saat</th><th>Görev</th><th>01 · Kaynak</th><th>02 · Kaynak</th></tr></thead><tbody id="events"></tbody></table></div>
+<div class="row" style="margin-top:8px"><small id="count"></small><div class="flex"><button id="prev">Önceki</button><button id="next">Sonraki</button></div></div>
+<div class="detail" id="trace" aria-live="polite" aria-atomic="true"></div></div>
+<div class="panel block"><div class="row"><h2>Deney analizi</h2><select id="chartType" aria-label="Grafik"><option value="summary">Karşılaştırma</option><option value="gantt">Gantt</option><option value="heat">Isı haritası</option><option value="pareto">Pareto</option><option value="network">Uygunluk ağı</option></select></div>
+<p class="muted" id="subtitle" style="margin-top:9px"></p><div id="chart"></div><div id="evidence" class="detail"></div></div>
+</section>
+<details class="panel block foot" id="methods" open><summary>Karar nasıl değişir?</summary><p id="method"></p><p id="effect"></p><p id="sourceMark" class="muted"></p></details>
+<details class="panel block foot"><summary>O saatte kaynaklar nerede?</summary><div id="live" class="scroll"></div></details>
+<details class="panel block foot" open><summary>Varsayımlar ve geçerlilik</summary><p id="limit"></p><p id="warn"></p><div class="scroll"><table><thead><tr><th>Kaynak</th><th>Hazır olma aralığı</th><th>Geçiş</th><th>Bilgi saati</th><th>Kaynak satırı</th></tr></thead><tbody id="resources"></tbody></table></div></details>
+<details class="panel block foot"><summary>Deney kimliği ve kaynak izi</summary><p id="proof" class="mono"></p></details>
+</main>
+<script type="application/json" id="payload">@@RESULT@@</script>
+<script>/*VENDOR*/</script><script>/*SCENE*/</script>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).textContent=s,
+node=(tag,s,cl)=>{const e=document.createElement(tag);if(s!==undefined)e.textContent=s;if(cl)e.className=cl;return e},
+button=(name,fn)=>{const b=node("button",name);b.onclick=fn;return b};
+const d=JSON.parse($("payload").textContent),m=d.model,st=d.stats,decision=d.decision,
+ts=new Map(m.tasks.map(t=>[t.id,t])),lookup=new Map(d.scenarios[0].events.map((e,i)=>[e.task,i])),
+lo=m.cutoff,hi=d.scenarios[0].events.reduce((a,e)=>Math.max(a,e.end),lo+1),duration=hi-lo,
+stamp0=Date.parse(m.origin.slice(0,10)+"T00:00:00Z"),multi=hi>=1440,
+clock=v=>{const n=Math.floor(v),date=multi?new Date(stamp0+Math.floor(n/1440)*86400000).toISOString().slice(0,10):"";
+return (multi?date.slice(8,10)+"."+date.slice(5,7)+(hi>=365*1440||date.slice(0,4)!==m.origin.slice(0,4)?"."+date.slice(0,4):"")+" ":"")+String(Math.floor(n/60)%24).padStart(2,"0")+":"+String(n%60).padStart(2,"0")},
+fmt=v=>Number(v).toLocaleString("tr-TR",{maximumFractionDigits:3}),views=[],cards=[];
+let ss=d.scenarios,events=ss[0].events,diff=d.first_diff,lateMode=false;
+let minute=diff?.at??events[0].at,current=lookup.get(d.first_diff?.task)??0,resource="",only=false,page=0,linked=true,playing=false,prevTime=0,chartType="summary",raf,lastFloor=-1,viewRows=[];
+put("title",m.title);document.title=m.title+" · Simulation Studio Pro";
+put("choice",decision.text);put("alt",decision.alternative);put("sw",decision.switch);
+put("mode","Mod "+d.mode+" · "+st.evaluations+" değerlendirme");put("type",m.source==="sentetik"?"Sentetik veri":"Kullanıcı verisi · koşullu");
+put("clockDate","Başlangıç · "+m.origin.slice(0,10).split("-").reverse().join(".")+" · "+(m.origin.endsWith("Z")?"UTC":"UTC"+m.origin.slice(-6)));
+put("range",clock(lo)+" – "+clock(hi)+" · "+events.length+" görev");
+put("limit",decision.limit+" Saatler başlangıç tarihine göredir. Hareketler temsilidir."+(m.reserve?" Ayrılmamış rampa hazır olsa bile o sevkiyatta kullanılamaz.":" Bir kaynağı erken hazırlama seçeneğinin sahada mümkün olduğu ayrıca doğrulanmalıdır."));
+put("warn",[...d.warnings,st.uncertain?"Sahneler seçili sınırı kullanır. Öneri tüm taramaya aittir.":"",m.reserve?"Sahneler H1 gerçekleşmesini gösterir.":"",st.excluded?st.excluded+" kaynak bu taramaya girmedi.":""].filter(Boolean).join(" "));
+put("proof","Deney "+d.run+" · Veri SHA-256 "+d.sourceHash+" · Motor "+d.engine+" · v"+d.version+" · Karar kesimi "+clock(lo)+" · Tohum "+st.seed+" · "+d.goal);
+$("filter").add(new Option("Tüm kaynaklar",""));
+for(const r of m.resources){
+  $("filter").add(new Option(r.id,r.id));
+  const tr=node("tr");for(const s of [r.id,clock(r.ready)+(r.ready!==r.latest?" – "+clock(r.latest):"")+(r.inferred?" · varsayım":""),r.transfer+" dk",clock(r.known),r.row])tr.append(node("td",s));$("resources").append(tr)
+}
+const selector=$("taskJump");
+const choices=document.createDocumentFragment();
+for(const [i,e] of events.entries())choices.append(new Option(e.task+" · "+clock(e.at),String(i)));
+selector.append(choices);
+selector.onchange=()=>jump(+selector.value);
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  $("rate").value="1";
+  $("play").title="Hareket azaltıldı. Zaman çubuğuyla elle de ilerleyebilirsiniz."
+}
+if(st.worlds){
+  const x=st.information;
+  put("method","Bilgi değeri · "+x.assumption);
+  put("effect","Karardan önce tam bilginin değeri "+fmt(x.value)+". Bilgi bedeli "+fmt(x.price)+
+       " kabul edilirse net kazanç "+fmt(x.net)+". Eşitlikte iki seçenek başa baş.");
+  put("sourceMark","Ortak gecikme dahil en kötü maliyet · "+Object.entries(st.minimax).map(([k,v])=>k+" "+fmt(v)).join("   •   "))
+}else{
+  const s=st.stress;
+  put("method",st.inference);
+  put("effect",s?"Ortak gecikme +"+s.delay+" dk · Mevcut → seçili aday, erken koşulda "+s.early.join(" → ")+
+    " açık, geç koşulda "+s.late.join(" → ")+" açık.":st.exact?"Tüm dakika birleşimleri modelin tanımladığı aralığa aittir.":
+    st.sample_gain==null?"Ara çekiliş yok.":"İki uç hariç ortalama kazanç "+fmt(st.sample_gain)+" görev. Uçların ortalamaya etkisi "+fmt(st.sensitivity)+" görev.");
+  put("sourceMark","Bir açık görev "+fmt(st.loss_points)+" kayıp puanı. Ana karar birimi görevdir. "+
+      (st.confirmation?"Teyit "+st.confirmation.trials+" yeni tekrarla yapıldı.":"Bağımsız teyit yok."))
+}
+function selectResource(id){resource=id;$("filter").value=id;page=0;refresh()}
+function startScene(i){
+ const {canvas,err}=cards[i];err.hidden=true;
+ const lost=()=>{err.hidden=false;views[i]=null};
+ try{
+   views[i]=window.makeScene(canvas,m,ss[i],selectResource,state=>{if(linked)views[1-i]?.setCamera(state)});
+   canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();lost()});
+ }catch(e){lost()}
+}
+ss.forEach((s,i)=>{
+ const card=node("article",undefined,"panel card"),head=node("div",undefined,"row"),name=node("div",undefined,"flex");
+ name.append(node("span","0"+(i+1),"tag"),node("h2",s.name));
+ const miss=node("span",(multi?"Tüm plan · ":"")+s.missed+" açık / "+events.length+" görev",s.missed?"chip bad":"chip ok");
+ head.append(name,miss);
+ const v=node("div",undefined,"viewport"),canvas=node("canvas"),err=node("div",undefined,"error");
+ canvas.setAttribute("aria-label",s.name+" · Temsili görünüm. Kaynak seçimi için alttaki filtreyi kullanın.");
+ err.append(node("strong","3B görünüm açılamadı"),node("p","WebGL 2 desteğini kontrol edin. Olaylar ve sonuçlar aşağıda okunabilir."),button("Yeniden dene",()=>location.reload()));
+ const info=node("span",undefined,"info");v.append(canvas,node("span","Temsili 3B · Ölçeksiz","overlay"),info,err);
+ const note=node("div",undefined,"note"),a=node("strong"),b=node("span");note.append(a,b);card.append(head,v,note);$("pair").append(card);
+ cards.push({canvas,err,a,b,note,info,miss});startScene(i)
+});
+function focus(i){
+ current=i;minute=events[i].at;pause();refresh()
+}
+function visible(){
+ const indices=[];
+ for(let i=0;i<events.length;i++){
+  const e=events[i];
+  if(resource&&!ts.get(e.task).eligible.includes(resource))continue;
+  if(only&&ss.every(s=>s.events[i].resource!==null))continue;
+  indices.push(i);
+ }
+ return indices
+}
+function grid(){
+ viewRows=visible();const body=$("events");body.replaceChildren();
+ if(page*25>=viewRows.length)page=0;
+ for(const i of viewRows.slice(page*25,page*25+25)){
+  const e=events[i],tr=node("tr"),td=node("td");
+  td.append(button(e.task,()=>focus(i)));
+  tr.append(node("td",clock(e.at)),td);
+  ss.forEach(s=>{const r=s.events[i].resource,cell=node("td");cell.append(node("span",r??"Açık","tag "+(r?"ok":"bad")));tr.append(cell)});
+  tr.classList.toggle("sel",i===current);tr.dataset.index=i;body.append(tr);
+ }
+ put("count",viewRows.length+" kayıt · "+(viewRows.length?page+1:0)+"/"+Math.ceil(viewRows.length/25));
+ $("prev").disabled=page===0;$("next").disabled=(page+1)*25>=viewRows.length;
+}
+function viz(){
+ const box=$("chart");box.replaceChildren();
+ const bar=(name,value,max,fn,color,left=0,suffix="")=>{
+   const row=node("div",undefined,"bar"),track=node("i"),fill=node("em");
+   fill.style.cssText="background:"+color+";left:"+(left/max*100)+"%;width:"+(value/max*100)+"%";
+   track.append(fill);const key=fn?button(name,fn):node("span",name);key.title=name;row.append(key,track,node("b",fmt(value)+suffix));box.append(row)
+ };
+ let caption="",evidence="";
+ if(chartType==="summary"){
+   if(st.worlds){
+     caption="Ortalama maliyet · H1 ve H2 eşit ağırlıklı";
+     const max=Math.max(1,...Object.values(st.mean_cost));
+     for(const [name,value] of Object.entries(st.mean_cost))bar(name,value,max,null,name===st.recommendation?"#07826f":"#3d81bc");
+     for(const w of st.worlds.slice(0,5))box.append(node("p",w.id+(w.stress?" · stres":"")+" — "+Object.entries(w.cost).map(([k,v])=>k+" "+fmt(v)).join(" · ")));
+     evidence=st.worlds.length+" gerçekleşme · Ek ücret "+m.reserve.fee+" · Gecikme bedeli "+m.reserve.loss+". En kötü maliyetler · "+Object.keys(st.mean_cost).map(k=>k+" "+fmt(Math.max(...st.worlds.map(w=>w.cost[k])))).join(" / ");
+   }else{
+     caption="Ortalama açık görev · "+st.trials+" tarama tekrarı";
+     const max=Math.max(1,...st.candidates.map(c=>c.mean_missed));
+     for(const c of st.candidates)bar(c.target?c.target+" · "+c.shift+" dk":"Mevcut",c.mean_missed,max,()=>selectResource(c.target||""),c===st.candidates[st.chosen_index]?"#07826f":"#3d81bc");
+     evidence=st.confirmation?"Bağımsız teyit · "+st.confirmation.trials+" tekrar. Ortalama kazanç "+fmt(st.confirmation.mean_gain)+" görev. Kazanç için %95 aralık ["+st.confirmation.interval.map(fmt).join(" / ")+"]. ":st.exact?"Tüm ayrık durumlar eşit ağırlıkla sayıldı. ":"B taraması keşif amaçlıdır. ";
+     const picked=st.candidates[st.chosen_index];
+     evidence+="Karar eşiği "+fmt(st.delta)+" görev. Tüm görevleri karşılayan tarama oranı, mevcut planda %"+fmt(100*(1-st.candidates[0].any_rate))+", alternatifte %"+fmt(100*(1-picked.any_rate))+". ";
+     evidence+=d.counterexample?"Karşı örnek · "+d.counterexample.trial+". denemede alternatifte "+d.counterexample.policy_missed+" açık kaldı.":"Taranan koşullarda alternatif için açık bulunmadı. Bu bir garanti vermez.";
+   }
+ }else if(chartType==="gantt"){
+   caption="Görev başlangıcı ve süre · dakika";
+   for(const i of viewRows.slice(25*page,25*page+25)){const e=events[i];bar(e.task,e.end-e.at,duration,()=>focus(i),e.resource?"#2484c2":"#d97724",e.at-lo," dk")}
+ }else if(chartType==="heat"){
+   caption="İki senaryoda açık sayısı · görev seçin";
+   const g=node("div",undefined,"grid");box.append(g);
+   for(const i of viewRows.slice(25*page,25*page+25)){const n=ss.filter(s=>!s.events[i].resource).length,b=button(events[i].task+" · "+n,()=>focus(i));b.className=n?"bad":"ok";if(n===2)b.style.borderColor="#ce6225";g.append(b)}
+ }else if(chartType==="pareto"){
+   const counts=new Map();
+   for(const i of viewRows){const e=events[i];if(!e.resource)counts.set(e.reason,(counts.get(e.reason)||0)+1)}
+   const total=[...counts.values()].reduce((a,b)=>a+b,0);let sum=0;
+   caption="Mevcut düzende açıklar · kümülatif pay";
+   for(const [k,v] of [...counts].sort((a,b)=>b[1]-a[1])){sum+=v;box.append(node("p",k));bar(fmt(100*sum/total)+"%",v,total,null,"#dc7824")}
+   if(!total)box.append(node("p","Bu seçimde açık görev yok."))
+ }else{
+   caption="Görev → uygun kaynaklar · yetki bağlantıları";
+   for(const i of viewRows.slice(25*page,25*page+25)){const e=events[i],row=node("div",undefined,"flex");row.style.margin="6px 0";row.append(button(e.task,()=>focus(i)),node("span","→"));for(const k of ts.get(e.task).eligible)row.append(button(k,()=>selectResource(k)));box.append(row)}
+ }
+ put("subtitle",caption);put("evidence",evidence||"Seçili kaynak ve görev filtresi geçerli.")
+}
+let follow=false;
+$("follow").onclick=()=>{follow=!follow;$("follow").setAttribute("aria-pressed",String(follow));if(follow)preset("focus");else preset("reset")};
+function detail(s,e){
+ const active=e.resource||ts.get(e.task).eligible.find(k=>!s.reserved||s.reserved.includes(k));
+ if(!active)return e.reason;
+ const r=m.resources.find(r=>r.id===active);
+ const first=s.ready[active]+r.transfer;
+ let ready=first,previous=null;
+ for(const prev of s.events){if(prev.at>=e.at)break;if(prev.resource===active){ready=prev.available_again;previous=prev.task}}
+ if(!e.resource && (ts.get(e.task).eligible.length>1 && !s.reserved))return e.reason;
+ const gap=e.at-ready;
+ if(!e.resource && gap>=0)return e.reason;
+ const time=gap<0?(-gap)+" dk geç":gap>0?gap+" dk önce":"tam zamanında";
+ return active+" · "+(ready===first?clock(s.ready[active])+" hazır + "+r.transfer+" dk geçiş":previous+" görevi ve geçiş sonrası")+" → "+clock(ready)+" ("+time+")";
+}
+function liveTable(){
+ const b=$("live");if(!b.parentElement.open)return;
+ const table=node("table"),head=node("tr");
+ ["Kaynak","01 · Durum","02 · Durum"].forEach(n=>head.append(node("th",n)));table.append(head);
+ for(const r of m.resources){
+   const row=node("tr");row.append(node("td",r.id));
+   for(const s of ss){
+     const assigned=s.events.filter(e=>e.resource===r.id&&e.at<=minute).at(-1);
+     const busy=assigned&&assigned.end>minute;
+     const free=assigned?.available_again??(s.ready[r.id]+r.transfer);
+     const state=busy?"Görevde · "+assigned.task:minute<free?"Bekliyor · "+clock(free):"Hazır";
+     row.append(node("td",state+(s.reserved&&!s.reserved.includes(r.id)?" · ayrılmadı":"")))
+   }table.append(row)
+ }b.replaceChildren(table)
+}
+$("live").parentElement.ontoggle=liveTable;
+function paint(force=false){
+ const time=Math.floor(minute);if(force||time!==lastFloor)$("time").setAttribute("aria-valuetext",clock(minute));
+ $("time").value=minute;put("clock",clock(minute));if(hasCalendar)put("clockDate",humanDate(Math.floor(minute/1440))+" · "+monthOf(Math.floor(minute/1440)).slice(0,4)+(!daily.has(Math.floor(minute/1440))?" · Plan kaydı yok":""));
+ for(let i=0;i<2;i++){
+  const s=ss[i],e=s.events[current],card=cards[i];
+  const selected=resource||e.resource||s.reserved?.[0]||ts.get(e.task).eligible[0];
+  card.canvas.dataset.selected=selected;
+  try{views[i]?.draw(minute,selected)}catch{views[i]=null;card.err.hidden=false}
+  if(follow&&playing)views[i]?.preset("focus");
+  if(!force&&lastFloor===time)continue;
+  card.info.textContent=clock(minute)+(s.reserved?" · Ayrılan "+s.reserved.join(" + "):" · "+e.task);
+  card.note.style.borderLeftColor=minute<e.at?"var(--line)":e.resource?"#0b9981":"#dd7926";
+  const phase=minute<e.at?"Planlı":e.resource?(minute<e.end?"Görevde":"Tamamlandı"):"Karşılanamadı";
+  card.a.textContent=e.task+" · "+clock(e.at)+" · "+phase+(e.resource?" · "+e.resource:"");
+  card.b.textContent=minute>=e.at?detail(ss[i],e):"Seçilen görev henüz başlamadı.";
+ }
+ if(force||lastFloor!==time)liveTable();lastFloor=time;
+}
+function refresh(){
+ selector.value=String(current);grid();viz();paint(true);syncDay();
+ const e=events[current],t=ts.get(e.task);
+ put("trace","Seçili görev "+e.task+" · Satır "+e.row+" · "+clock(e.at)+"–"+clock(e.end)+" · Uygun kaynaklar "+t.eligible.join(", ")+" · Bilgi saati "+clock(t.known));
+}
+put("realization",m.reserve?"H1 · rezervasyon":"Seçili koşu · "+(st.uncertain?"erken sınır":"sabit zaman"));
+const tl=$("time");tl.min=lo;tl.max=hi;
+const times=[...new Set(events.map(e=>e.at))];
+
+// The first and last worlds reuse the same scene objects. No new draws or sampling here.
+const daily = new Map((st.daily||[]).map(r=>[r.day,r]));
+const origin = Date.parse(m.origin.slice(0,10)+"T00:00:00Z"), dayMs=86400000;
+const monthOf=i=>new Date(origin+i*dayMs).toISOString().slice(0,7);
+const humanDate=i=>new Date(origin+i*dayMs).toLocaleDateString("tr-TR",{day:"numeric",month:"long",timeZone:"UTC"});
+const indices=new Map();
+events.forEach((e,i)=>{
+ const day=Math.floor(e.at/1440);
+ if(!indices.has(day))indices.set(day,[]);
+ indices.get(day).push(i)
+});
+let displayedMonth="",pickedDay=-1;
+const hasCalendar=daily.size>1||daily.size===1&&st.daily[0].day!==0;
+function jump(i){
+ resource="";$("filter").value="";only=false;$("only").setAttribute("aria-pressed","false");
+ page=Math.floor(i/25);focus(i);
+ const row=$("events").querySelector(".sel");
+ if(row){const box=$("events").closest(".scroll");box.scrollTop=row.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-46}
+}
+function jumpDay(day){
+ const list=indices.get(day);
+ jump(list.find(i=>ss[0].events[i].resource!==ss[1].events[i].resource)
+      ??list.find(i=>ss.some(s=>s.events[i].resource===null))??list[0])
+}
+function renderMonth(key){
+ const first=new Date(key+"-01T00:00:00Z");
+ const yearSpan=monthOf(0).slice(0,4)!==monthOf(st.daily.at(-1).day).slice(0,4);
+ const count=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+ const start=Math.round((first-origin)/dayMs);
+ const strip=$("days");strip.replaceChildren();displayedMonth=key;
+ put("month",first.toLocaleDateString("tr-TR",{month:"long",year:"numeric",timeZone:"UTC"}));
+ let planned=0;
+ for(let i=0;i<count;i++){
+   const day=start+i,r=daily.get(day),text=humanDate(day)+(yearSpan?" "+key.slice(0,4):"");
+   if(!r){
+     const el=node("span",i+1,"none");el.append(node("span","—","meter"));
+     el.title=text+" · Plan kaydı yok";el.setAttribute("aria-label",el.title);el.setAttribute("role","img");
+     strip.append(el);continue
+   }
+   planned++;
+   const b=button(i+1,()=>jumpDay(day));b.dataset.day=day;
+   const label=text+" · "+r.tasks+" görev · "+st.trials+" taramada açık görülen tekrar, mevcut "+r.base.hits+", alternatif "+r.policy.hits;
+   b.title=label;b.setAttribute("aria-label",label);b.setAttribute("aria-pressed",String(day===pickedDay));
+   const meter=node("span",undefined,"meter");meter.setAttribute("aria-hidden","true");
+   for(const col of [r.base,r.policy]){
+     const mark=node("i");mark.style.height=100*col.hits/st.trials+"%";
+     if(!col.hits)mark.className="zero";meter.append(mark)
+   }
+   b.append(meter);strip.append(b)
+ }
+ put("coverage",planned+" gün planlı · — Plan kaydı yok");
+ $("dayLabel").parentElement.hidden=monthOf(pickedDay)!==key;
+ $("sample").hidden=monthOf(pickedDay)!==key;
+ $("back").disabled=key<=monthOf(0);$("forward").disabled=key>=monthOf(st.daily.at(-1).day)
+}
+function browseMonth(step){
+ const first=new Date(displayedMonth+"-01T00:00:00Z");
+ first.setUTCMonth(first.getUTCMonth()+step);
+ renderMonth(first.toISOString().slice(0,7))
+}
+$("back").onclick=()=>browseMonth(-1);$("forward").onclick=()=>browseMonth(1);
+function syncDay(){
+ if(!hasCalendar)return;
+ const day=Math.floor(events[current].at/1440),r=daily.get(day);
+ $("agenda").hidden=false;
+ if(pickedDay!==day||displayedMonth!==monthOf(day)){
+   pickedDay=day;
+   if(displayedMonth!==monthOf(day))renderMonth(monthOf(day));
+   $("dayLabel").parentElement.hidden=$("sample").hidden=false;
+   for(const b of $("days").querySelectorAll("button"))b.setAttribute("aria-pressed",String(+b.dataset.day===day));
+   const el=$("days").querySelector('[aria-pressed="true"]');
+   if(el)$("days").scrollLeft=el.offsetLeft-$("days").offsetLeft-$("days").clientWidth/2
+ }
+ const which=lateMode?"late":"early";
+ put("dayLabel",humanDate(day)+" · "+r.tasks+" görev");
+ put("outcome","Açık görülen tekrar sayısı · "+r.base.hits+"/"+st.trials+" → "+r.policy.hits+"/"+st.trials+
+     "   ·   Ortalama açık görev "+fmt(r.base.total/st.trials)+" → "+fmt(r.policy.total/st.trials)+
+     "   ·   Seçili koşuda o gün "+r.base[which]+" → "+r.policy[which]+" açık");
+ const draws=Math.max(0,st.trials-2);
+ const note=st.exact?"Ayrık tam sayım. ":st.uncertain?(draws?"Uçlar hariç "+draws+" çekilişte açık görülen tekrar "+r.base.sample_hits+" → "+r.policy.sample_hits+". ":
+ "Rastgele çekiliş yok. "):"Sabit zamanlar. ";
+ const offscreen=[r.base,r.policy].some(col=>col.sample_hits>0&&col.early===0&&col.late===0);
+ put("sample",(offscreen?"Dikkat, bir düzende açık yalnız ara çekilişlerde görüldü. ":"")+note+"Çubuklar taramayı, sahneler seçili koşuyu gösterir. Sıfır gözlem garanti vermez. Bu bir saha tahmini değildir.")
+}
+function resetDifference(){
+ $("diff").disabled=!diff;
+ put("diff",diff?"İlk ayrışma · "+clock(diff.at):"Atamalar aynı");
+ $("ticks").replaceChildren();
+ for(const t of times.filter((x,i)=>i%Math.ceil(times.length/150)===0||x===diff?.at)){
+   const el=node("i");el.style.left=((t-lo)/duration*100)+"%";
+   if(t===diff?.at)el.className="gold";$("ticks").append(el)
+ }
+}
+resetDifference();
+$("boundary").hidden=!d.late_scenarios;
+$("boundary").onchange=()=>{
+ pause();lateMode=$("boundary").value==="late";
+ ss=lateMode?d.late_scenarios:d.scenarios;events=ss[0].events;diff=lateMode?d.late_diff:d.first_diff;
+ for(const [i,s] of ss.entries()){
+   views[i]?.useScenario(s);
+   cards[i].miss.textContent=(multi?"Tüm plan · ":"")+s.missed+" açık / "+events.length+" görev";
+   cards[i].miss.className=s.missed?"chip bad":"chip ok"
+ }
+ put("realization","Seçili koşu · "+(lateMode?"geç sınır":"erken sınır"));
+ resetDifference();jump(current)
+};
+
+function seek(v){
+ minute=Math.max(lo,Math.min(hi,v));let a=0,b=events.length;
+ while(a<b){const x=(a+b)>>1;if(events[x].at<=minute)a=x+1;else b=x}
+ const idx=Math.max(0,a-1);
+ if(events[idx].at!==events[current].at){
+   current=diff?.at===events[idx].at?lookup.get(diff.task):idx;
+   page=Math.max(0,Math.floor(viewRows.indexOf(current)/25));refresh()
+ }else paint()
+}
+function pause(){
+ playing=false;cancelAnimationFrame(raf);put("play","▶");$("play").setAttribute("aria-label","Oynat")
+}
+function loop(t){
+ if(!playing)return;
+ const dt=Math.max(0,Math.min(.08,(t-prevTime)/1000));prevTime=t;
+ seek(minute+dt*Number($("rate").value));
+ if(minute>=hi)pause();else raf=requestAnimationFrame(loop)
+}
+$("play").onclick=()=>{
+ if(playing)return pause();if(minute>=hi)seek(lo);
+ playing=true;prevTime=performance.now();put("play","Ⅱ");$("play").setAttribute("aria-label","Duraklat");raf=requestAnimationFrame(loop)
+};
+tl.oninput=()=>{pause();seek(+tl.value)};
+$("diff").onclick=()=>jump(lookup.get(diff.task));
+$("filter").onchange=e=>selectResource(e.target.value);
+$("chartType").onchange=e=>{chartType=e.target.value;viz()};
+$("prev").onclick=()=>{page--;refresh()};$("next").onclick=()=>{page++;refresh()};
+$("theme").onclick=()=>put("theme",document.body.classList.toggle("night")?"Açık tema":"Koyu tema");
+$("only").onclick=()=>{only=!only;page=0;$("only").setAttribute("aria-pressed",String(only));refresh()};
+$("sync").onclick=()=>{linked=!linked;$("sync").setAttribute("aria-pressed",String(linked));if(linked&&views[0])views[1]?.setCamera(views[0].getCamera())};
+function preset(k){views.forEach(s=>s?.preset(k))}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>preset(b.dataset.view));
+document.addEventListener("keydown",e=>{if(e.target!==document.body)return;if(e.code==="Space"){e.preventDefault();$("play").click()}if(e.code==="KeyR")preset("reset")});
+window.__THREE_DIRECTOR__={duration,setPaused(y){if(y)pause();else if(!playing)$("play").click()},setTime(t){pause();seek(lo+t)},step(dt){pause();seek(minute+dt)},getStats(){return views.map(v=>v?.stats()??null)},getTime(){return minute-lo}};
+refresh();
+})();
+</script>
+</html>
