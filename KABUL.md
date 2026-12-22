@@ -1,22 +1,18 @@
-# 0.6.0 · Yerel test defteri
+# 0.6.1 · Yerel test defteri
 
 22 Aralık 2026 · [Başlangıç](BASLA.md) · [Fizibilite](FIZIBILITE.md) · [İzlenebilirlik](simulation-studio-pro/references/p3.csv)
 
-Kapsam iki sayı düzeltmesi ve P3'ün ilk sentetik deneyi. Genel P3 ve saha kabulü açık. İlk inceleme sonrasında fizibilite notundaki sansür saatleri düzeltildi ve saat yazımı açıklandı. Hesaplar ve skill paketi değişmedi. İkinci inceleme sınırlı yerel deneyi onayladı.
+## 1 · Karma süreler
 
-## 1 · Süre hataları
+`1 bin 500 dakika` önizlemede 500 gösteriyordu. Eski yönlendirici de “bin” sözcüğünü kaynak olarak seçebiliyordu. Yeni ortak denetim iki yolda da süreyi ve hedefi boş bırakır, inceleme ister ve deneyi çalıştırmaz. `1500 dakika` ve `1,5 saat` sırasıyla 1500 ve 90 dakika verir.
 
-Aynı dört test yöntemi 0.5.1'de **25 alt kontrolde** kaldı. Geçerli küçük CSV'de yalnız süre hücresi veya yalnız `--kesim` değiştirildi. Doğal dilde `1 500 dakika` yazıldığında 500 görünüyordu. Ortak okuyucu süre için binlik ayırıcıyı tahmin etmiyor. Doğal dilde bölünmüş sayı inceleme gerektiriyor. Öneri, hedef, dakika ve birim boş. Tablo ve kesim hatasında çıktı üretmeden çıkış kodu 2.
+İlk testte 33 alt kontrol başarısız oldu. Düzeltmeden sonra beş test yöntemi geçti. ASCII büyük harf, görünmez ayraç ve bitişik yazım gibi ek örneklerde 18 alt kontrol başarısız oldu. İkinci düzeltme sonrasında beş yöntem tekrar geçti. Türkçe yorumlama sınırlı kalıpları kapsar.
 
-- İlk 25 kontrolün hatası sıfıra indi. Bağımsız denetçinin kesme işareti ve boşluklu nokta örneklerinde 8, iki taraflı boşluk ve görünmez ayraç örneklerinde 12 ek başarısız kontrol de aynı betiklerle sıfıra indi.
-- `1000` dakika, `1,5 saat`, `1.5 saat`, `09:00` ve `1.000,50 TL` kendi bağlamlarında geçerli. TL hücresinin ayırıcıları korunuyor. `1.000` gibi tam üç ondalık basamaklı süreler belirsiz sayılıyor. Süreyi ayraçsız tam dakika yazın.
-- Okuyucu değiştiği için ilk paket denemesinde katalog üç kontrolde eski bağımlılık özetini reddetti. Önceki özet tarihsel kayıtta kaldı. Yeni dosya özetiyle sekiz küçük kuyruk deneyi tekrar geçti. Hatalı özet ve değiştirilmiş iz hâlâ reddediliyor. Eski kabul bu pakete taşınmadı.
-
-**Saat yazımı** · CSV ve `--kesim` alanında saat on için `10:00` veya başlangıçtan itibaren `600` dakika girin. Birimsiz `10.00` girdisini okuyucu ondalık dakika olarak yorumlar ve 10 dakika kabul eder. Metinlerdeki noktalı saatleri doğrudan bu alanlara kopyalamayın.
-
-**Kalan yazım sorunu** · `1 bin 500 dakika` önizlemesinde 500 görünebilir. Hedef ve öneri boştur. `dene` çalışmayı durdurur ve çıkış kodu 2 verir. `1500 dakika` yazın.
+CSV ve `--kesim` için `1.000` reddedilir. Saat on için `10:00` ya da `600` girin. `10.00` on dakika olarak okunur.
 
 ## 2 · Hesaplar ve kapsam
+
+Aşağıdaki saha, çizim ve film kanıtları 0.6.0 deneyine aittir. 0.6.1 ile aynı üç saha dosyası yeniden doğrulandı. Saha girdileri, hesap, model sürümü, Blender kopyası ve video değişmedi.
 
 | Test | Gözlenen | Sınır |
 |---|---|---|
@@ -28,28 +24,29 @@ Aynı dört test yöntemi 0.5.1'de **25 alt kontrolde** kaldı. Geçerli küçü
 | T08, T09a, T11a | Chrome 159.0.8154.108, altı genişlik 320–1920 px, genel sayfa taşması yok. Zaman geri dönüşünde iki 3B tuval birebir aynı. WebGL kapatıldığında sayısal tablo, odak ve klavye işledi. Dış ağ isteği sıfır. | Tek motor ve tek bilgisayar. Geniş tablolar yatay kayar. Tam erişilebilirlik veya kullanıcı kabulü yok. |
 | T14 ve yerel tekrar | Bozuk özet, değişen SVG ve iz, izin, eski sonuç, yeni hedef ve şema retleri. Temiz Türkçe klasörde yeniden hesaplanan HTML, JSON ve SVG baytları aynı. | 0.5.1 kendi dizininde. Yeni T12 canlı istemci denemesi yapılmadı. |
 
-## 3 · Performans ve görüntü
+## 3 · Görsel performans
 
-T10 için ayrı büyük görev raporu kullanıldı. 1080p, her iki görünümde 200 kaynak, 10.000 görev, beş ayrı Chrome açılışı, 100 kare ve 30 seçim. Test sayfası 4.713.927 bayt. Bu ölçüm P3'ün altı hatlı filminden ayrı.
+Chrome 159, 1920 × 1080, 10.000 görev ve iki eş zamanlı 3B görünüm. Her birinde 200 kaynak, 10.504 üçgen ve üç çizim çağrısı var. Yeni üretilen görev raporu 4.715.368 bayt. Her yolda beş açılış, ilk oturumda 100 kare ve 30 seçim ölçüldü.
 
-| Çizim yolu | En uzun açılış | Kare p95 | Seçim p95 | Sonuç |
-|---|---:|---:|---:|---|
-| Chrome varsayılan Intel UHD 770, D3D11, sürücü 32.0.101.7092 | 865 ms | 18,1 ms | 36,2 ms | Yerel süre hedeflerini sağladı |
-| Zorlanmış SwiftShader | 1.927 ms | 66,7 ms | 115,8 ms | 33,3 ms kare sınırını aştı |
+| Çizim | En uzun açılış | Kare p95 | Seçim p95 | En yüksek RAM örneği |
+|---|---:|---:|---:|---:|
+| Önceki 0.6.0, SwiftShader | 1.608 ms | 66,7 ms | 101,2 ms | 838 MiB |
+| 0.6.1, SwiftShader | 1.956 ms | 50,1 ms | 116,5 ms | 1.768 MiB |
+| 0.6.1, Intel UHD 770, D3D11, 32.0.101.7092 | 1.072 ms | 18,1 ms | 36,1 ms | 825 MiB |
 
-Donanım yolunda işlem grubu tepe taahhüt belleği 767.717.376 bayt, tarayıcı çalışma kümesi örneklerinin en büyüğü 848 MiB. Anlık örnekler tam tepe fiziksel RAM veya VRAM ölçümü sayılmaz. Yazılımsal çizimde gölgelendirme ve kenar yumuşatma denemeleri 50,1 ms'ye indi ancak eşiği geçmedi. Bu değişiklikler pakete alınmadı.
+Yazılım çizicisinde 28’den fazla kaynak için daha basit bir ışık hesabı kullanılır ve kenar yumuşatma kapatılır. İnce çizgiler tırtıklı görünebilir. Sürücü belirlenemezse standart görünüm kalır. Renkler yalnız durum değiştiğinde yeniden gönderilir. 33,3 ms kare hedefi SwiftShader’da hâlâ aşılır. Bellek örnekleri başlangıçtan sonra görülen Chrome süreçlerini içerir. Başka oturumlarla çakışabilir ve kesin tepeyi göstermez.
 
-İlk sürümde tüm sayfa PNG karşılaştırması, sahne dışındaki üç piksel farkına takıldı. Son sınamada iki tuvalin pikselleri ile seçili yıl ve açık sayıları ayrı karşılaştırıldı. İkinci görsel turda devreye alınan hat etiketi, malzeme yansıması, pencereler ve zemin işaretleri eklendi. Birim, saat ve kademe kaydı aynı kaldı. Video sessizdir. 240 kare otomatik olarak kontrol edildi. Videodan çözülen beş örnek kare görsel olarak incelendi. Sentezlenmiş görünümde kişisel veya kurumsal varlık kullanılmadı.
+İki tuvalde ileri ve geri zaman örnekleri, kamera, seçim, 390 piksel genişlik, WebGL kapalıyken tablo ve hata görünümü kontrol edildi. Yerel sayfa testinde dış istek yoktu. Bu iyileştirme yeni görev raporları içindir. Sabit saha demosunu veya eski HTML raporlarını değiştirmez.
 
 ## 4 · Tekrar üretim ve açıklık
 
-`python -B -X utf8 -m unittest discover -s tests -v` ile Python 3.12 ortamında 121 başarılı, 5 isteğe bağlı test atlandı. Yayın kütüphaneleri ve yerel çözücü ortamıyla aynı test keşfi **126/126**. İki ölçümde de 100.000 tekrarlı sınama 7,672 sn, ağ 0, alt süreç 0. Tekrar sınamasında 126 test geçti. Son 100.000 tekrar 7,281 sn sürdü, ağ ve alt süreç sayısı sıfırdı. Yeni paket kurulmadı.
+`python -B -X utf8 -m unittest discover -s tests -v` ile Python 3.12 ortamında 122 başarılı ve 5 isteğe bağlı atlama. Ek bağımlılıklar hazırken **127/127** başarılı. Son tam sınamada 100.000 tekrar 7,344 saniye, ağ isteği 0, alt süreç 0.
 
 [Skill ZIP](simulation-studio-pro.zip) içinde 82 dosya ve [kilitte](simulation-studio-pro/references/lock.json) 81 dosya özeti. Three.js r187, paket içinde [MIT bildirimiyle](simulation-studio-pro/assets/LICENSE-three.txt) bulunur. Özgün prosedürel çizimler ve örnek varlıklar yerel deneme içindir. Blender, Node, Chrome, Playwright ve Python dağıtılmıyor. Harici veri, font dosyası, müzik veya HDRI yok. Proje geneli için ayrıca lisans belirtilmedi. Yayımlanan Blender kopyasının dosya seçicisindeki yerel dizin ve dosya adı kalıntıları temizlendi ve sahnenin 815 nesnesi ile beş yıllık geçişleri yeniden doğrulandı.
 
 | Öğe | SHA-256 |
 |---|---|
-| ZIP | `05902b33b5203e7c5b0c9303a912a72e072113b97afbb576caf9f6efe17c31b0` |
+| ZIP | `ffe75a7a79b6b49bbbc1b8a1f4fb58ab959116ac3a796a84b0872982879a22a2` |
 | Deney kimliği | `f44d3c07ca6c38937a2b7290eeaad6a70eed635b60dbf22e65a0631e2dc73fbe` |
 | Blender | `c2689b25bcb20c38c3b00f6dcaff397a588f94baaa3b46e62a1b07b4627b1c60` |
 | MP4 | `4b54db0869077a45f23fe91b2f6283f4197c11e06c76e5af183a35b87f8b3707` |
@@ -58,4 +55,4 @@ Donanım yolunda işlem grubu tepe taahhüt belleği 767.717.376 bayt, tarayıc�
 
 ## English summary
 
-All 126 tests passed with optional dependencies available. The two-view benchmark met local timing targets on Intel graphics and missed the frame-time target under forced software rendering. The field, second-device and user acceptance gates remain open.
+All 127 tests passed with optional dependencies available. The two-view benchmark met local timing targets on Intel graphics and missed the frame-time target under forced software rendering. The field, second-device and user acceptance gates remain open.

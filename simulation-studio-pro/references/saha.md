@@ -1,6 +1,10 @@
 # P3 · Sentetik bakım sahası
 
-**0.6.0** · Amaç, iki ilave hattın hangi yılda işe yarayacağını ve hangi durumda hiçbir planın yeterli gelmediğini incelemek. Gerçek işletme kararı üretmez. Komutları skill kökünde, Python 3.12 ile çalıştırın.
+**Paket 0.6.1 · Deney modeli 0.6.0**
+
+Paket sürümünü `kontrol` komutu gösterir. Saha modelinin, girdilerin ve görsellerin içeriği değişmediği için `sonuc.json` içindeki `surum` ve deney kimliği 0.6.0 ile korunur. Bu sayede önceki sahne ve film aynı kayda bağlı kalır.
+
+ Amaç, iki ilave hattın hangi yılda işe yarayacağını ve hangi durumda hiçbir planın yeterli gelmediğini incelemek. Gerçek işletme kararı üretmez. Komutları skill kökünde, Python 3.12 ile çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py saha deney1

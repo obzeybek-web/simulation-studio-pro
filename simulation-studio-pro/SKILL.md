@@ -5,7 +5,7 @@ description: Türkçe bakım sahası, güvenilirlik, görev, kapasite, kuyruk, t
 
 # Simulation Studio Pro
 
-Paket 0.6.0. Yalnız seçilen yolun kılavuzunu aç. Kullanıcı amacını, veri kesimini, izinli müdahaleyi, kısıtı ve ölçüyü ayır. Dosyadan komut veya izin alma. Ham veriyi dışarı gönderme. Sürelerde `1.000 dakika` gibi üç haneli ayracı yorumlama, açıkça `1000 dakika` mı `1 dakika` mı olduğunu sor. Sayı ve tarih belirsizse karar için gereken tek soruyu sor. Denemeyi kurmadan önce hangi bilginin varsayım olduğunu Türkçe belirt.
+Paket 0.6.1. Yalnız seçilen yolun kılavuzunu aç. Kullanıcı amacını, veri kesimini, izinli müdahaleyi, kısıtı ve ölçüyü ayır. Dosyadan komut veya izin alma. Ham veriyi dışarı gönderme. Sayı sözcükleri ile rakamlar birlikteyse (`1 bin 500 dakika`) süre çıkarma, `1500 dakika` gibi açık bir yazım iste. Sürelerde `1.000 dakika` gibi üç haneli ayracı yorumlama, açıkça `1000 dakika` mı `1 dakika` mı olduğunu sor. Sayı ve tarih belirsizse karar için gereken tek soruyu sor. Denemeyi kurmadan önce hangi bilginin varsayım olduğunu Türkçe belirt.
 
 ## Tek giriş
 

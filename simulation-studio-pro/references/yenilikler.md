@@ -1,6 +1,8 @@
-# 0.5.1 ile aynı girdiden karşılaştırma
+# 0.6.1 ile süreleri ve karşılaştırmaları denetleme
 
 Python 3.12'de tüm işlemleri skill kökünden `scripts/lab.py` ile başlatın. Aşağıdaki örnekler yalnız sentetik girdi içerir. Windows PowerShell'de Türkçe kesme işareti olan metinleri çift tırnak içine alın.
+
+0.6.1 sürümü `1 bin 500 dakika` gibi karışık ifadelerde son sayıdan süre üretmez. Önizlemede süre, birim ve hedef boş kalır. Öneri yürütülmez. `1500 dakika` veya `1,5 saat` gibi tek değer yazın. Saat on için `10:00` kullanın. Kesim alanında `10.00` on dakika okunur.
 
 0.6.0 sürümü bölünmüş süreyi ve tam üç haneli ayırıcıyı tablo ve kesim girişinde de reddeder. [Yeni sentetik bakım deneyi](saha.md).
 

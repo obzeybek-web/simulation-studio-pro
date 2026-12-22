@@ -1,8 +1,19 @@
 (function(){
 'use strict';
+// Probe once for large scenes. Keep the normal renderer when the driver is hidden.
+let cpuRaster;
+ function softwareRenderer(){
+   const probe=document.createElement('canvas').getContext('webgl2',{powerPreference:'low-power'});
+   if(!probe)return false;
+   const debug=probe.getExtension('WEBGL_debug_renderer_info');
+   const name=debug?probe.getParameter(debug.UNMASKED_RENDERER_WEBGL):'';
+   probe.getExtension('WEBGL_lose_context')?.loseContext();
+   return /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(name);
+ }
 window.makeScene=function(canvas,model,scenario,onPick,onCamera){
  const T=window.THREE,rail=model.kind==='rail',depot=model.kind==='depot',n=model.resources.length,dense=n>6,tiny=n>28;
- const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'}),scene=new T.Scene(),camera=new T.OrthographicCamera(-20,20,10,-10,.1,1600);
+ const simple=tiny&&(cpuRaster??=softwareRenderer());
+ const renderer=new T.WebGLRenderer({canvas,antialias:!simple,powerPreference:'low-power'}),scene=new T.Scene(),camera=new T.OrthographicCamera(-20,20,10,-10,.1,1600);
  const controls=new T.OrbitControls(camera,canvas),vec=(...v)=>new T.Vector3(...v);
  controls.minZoom=.63; controls.maxZoom=Math.max(5,Math.sqrt(n)*1.45);
  controls.minPolarAngle=.003; controls.maxPolarAngle=Math.PI*.49;
@@ -17,7 +28,20 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
    sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(1024,1024);sun.shadow.normalBias=.027;sun.shadow.bias=-.00022;
  }
  const colors=[0xf18819,0x10946e,0x167ae2],ink=0x21394b,steel=0x526d81,pale=0xd4e2e9,white=0xfafcfd,yellow=0xffbd37,glass=0x153346;
- const mat=new T.MeshStandardMaterial({roughness:.73,metalness:.09});
+ // Tiny vehicles and track use only axis-aligned boxes. Their planar faces
+ // have constant diffuse illumination under the fixed hemisphere and sun.
+ const mat=simple?new T.ShaderMaterial({
+   vertexShader:`varying vec3 lit;
+     void main(){
+       vec3 sky=mix(vec3(.48,.60,.72),vec3(.92,.97,1.),normal.y*.5+.5);
+       float sun=max(0.,dot(normal,normalize(vec3(9.,22.,12.))));
+       vec3 color=instanceColor*(sky*.61+vec3(.71,.64,.55)*sun);
+       lit=mix(1.055*pow(color,vec3(1./2.4))-.055,12.92*color,lessThanEqual(color,vec3(.0031308)));
+       gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+     }`,
+   fragmentShader:`varying vec3 lit;
+     void main(){gl_FragColor=vec4(lit,1.);}`
+ }):new T.MeshStandardMaterial({roughness:.73,metalness:.09});
  const cube=new T.BoxGeometry(),cyl=new T.CylinderGeometry(.5,.5,1,14),tree=new T.IcosahedronGeometry(.5,0);
  const groups=new Map(),obj=new T.Object3D(),tint=new T.Color(),batches=[],pickables=[],sprites=[],textures=[],states=[];
  let owner=null;
@@ -226,7 +250,7 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
  function draw(minute,selected){
    if(dead)return;
    sel=selected;
-   let changed=false;
+   let changed=false,recolor=false;
    for(const st of states){
      let next=st.ready,active;
      for(const e of st.events){
@@ -239,16 +263,16 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
      if(index!==st.index||chosen!==st.chosen)labelFor(st,index,chosen);
      st.chosen=chosen;
      if(st.dx===dx&&st.index===index)continue;
-     changed=true;st.dx=dx;st.index=index;
+     const colorChanged=st.index!==index;recolor||=colorChanged;changed=true;st.dx=dx;st.index=index;
      offset.makeTranslation(st.x+dx,0,st.z);
      for(const p of st.parts){
        p.mesh.setMatrixAt(p.i,placed.multiplyMatrices(offset,p.m));
-       if(p.c===null)p.mesh.setColorAt(p.i,tint.setHex(colors[index]));
+       if(colorChanged&&p.c===null)p.mesh.setColorAt(p.i,tint.setHex(colors[index]));
      }
      st.sprite.position.set(st.x+dx-(depot?7.91:7.02),1.83,st.z);
    }
    if(changed)for(const m of batches){
-     m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.boundingSphere=null;
+     m.instanceMatrix.needsUpdate=true;if(recolor&&m.instanceColor)m.instanceColor.needsUpdate=true;m.boundingSphere=null;
    }
    paint();
  }
@@ -307,7 +331,7 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
  camera.position.copy(vec(dense?.19:.38,dense?.93:.64,1).normalize().multiplyScalar(Math.max(65,W+D*2)).add(controls.target));
  controls.update();controls.addEventListener('change',sync);
  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointerup',up);
- function stats(){const a=renderer.info.render;return {calls:a.calls,triangles:a.triangles,instances:states.length,draws}}
+ function stats(){const a=renderer.info.render;return {calls:a.calls,triangles:a.triangles,instances:states.length,draws,material:simple?"compact":"standard"}}
  function dispose(){
    if(dead)return;dead=true;observer.disconnect();controls.removeEventListener('change',sync);controls.dispose();
    canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);

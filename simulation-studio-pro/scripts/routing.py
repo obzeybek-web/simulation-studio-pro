@@ -23,9 +23,19 @@ def route(prompt):
     return dict(code=None, boundary="Soru için amaç ve uygunluk kuralını netleştir.",automatic=False)
 
 
+# Yalnız süreye bitişik sayı sözcüğünü denetle. "Kabin 5 dk" bir kaynak,
+# "1bin 500 dk" ise son grubu tek başına yorumlanamayacak bir süredir.
+MIXED_TIME = re.compile(
+    r"\b(?:\d*(?:sıfır|bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|otuz|kırk|"
+    r"elli|altmış|yetmiş|seksen|doksan|yüz|b[iı]n|m[iı]lyon|m[iı]lyar|tr[iı]lyon|buçuk|yarım)"
+    r"|\d+\s*(?:sa|saat|dk|dakika))"
+    r"[\s,._\u200b-\u200f\u2060\ufeff-]*(?:ve\s+)?\d+(?:[.,]\d+)?\s*(?:dk|dakika|sa|saat)\b"
+)
+
+
 def split_number(text):
     """Avoid extracting the last group of a broken numeral as a duration."""
-    return bool(AMBIGUOUS_GROUP.search(text)
+    return bool(AMBIGUOUS_GROUP.search(text) or MIXED_TIME.search(text)
                 or re.search(r"\d(?![.,]\d)[\W_]+\d", text))
 
 

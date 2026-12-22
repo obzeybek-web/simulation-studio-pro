@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "format": "local-1",
   "runtime": [
     "CPython 3.12.10 · standard library · PSF-2.0 · external",
@@ -11,8 +11,16 @@
   ],
   "files": [
     {
+      "file": "SKILL.md",
+      "sha256": "c68e6da99c82791ced667d3c001b2fa57d66f727bbaadbcf52f7027e1ffd7c1d"
+    },
+    {
       "file": "agents/openai.yaml",
       "sha256": "122db69a67f85aa7c5d28a12f1b5140a8e5ef7f695668747d33cc1973fb314b3"
+    },
+    {
+      "file": "assets/LICENSE-three.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
     },
     {
       "file": "assets/lab.html",
@@ -21,10 +29,6 @@
     {
       "file": "assets/lab.js",
       "sha256": "c0515d89c9bb56f5edee4c8d61ebbc90955a963ae33b963e4ebaaad88294d19a"
-    },
-    {
-      "file": "assets/LICENSE-three.txt",
-      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
     },
     {
       "file": "assets/plots.js",
@@ -36,7 +40,7 @@
     },
     {
       "file": "assets/scene.js",
-      "sha256": "05df15ff4695a8d961b2e85b1a98d483e3088073bed0cce6cd6be101c393bfb3"
+      "sha256": "e5a6ab9bbb0633cc98b467c9cd7893cfb5e7b0b59a7f3cf190a3c5147a97f056"
     },
     {
       "file": "assets/site.html",
@@ -140,7 +144,7 @@
     },
     {
       "file": "references/saha.md",
-      "sha256": "687167daf4e38838afdb8368c5548a214ee21eda3497dd2d6ca756b76b8c5f5e"
+      "sha256": "1256bea5e2b492dcc0419e23307b8a29aefdfbd1a17a58b0d3c2dc2dd97d701b"
     },
     {
       "file": "references/scope.csv",
@@ -156,7 +160,7 @@
     },
     {
       "file": "references/yenilikler.md",
-      "sha256": "b7badca8998c22c6af84949ce62c6cc23fb1d6d294eb988cb8046a637fccb408"
+      "sha256": "b5da5a043d4ad15a8417b6617b2f2d9dc3e8f2191caf3516449cabb25a4a25df"
     },
     {
       "file": "scripts/blender_site.py",
@@ -192,7 +196,7 @@
     },
     {
       "file": "scripts/lab.py",
-      "sha256": "d6d0267180a6e08eb7fa543dcb21046ebc5de947b01e2a49d33bc472768ca3f6"
+      "sha256": "ab0b2432c059f86178885c603b07dc2a33c97b8470e343688b1a1761ec0bf556"
     },
     {
       "file": "scripts/operations.py",
@@ -220,7 +224,7 @@
     },
     {
       "file": "scripts/routing.py",
-      "sha256": "e8566f086d20b8846cc7757a943611f14b1bcb08c1a5272af5cbd75a1b48737f"
+      "sha256": "b42ec51d960f7881855f330a732c5022d56246310fb49b7de1e9b7a83c8cb4b3"
     },
     {
       "file": "scripts/sectors.py",
@@ -245,10 +249,6 @@
     {
       "file": "scripts/turkce.py",
       "sha256": "077d62ed2d507226d23b5eb457cd5f82302c5bd86f26eea5af48cb6fd7c082ad"
-    },
-    {
-      "file": "SKILL.md",
-      "sha256": "dbe79776fe8ce5513ac569e4d02951f2fbd049d4a0604e25c8fddfdd508fe825"
     },
     {
       "file": "tests/test_acceptance.py",
@@ -292,7 +292,7 @@
     },
     {
       "file": "tests/test_notation.py",
-      "sha256": "9ee7dc64530072b2aba0f8c09abf853e5ebc93cd630f711578c80d3a2c577245"
+      "sha256": "6461e17adc155cdad4ff1af60a98168bf57205ae6a8c66cef01d4e4430f6a84a"
     },
     {
       "file": "tests/test_optimize.py",

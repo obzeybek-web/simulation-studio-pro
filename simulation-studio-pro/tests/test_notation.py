@@ -12,6 +12,10 @@ import lab
 import reader
 import routing
 
+MIXED = ("1 bin 500", "1 BİN 500", "1bin 500", "bin 500", "bir milyon 500",
+         "iki yüz 30", "1 milyon 2 bin 300", "1\u00a0bin\u202f500", "1 saat 20",
+         "1 BIN 500", "1 bin, 500", "1 bin\u200b 500", "1 bin ve 500", "1bin500", "1 bin-500")
+
 
 class TimeNotation(unittest.TestCase):
     def cli(self, *args):
@@ -37,7 +41,7 @@ class TimeNotation(unittest.TestCase):
                         self.assertEqual(json.loads(r.stdout)["profile"]["tasks"], 1)
 
     def test_grouped_text(self):
-        for value in ("1 . 500", "1 , 500", "1\u200b500", "1’500", "1. 500", "1 500", "1\u00a0500", "1\u202f500", "1 000 500", "1\t500", "1.000", "1,000"):
+        for value in ("1 . 500", "1 , 500", "1\u200b500", "1’500", "1. 500", "1 500", "1\u00a0500", "1\u202f500", "1 000 500", "1\t500", "1.000", "1,000", *MIXED):
             msg = f"A’yı {value} dakika erkene al ve görevleri karşılaştır"
             for sub in ("yorumla", "yonlendir", "kesfet"):
                 with self.subTest(value=value, sub=sub):
@@ -47,16 +51,36 @@ class TimeNotation(unittest.TestCase):
                     for key in ("dakika","birim","hedef","onerilen_erken_dk"):
                         self.assertIsNone(p[key], key)
                     self.assertFalse(p["calistir"] or p["dosya_izni"] or p["kapsamli_izin"])
+                    if sub != "yorumla":
+                        old = a["intent"] if sub == "yonlendir" else a["profile"]["parsed"]
+                        self.assertEqual((old["review"], old["shift"], old["target"]), (True, None, None))
             for sub in ("dene","butce","yuk"):
-                with self.assertRaises(ValueError):
+                with self.subTest(value=value, sub=sub), self.assertRaises(ValueError):
                     lab.main([sub,"--amac",msg])
+            with self.subTest(value=value, sub="sor"), self.assertRaises(ValueError):
+                lab.main(["sor", "rail", msg])
 
     def test_legacy_intent(self):
-        for num in ("1 . 500", "1 , 500", "1\u200b500", "1’500", "1. 500", "1 500", "1.000", "1,000"):
+        for num in ("1 . 500", "1 , 500", "1\u200b500", "1’500", "1. 500", "1 500", "1.000", "1,000", *MIXED):
             with self.subTest(num=num):
                 p = routing.intent(f"A’yı {num} dakika erkene al ve görevleri karşılaştır")
                 self.assertTrue(p["review"])
                 self.assertIsNone(p["shift"])
+                self.assertIsNone(p["target"])
+
+    def test_valid_names_and_durations(self):
+        for name, suffix, duration, expected in (("Kabin", "i", "1500 dakika", 1500),
+                                                  ("Onur", "u", "1,5 saat", 90),
+                                                  ("Bin", "i", "5 dk", 5)):
+            with self.subTest(name=name):
+                msg = f"{name}’{suffix} {duration} erkene al ve görevleri karşılaştır"
+                p = lab.intent(msg)
+                self.assertEqual((p["inceleme"], p["hedef"], p["onerilen_erken_dk"]), (False, name, expected))
+                old = routing.intent(msg)
+                self.assertEqual((old["review"], old["target"], old["shift"]), (False, name, expected))
+        self.assertEqual(routing.intent("Kabin 5 dk erken")["shift"], 5)
+        p = lab.intent("Ekip eklemeden beklemeyi 5 dk azalt")
+        self.assertEqual((p["inceleme"], p["dakika"], p["yeni_kaynak_yasak"]), (False, 5, True))
 
     def test_reader(self):
         for raw in ("1.000","1,000","2.000 saat","1,500 saat","1 500","1\u202f500 dk"):

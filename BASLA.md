@@ -1,8 +1,8 @@
-# Simulation Studio Pro 0.6.0
+# Simulation Studio Pro 0.6.1
 
-**P3 ilk sentetik çalışma** · 22 Aralık 2026
+**Türkçe süreler ve 3B performans** · 22 Aralık 2026
 
-[Canlı demoyu aç](https://obzeybek-web.github.io/simulation-studio-pro/) · [Çevrimdışı karşılaştırmayı indir](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.0/karsilastirma.html) · [4K karşılaştırma](Deney.mp4) · [Ölçekli örnek çizim](Deney/yerlesim.svg) · [Düzenlenebilir Blender sahnesi](Saha.blend)
+[Canlı demoyu aç](https://obzeybek-web.github.io/simulation-studio-pro/) · [Çevrimdışı karşılaştırmayı indir](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.1/karsilastirma.html) · [4K karşılaştırma](Deney.mp4) · [Ölçekli örnek çizim](Deney/yerlesim.svg) · [Düzenlenebilir Blender sahnesi](Saha.blend)
 
 ## Önce 2028'e bakın
 
@@ -21,7 +21,7 @@
 
 ```powershell
 python -B -X utf8 scripts/lab.py kontrol
-python -B -X utf8 scripts/lab.py yorumla "A’yı 1 500 dakika erkene al ve görevleri karşılaştır"
+python -B -X utf8 scripts/lab.py yorumla "A’yı 1 bin 500 dakika erkene al ve görevleri karşılaştır"
 python -B -X utf8 scripts/lab.py saha ornek1
 python -B -X utf8 scripts/lab.py saha-dogrula ornek1
 ```
@@ -30,8 +30,8 @@ python -B -X utf8 scripts/lab.py saha-dogrula ornek1
 
 [Ana skill](simulation-studio-pro/SKILL.md) · [Veri sözlüğü ve tekrar üretim](simulation-studio-pro/references/saha.md) · [53 P3 kaydı](simulation-studio-pro/references/p3.csv) · [391 hedef](simulation-studio-pro/references/scope.csv)
 
-Hesaplama yerel olarak çalışır. Önceki 0.5.1 paketini ayrı tutun. Görev okuyucusu değiştiği için aynı geçerli verinin yeni koşusu farklı deney kimliği alabilir. Eski karar kaydını değiştirmeyin, kendi sürümünde açın. Demo sunucuda Python çalıştırmaz. Gerçek arşive erişim gerekmez.
+Hesaplama yerel olarak çalışır. Saha deneyinin model sürümü ve kimliği 0.6.0 olarak korunur. `kontrol` komutu skill sürümünü 0.6.1 olarak gösterir. Geri dönmek için [0.6.0 paketini](https://github.com/obzeybek-web/simulation-studio-pro/releases/tag/v0.6.0) ayrı bir klasöre açın. Demo sunucuda Python çalıştırmaz. Gerçek arşive erişim gerekmez.
 
 ## English summary
 
-This release fixes ambiguous Turkish durations and introduces a synthetic five-year comparison. Open the offline page to compare investment timing and capacity. No operational or investment approval is implied.
+This release fixes mixed Turkish duration inputs and improves large task reports. Open the offline page to compare investment timing and capacity. No operational or investment approval is implied.

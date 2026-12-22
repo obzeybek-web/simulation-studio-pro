@@ -6,7 +6,7 @@ import sys
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 
 
 def read(path):
