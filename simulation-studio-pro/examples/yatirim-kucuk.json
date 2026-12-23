@@ -1,0 +1,57 @@
+{
+ "sema": "filo-yatirim-1",
+ "kaynak": "sentetik",
+ "para": "TL",
+ "baslangic": "2027-01-01",
+ "fiyat_yili": 2027,
+ "iskonto_bp": 1000,
+ "tohum": 1,
+ "tekrar": 10,
+ "teyit": {"tohumlar": [2], "tekrar": 10},
+ "duyarlilik": {
+  "tekrar": 10,
+  "darbogaz_tekrar": 2,
+  "hizmet_bp": [9000, 9800, 9900],
+  "kosullar": [
+   {"ad": "Torna işi %10 uzun", "tur": "sure", "deger": 110},
+   {"ad": "Ortak kesinti yeni tornayı da kapatır", "tur": "stres_genis", "deger": 1}
+  ]
+ },
+ "ufuk": ["06:00", "22:00"],
+ "gecis": 0,
+ "teslim_adimi": 60,
+ "islemler": {"torna": "Torna"},
+ "ozellikler": {"hat": "Ana hat"},
+ "rutinler": {"tornali": {"ad": "Günlük torna", "adimlar": [["torna", 120]]}},
+ "turler": [
+  {"id": "standart", "ad": "Standart", "ozellik": ["hat"], "ariza_10000_saat": [0, 0, 0, 0, 0], "periyodik": {"gun": 365, "saat": 8}, "onarim_saat_yuzde": [[4, 60], [12, 40]]}
+ ],
+ "filo": {
+  "artis_yuzde": 30,
+  "lokomotifler": [
+   {"id": "L1", "tur": "standart", "yil": 0, "gelis": "06:00", "hafta": ["tornali", "tornali", "tornali", "tornali", "tornali", "tornali", "tornali"], "faz": 345},
+   {"id": "L2", "tur": "standart", "yil": 0, "gelis": "06:00", "hafta": ["tornali", "tornali", "tornali", "tornali", "tornali", "tornali", "tornali"], "faz": 305},
+   {"id": "L3", "tur": "standart", "yil": 0, "gelis": "06:00", "hafta": ["tornali", "tornali", "tornali", "tornali", "tornali", "tornali", "tornali"], "faz": 165},
+   {"id": "L4", "tur": "standart", "yil": 3, "gelis": "06:00", "hafta": ["tornali", "tornali", "tornali", "tornali", "tornali", "tornali", "tornali"], "faz": 215}
+  ]
+ },
+ "gorevler": [
+  {"id": "G1", "ad": "Birinci sefer", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "08:00", "donus": "16:00", "hazirlik": 0, "gerek": ["hat"], "plan": "L1"},
+  {"id": "G2", "ad": "İkinci sefer", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "10:00", "donus": "16:00", "hazirlik": 0, "gerek": ["hat"], "plan": "L2"},
+  {"id": "G3", "ad": "Üçüncü sefer", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "12:00", "donus": "18:00", "hazirlik": 0, "gerek": ["hat"], "plan": "L3"},
+  {"id": "G4", "ad": "Yeni sefer", "yil": 3, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "13:00", "donus": "18:00", "hazirlik": 0, "gerek": ["hat"], "plan": "L4"}
+ ],
+ "hatlar": [{"id": "T1", "ad": "Torna", "islem": "torna", "acik": ["06:00", "14:00"]}],
+ "ekipler": [{"id": "E1", "ad": "Torna ekibi", "yetki": ["torna"], "vardiya": ["06:00", "14:00"]}],
+ "atolye": {"ad": "Atölye", "yer": 1, "vardiya": ["06:00", "14:00"], "gunler": [1, 2, 3, 4, 5, 6, 7], "cekme": 0},
+ "sure_duzeyi": {"torna": [[100, 100]]},
+ "gunluk_olay": [],
+ "yeniden_dagitim": {"ad": "L1 öne alınır", "kisa": "Öne alma", "yillik_gider": 100000, "degisim": [{"tur": "one_al", "lokomotif": "L1"}]},
+ "yatirimlar": [
+  {"id": "torna2", "ad": "İkinci torna ve ekibi", "kisa": "İkinci torna", "tutar": 10000000, "omur_yil": 10, "devre_yil": 1, "yillik_gider": 500000, "hatlar": [{"id": "T2", "ad": "İkinci torna", "islem": "torna", "acik": ["06:00", "14:00"]}], "ekipler": [{"id": "E2", "ad": "İkinci torna ekibi", "yetki": ["torna"], "vardiya": ["06:00", "14:00"]}], "atolye_yer": 0, "kurulum": {"gun": 5, "hatlar": ["T1"], "bas": "06:00", "son": "14:00", "atolye_yer": 0}}
+ ],
+ "butce": [12000000, 12000000, 12000000, 12000000, 12000000],
+ "hizmet": {"asgari_zamaninda_bp": 9500, "stres_asgari_bp": 9000},
+ "stres": {"ad": "Torna binasında enerji kesintisi", "yil": 4, "bas_gun": 100, "gun": 10, "hatlar": ["T1"], "ekipler": [], "atolye_yer": 0},
+ "maliyet": {"isletme": 1000000, "periyodik_bakim": 50000, "onarim_saat": 1000, "aksayan_gorev": 10000, "yolda_kalma": 20000}
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Kapasite ve kesinti · Simulation Studio Pro</title>
+<style>
+:root{--ink:#102f37;--teal:#006658;--line:#c8d5d2;--sheet:#f5f6f1;--red:#a83d19;--sun:#ffca62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sheet);color:var(--ink);font:16px/1.47 "Segoe UI Variable Text","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,.mast{width:min(1340px,94%);margin:auto}
+header{background:var(--ink);color:white}.mast,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.mast{padding:15px 0;font-size:14px}.mast b{display:flex;gap:11px;align-items:center;font-size:17px}.mast span{color:#fae0a6}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.3vw,46px);font-weight:650;line-height:1.12;letter-spacing:-.036em}h2{font-size:23px;line-height:1.25;letter-spacing:-.024em}p{max-width:82ch}small,.note{font-size:14px;color:#445e63}.intro{padding:26px 0 20px}.intro p{margin-top:9px}
+button,input,select{font:inherit;color:inherit}button,select,input[type=range],input[type=checkbox]{cursor:pointer}button,select{background:white;border:1px solid #92a9a7;border-radius:5px;padding:8px 11px}button:hover{background:#e4efec}
+:focus-visible{outline:3px solid #1974bd;outline-offset:3px}
+.years{display:flex;flex-wrap:wrap;gap:4px}.years button{padding:8px 14px;font-weight:600}.years [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:305px minmax(0,1fr);background:white;box-shadow:0 3px 15px #23342909;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+aside{padding:22px;background:#e4eeeb}label,legend{font-weight:620;font-size:14px}select{display:block;width:100%;margin:5px 0 13px;font-weight:450;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--teal);margin:13px 0 4px}input[type=number]{width:78px;border:1px solid #92a9a7;background:white;padding:4px;font-weight:600;text-align:center;border-radius:4px}input[type=checkbox]{accent-color:var(--teal);width:19px;height:19px;flex-shrink:0;margin:0}.toggle{display:flex;align-items:center;gap:9px;margin:16px 0 12px}
+#reset{padding:6px 10px;font-size:14px;color:var(--teal);border-color:#658b83;background:transparent}
+aside .row:first-child{margin-bottom:13px}aside p{font-size:13px;color:#375258}
+article{min-width:0;padding:23px 28px}.result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+#big{font-size:clamp(35px,4.8vw,65px);letter-spacing:-.05em;line-height:1.1}#status{color:var(--red);font-weight:650}#status.good{color:var(--teal)}#status,#sub{font-size:15px;margin-top:5px}
+#tolerance{font-size:21px;font-weight:650;color:var(--teal)}
+#chart{margin:12px 0 0}#chart svg{display:block;width:100%;height:212px;overflow:visible}svg text{font-family:inherit;font-size:12px}
+#delta{padding:9px 0;border-block:1px solid var(--line);font-size:15px}
+#detail{padding-top:11px;font-size:15px}#compare{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:1px;background:#4e6568;color:white;border-radius:7px;overflow:hidden}#compare div{background:var(--ink);padding:16px 22px}
+#compare strong{display:block;font-size:29px;line-height:1.3;letter-spacing:-.02em}#compare small{color:#d2e4e5}#compare div:last-child strong{color:var(--sun)}
+section{padding:27px 0}section p{margin:6px 0 13px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;background:white}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line)}th{font-weight:600}thead{background:#e2ebe9;font-size:13px}th:first-child{text-align:left}
+tbody th button{padding:2px 0;color:var(--teal);background:transparent;border:none;text-align:left;text-decoration:underline;text-decoration-color:#85aca5;text-underline-offset:3px}tbody tr.active{background:#fff3da}tbody tr.active th{box-shadow:inset 4px 0 #cb6419}
+.scroll{overflow-x:auto}.capacity{display:flex;align-items:center;justify-content:flex-end;gap:9px}.meter{min-width:70px;width:12vw;max-width:200px;height:9px;display:block;background:#e5edeb;position:relative}
+.meter i,.meter em{position:absolute;left:0;top:0;height:100%;background:var(--teal)}.meter em{background:repeating-linear-gradient(135deg,#fbd18d 0 3px,#b45126 3px 5px)}
+details{padding:15px 0;border-top:1px solid var(--line)}summary{font-weight:650;cursor:pointer}details p{margin:8px 0;font-size:15px}footer{margin:11px 0 35px;font-size:13px;color:#456065;overflow-wrap:anywhere}
+@media(max-width:940px){.grid{grid-template-columns:250px minmax(0,1fr)}article,aside{padding:16px}.result{grid-template-columns:1fr}.result>div+div small{margin-right:8px}.result>div+div br{display:none}}
+@media(max-width:740px){.grid,#compare{grid-template-columns:1fr}.mast{gap:3px}.mast b{font-size:16px}.intro{padding-top:19px}.years{display:grid;grid-template-columns:repeat(5,1fr);width:100%}.years button{padding:7px 2px}#compare div{padding:11px 16px}.meter{display:none}#compare strong{font-size:23px}th,td{padding:8px}table{min-width:530px}#chart svg{height:185px}aside{padding:14px}aside select{margin-bottom:9px}.toggle{margin:11px 0 7px}}
+@media print{body{font-size:12px}#reset{display:none}section{break-before:page}tr{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<header><div class="mast"><b><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" fill="none" stroke="#ffca62" stroke-width="3"><path d="M0 4h32M0 20h32M5 4L25 20M5 20L25 4"/></svg>Simulation Studio Pro</b><span>Sentetik deney · Saha onayı yok</span></div></header>
+<main>
+<div class="intro row"><div><h1>Kesinti kaç gün sürebilir?</h1><p class="note">Bir kaynağın kapasitesini azaltın. Yıllık açığı ve sınırın hangi kesinti süresinde aşıldığını görün.</p></div>
+<nav class="years" aria-label="Kesinti yılı" id="years"></nav></div>
+<div class="grid">
+<aside>
+<div class="row"><h2>Koşullar</h2><button id="reset">Başa dön</button></div>
+<label>Karşılaştırılacak plan<select id="plan"></select></label>
+<label>Kesintiye uğrayan kaynak<select id="resource"></select></label>
+<label>Günlük kapasite kaybı<select id="loss"></select></label>
+<div class="row"><label for="n">Süre (gün)</label><input type="number" id="n" value="3" min="0" max="365" required></div>
+<input type="range" aria-label="Kesinti süresi, gün" min="0" max="365" value="3" id="days">
+<label class="toggle"><input type="checkbox" checked id="common">Ortak kesintiyi de uygula</label>
+<p id="condition"></p>
+</aside>
+<article>
+<div class="result" aria-live="polite" aria-atomic="true">
+<div><small id="caption"></small><br><strong id="big"></strong><div id="status"></div></div>
+<div><small>Karşılanabilen en uzun kesinti</small><br><span id="tolerance"></span></div>
+</div>
+<div id="chart"></div>
+<div class="row" id="delta"></div><p id="detail"></p>
+</article>
+</div>
+<div id="compare"></div>
+<section>
+<h2>Hangi kaynak kapasiteyi sınırlıyor?</h2>
+<p class="note" id="inventory"></p>
+<div class="scroll" role="region" aria-label="Kaynak kapasitesi tablosu" tabindex="0">
+<table><thead><tr><th>Kaynak</th><th>Yatırımsız</th><th id="selectedPlan"></th><th>Kesinti sırasında</th><th>Günlük pay¹</th></tr></thead><tbody id="resources"></tbody></table></div>
+<small>¹ Kesinti sırasındaki kaynak kapasitesi eksi günlük talep. Eksi değer, tek başına o kaynağın talebi karşılayamadığını gösterir. Ortak kesinti bu sütuna dahil değildir.</small>
+</section>
+<details><summary>Varsayımlar ve hesap yöntemi</summary>
+<p>Her iş 15 adımın tamamından geçer. Günlük kapasite en düşük adım kapasitesidir. Bekleyen işler sonraki güne taşınmaz. İki kesinti aynı güne denk gelirse önce seçili kaynağın kapasitesi düşer. Ardından kalan sistem tavanından bir iş çıkarılır. Kapasite sıfırın altına inmez. Aynı koşullar iki plana da uygulanır.</p>
+<p>Yıllık sınır 12 karşılanamayan iştir. Beş yıllık kontrol, takvimlerin her yılda hizmet sınırını ve yıllık yatırım bütçesini karşılamasını gerektirir. Kesinti yalnız seçilen yıldadır. Ortak kesinti açıksa her yılın ilk 10 gününde sistemin günlük tavanı bir iş düşer. Kesintiler aynı gün başlar.</p>
+<p>Yalın Y planında yatırım ve ekip aktarımı yoktur. D ile başlayan planlar baştan ekip aktarır. Kodun rakamları ek hat siparişlerinin kaçıncı yılda verildiğini gösterir. Hatlar bir sonraki yıl açılır. Hem Y hem D grubunda ikinci ek hat açılınca ekip kapasitesi de günde iki iş artar. Örneğin Y12 planında ilk iki yıl sipariş verilir ve üçüncü yıl ekip kapasitesi artar. Yeni maliyet ve yatırım sıralaması hesaplanmadı. Tam kapama, seçilen kaynağın tamamının kullanılamadığı durumdur. Tekil iş rotaları, gerçek vardiyalar ve yedek kapasite doğrulanmadı.</p>
+</details>
+<footer id="source"></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),raw=JSON.parse($('data').textContent),m=raw.matris,
+ labels=m.kaynaklar,plans=Object.keys(m.planlar),fmt=n=>n.toLocaleString('tr-TR'),
+ txt=(id,value)=>$(id).textContent=value;
+const years=m.planlar.Y.map(v=>v.yil);
+let yi=4;
+function planName(p){
+ const timing=[...p.slice(1)].map(ch=>years[Number(ch)-1]).join(' + ');
+ return p+' · '+(timing|| (p==='Y'?'Yatırımsız':'Ekip aktarımı'));
+}
+for(const code of plans)$('plan').add(new Option(planName(code),code));
+for(const [k,v] of Object.entries(labels))$('resource').add(new Option(v,k));
+raw.kayiplar.forEach((n,i)=>$('loss').add(new Option(n===null?'Tam kapama':n===0?'Kayıp yok':n+' iş / gün',i)));
+years.forEach((y,i)=>{
+ const b=document.createElement('button');b.textContent=y;b.onclick=()=>{yi=i;update()};$('years').append(b);
+});
+function compute(p,key,li,common,i){
+ const y=m.planlar[p][i],a=raw.egri[p][i][key][li][Number(common)];
+ const before=common?y.ortak:y.normal,over=common?m.ortak_gun:0;
+ const count=d=>before+a[0]*Math.min(d,over)+a[1]*Math.max(0,d-over);
+ const loss=raw.kayiplar[li],old=y.kaynak[key],left=loss===null?0:Math.max(0,old-loss);
+ return {y,before,count,max:a[2],left,ceiling:Math.min(left,y.kapasite)};
+}
+function figure(s,d){
+ const w=Math.max(222,Math.round($('chart').getBoundingClientRect().width)),h=w<465?184:212;
+ const end=Math.min(s.y.gun,Math.max(14,Math.ceil(1.15*d),s.max>=0&&s.max<40?s.max+2:0));
+ const top=Math.ceil(Math.max(m.limit+2,s.count(end))*1.16);
+ const left=top>999?44:34,right=w-12,bottom=h-28;
+ const x=t=>left+t*(right-left)/end,y=n=>bottom-n*(bottom-14)/top;
+ const label=(a,b,n,anchor='start',fill='#345058')=>'<text text-anchor="'+anchor+'" x="'+a+'" y="'+b+'" fill="'+fill+'">'+n+'</text>';
+ let svg='<svg role="img" aria-label="Kesinti günü arttıkça yıllık iş açığı, sıfır günde '+s.before+', '+d+' günde '+s.count(d)+' iş." viewBox="0 0 '+w+' '+h+'">';
+ const points=[0,Math.min(m.ortak_gun,end),end].map(t=>x(t)+','+y(s.count(t))).join(' ');
+ const ticks=w<360?3:w<445?4:6;
+ for(let j=0;j<=ticks;j++){
+   const t=Math.round(end*j/ticks);
+   svg+='<path stroke="#dbe5e3" d="M'+x(t)+' 10V'+bottom+'"/>'+label(x(t),bottom+20,j===ticks?t+' gün':t,j===ticks?'end':'middle');
+ }
+ svg+='<path stroke="#7a938f" d="M'+left+' '+bottom+'H'+right+'"/>';
+ svg+='<polyline points="'+points+'" stroke="#006658" fill="none" stroke-width="3" stroke-linejoin="round"/>';
+ svg+=label(left-6,16,fmt(top),'end');
+ if(y(m.limit)<bottom-15)svg+=label(left-6,bottom+3,0,'end');
+ svg+='<path stroke="#a83d19" stroke-dasharray="6 4" d="M'+left+' '+y(m.limit)+'H'+right+'"/>';
+ const anchor=d>end*.52?'end':'start',cy=y(s.count(d)),cx=x(d);
+ svg+='<path stroke="#46646a" stroke-dasharray="3 3" d="M'+cx+' '+cy+'V'+bottom+'"/>';
+ svg+='<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="#ffca62" stroke="#102f37" stroke-width="2"/>';
+ svg+=label(cx+(anchor==='end'?-9:9),cy<27?cy+20:cy-10,fmt(s.count(d))+' iş',anchor);
+ svg+=label(left-6,y(m.limit)+4,fmt(m.limit),'end','#a83d19');
+ svg+='</svg>';
+ $('chart').innerHTML=svg;
+}
+const signed=x=>x>0?'+'+fmt(x):fmt(x);
+function update(){
+ const p=$('plan').value,key=$('resource').value,li=Number($('loss').value),common=$('common').checked;
+ const s=compute(p,key,li,common,yi),base=compute('Y',key,li,common,yi),r=s.y;
+ $('n').max=$('days').max=r.gun;
+ const d=Number($('days').value);$('n').value=d;
+ [...$('years').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(yi===j)));
+ const n=s.count(d),diff=base.count(d)-n;
+ const valid=plans.filter(c=>m.planlar[c].every((a,j)=>a.butce_ok&&
+   (j===yi?compute(c,key,li,common,j).count(d):common?a.ortak:a.normal)<=m.limit));
+ txt('condition',(d&&li?'Kaynak kaybı '+r.yil+' yılının ilk '+d+' gününde geçerli. ':'Seçili yıl için kaynak kaybı uygulanmıyor. ')+(common?'Her yıl ilk '+m.ortak_gun+' gün sistemden bir iş daha düşülür.':'Başka kesinti eklenmedi.'));
+ txt('caption',r.yil+' · '+p+' planında yıllık açık');
+ txt('big',fmt(n)+' iş');
+ txt('status',n>m.limit?'Yıllık sınır '+fmt(n-m.limit)+' iş aşıldı.':n===m.limit?'Yıllık sınır tam doldu.':'Sınıra '+fmt(m.limit-n)+' iş kaldı.');
+ $('status').className=n<=m.limit?'good':'';
+ txt('tolerance',s.max<0?'Başlangıçta sınır aşılmış':s.max===r.gun?'Yılın tamamı':s.max+' gün');
+ figure(s,d);
+ $('delta').innerHTML='<span>Kaynak kaybı öncesi <b>'+fmt(s.before)+' iş</b></span><span>Ek açık <b>'+signed(n-s.before)+' iş</b></span><span style="color:#973914">┄ Yıllık sınır <b>'+m.limit+' iş</b></span>';
+ const ceil=d?s.ceiling:r.kapasite;
+ const changed=k=>k===key&&d?s.left:r.kaynak[k];
+ const limiting=Object.keys(labels).filter(k=>changed(k)===ceil).map(k=>labels[k]);
+ txt('detail','Günlük talep '+r.talep+' iş. '+(d?'Kaynak kaybıyla':'Başlangıçta')+' günlük tavan '+ceil+' iş'+(common?' (ortak kesintide '+Math.max(0,ceil-1)+')':'')+'. Kapasiteyi sınırlayan '+(limiting.length>1?'kaynaklar ':'kaynak ')+limiting.join(', ')+'.');
+ $('compare').innerHTML='<div><small>Yatırımsız · '+r.yil+'</small><strong>'+fmt(base.count(d))+' açık iş</strong><small>Aynı kaynak ve süre</small></div>'+
+ '<div><small>'+p+' · Yatırımsız plana göre</small><strong>'+(diff?fmt(Math.abs(diff))+' iş '+(diff>0?'daha az':'daha fazla'):'Fark yok')+'</strong><small>Yıllık açık farkı</small></div>'+
+ '<div><small>Beş yılda bütçe ve hizmet sınırında</small><strong>'+valid.length+' / '+plans.length+' plan</strong><small>'+(valid.length?valid.join(', '):'Hiçbir takvim yeterli değil')+'</small></div>';
+ txt('selectedPlan',p+' · Önce');
+ txt('inventory','Kaynak adını seçerek kesintiyi taşıyın. Kapasiteler iş/gün cinsindendir. Taralı alan kaybı gösterir.');
+ const table=$('resources'),focused=table.contains(document.activeElement),prev=document.activeElement.dataset.code;
+ table.replaceChildren();
+ const total=Math.max(...Object.values(r.kaynak));
+ for(const [id,name] of Object.entries(labels)){
+  const tr=table.insertRow(),th=document.createElement('th'),b=document.createElement('button');
+  tr.className=key===id?'active':'';
+  b.textContent=name;b.dataset.code=id;b.setAttribute('aria-pressed',String(id===key));
+  b.onclick=()=>{$('resource').value=id;update();$('resources').querySelector('[data-code="'+id+'"]').focus({preventScroll:true})};
+  th.scope='row';th.append(b);tr.append(th);
+  const before=r.kaynak[id],left=changed(id);
+  tr.insertCell().textContent=base.y.kaynak[id];tr.insertCell().textContent=before;
+  tr.insertCell().innerHTML='<div class="capacity"><span aria-hidden="true" class="meter"><em style="width:'+100*before/total+'%"></em><i style="width:'+100*left/total+'%"></i></span>'+left+'</div>';
+  tr.insertCell().textContent=signed(left-r.talep);
+  if(focused&&prev===id)b.focus({preventScroll:true});
+ }
+ txt('source','Araştırma adayı 0.6.2-dev · Y3 · Deney '+raw.deney+' · Kaynak '+raw.kaynak_deney);
+}
+function reset(){
+ yi=4;$('plan').value=m.secim;$('loss').value='1';$('days').value=3;$('resource').value='hat';$('common').checked=true;update();
+}
+$('n').oninput=()=>{if($('n').validity.valid){$('days').value=$('n').value;update()}};
+$('n').onchange=()=>{if(!$('n').validity.valid){$('n').reportValidity();$('n').value=$('days').value}};
+for(const name of ['days','loss','resource','plan','common'])$(name).oninput=update;
+$('reset').onclick=reset;
+reset();
+window.addEventListener('resize',update);
+</script></html>

@@ -1,0 +1,123 @@
+{
+ "sema": "filo-yatirim-1",
+ "kaynak": "sentetik",
+ "para": "TL",
+ "baslangic": "2028-01-01",
+ "fiyat_yili": 2028,
+ "iskonto_bp": 800,
+ "tohum": 20280101,
+ "tekrar": 16,
+ "teyit": {
+  "tohumlar": [101, 202, 303],
+  "tekrar": 10
+ },
+ "duyarlilik": {
+  "tekrar": 10,
+  "darbogaz_tekrar": 4,
+  "hizmet_bp": [9500, 9600, 9650, 9700, 9750, 9800],
+  "kosullar": [
+   {"ad": "Arıza hızı %50 fazla", "tur": "ariza", "deger": 150},
+   {"ad": "Bütün rutinler %10 uzun", "tur": "sure", "deger": 110},
+   {"ad": "Ortak kesinti yeni torna ve atölye yerini de kapatır", "tur": "stres_genis", "deger": 1}
+  ]
+ },
+ "ufuk": ["06:00", "22:00"],
+ "gecis": 5,
+ "teslim_adimi": 60,
+ "islemler": {"yikama": "Yıkama", "bakim": "Bakım", "torna": "Torna"},
+ "ozellikler": {"elektrik": "Elektrikli", "dizel": "Dizel"},
+ "rutinler": {
+  "kontrol": {"ad": "Günlük kontrol", "adimlar": [["bakim", 25]]},
+  "yikamali": {"ad": "Yıkama ve kontrol", "adimlar": [["yikama", 35], ["bakim", 25]]},
+  "tornali": {"ad": "Torna ve kontrol", "adimlar": [["torna", 150], ["bakim", 25]]}
+ },
+ "turler": [
+  {"id": "elektrikli", "ad": "Elektrikli", "ozellik": ["elektrik"], "ariza_10000_saat": [45, 46, 47, 58, 64], "periyodik": {"gun": 45, "saat": 10}, "onarim_saat_yuzde": [[4, 50], [10, 35], [24, 15]]},
+  {"id": "dizel", "ad": "Dizel", "ozellik": ["dizel"], "ariza_10000_saat": [80, 82, 84, 102, 112], "periyodik": {"gun": 35, "saat": 12}, "onarim_saat_yuzde": [[6, 45], [14, 40], [36, 15]]},
+  {"id": "cift", "ad": "Çift modlu", "ozellik": ["elektrik", "dizel"], "ariza_10000_saat": [60, 61, 63, 77, 85], "periyodik": {"gun": 45, "saat": 10}, "onarim_saat_yuzde": [[4, 50], [10, 35], [24, 15]]}
+ ],
+ "filo": {
+  "artis_yuzde": 30,
+  "lokomotifler": [
+   {"id": "L1", "tur": "elektrikli", "yil": 0, "gelis": "06:00", "hafta": ["kontrol", "kontrol", "yikamali", "kontrol", "kontrol", "yikamali", null], "faz": 3},
+   {"id": "L2", "tur": "elektrikli", "yil": 0, "gelis": "06:00", "hafta": ["kontrol", "yikamali", "kontrol", "kontrol", "yikamali", "kontrol", null], "faz": 11},
+   {"id": "L3", "tur": "dizel", "yil": 0, "gelis": "06:00", "hafta": ["yikamali", "kontrol", "kontrol", "yikamali", "kontrol", "kontrol", "kontrol"], "faz": 6},
+   {"id": "L4", "tur": "elektrikli", "yil": 0, "gelis": "06:00", "hafta": ["tornali", "kontrol", "yikamali", "tornali", "kontrol", "kontrol", null], "faz": 19},
+   {"id": "L5", "tur": "elektrikli", "yil": 0, "gelis": "06:00", "hafta": ["kontrol", "tornali", "kontrol", "yikamali", "tornali", "kontrol", "kontrol"], "faz": 27},
+   {"id": "L6", "tur": "dizel", "yil": 0, "gelis": "06:30", "hafta": ["kontrol", "kontrol", "tornali", "kontrol", "yikamali", "tornali", null], "faz": 17},
+   {"id": "L7", "tur": "dizel", "yil": 0, "gelis": "12:00", "hafta": ["tornali", "yikamali", "kontrol", "tornali", "kontrol", "kontrol", "kontrol"], "faz": 28},
+   {"id": "L8", "tur": "elektrikli", "yil": 0, "gelis": "08:00", "hafta": ["yikamali", "tornali", "kontrol", "kontrol", "tornali", "kontrol", null], "faz": 35},
+   {"id": "L9", "tur": "cift", "yil": 0, "gelis": "06:00", "hafta": ["kontrol", "kontrol", "yikamali", "kontrol", "kontrol", "tornali", "kontrol"], "faz": 41},
+   {"id": "L10", "tur": "elektrikli", "yil": 0, "gelis": "06:00", "hafta": ["kontrol", "kontrol", "tornali", "kontrol", "kontrol", "yikamali", "kontrol"], "faz": 8},
+   {"id": "L11", "tur": "elektrikli", "yil": 1, "gelis": "06:00", "hafta": ["tornali", "kontrol", "kontrol", "tornali", "kontrol", "yikamali", null], "faz": 23},
+   {"id": "L12", "tur": "dizel", "yil": 3, "gelis": "06:00", "hafta": ["kontrol", "tornali", "yikamali", "kontrol", "tornali", "kontrol", null], "faz": 12},
+   {"id": "L13", "tur": "elektrikli", "yil": 5, "gelis": "06:00", "hafta": ["tornali", "kontrol", "tornali", "kontrol", "tornali", "kontrol", null], "faz": 31}
+  ]
+ },
+ "gorevler": [
+  {"id": "G1", "ad": "Sabah yükü", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "08:00", "donus": "15:30", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L1"},
+  {"id": "G2", "ad": "Sabah bölge seferi", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "08:45", "donus": "16:30", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L2"},
+  {"id": "G3", "ad": "Dizel hat seferi", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "09:30", "donus": "17:30", "hazirlik": 15, "gerek": ["dizel"], "plan": "L3"},
+  {"id": "G4", "ad": "Öğle yükü", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "12:45", "donus": "20:00", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L4"},
+  {"id": "G5", "ad": "Öğleden sonra bölge", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "13:30", "donus": "21:00", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L5"},
+  {"id": "G6", "ad": "Dizel yük", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "14:15", "donus": "21:00", "hazirlik": 15, "gerek": ["dizel"], "plan": "L6"},
+  {"id": "G7", "ad": "Akşam dizel seferi", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6, 7], "kalkis": "16:45", "donus": "21:45", "hazirlik": 15, "gerek": ["dizel"], "plan": "L7"},
+  {"id": "G8", "ad": "Akşam yükü", "yil": 1, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "15:30", "donus": "21:30", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L8"},
+  {"id": "G9", "ad": "Ek öğle yükü", "yil": 2, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "13:00", "donus": "20:30", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L11"},
+  {"id": "G10", "ad": "Ek dizel yük", "yil": 3, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "13:15", "donus": "20:30", "hazirlik": 15, "gerek": ["dizel"], "plan": "L12"},
+  {"id": "G11", "ad": "Yeni bölge seferi", "yil": 5, "gunler": [1, 2, 3, 4, 5, 6], "kalkis": "12:30", "donus": "20:00", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L13"}
+ ],
+ "hatlar": [
+  {"id": "Y1", "ad": "Yıkama hattı", "islem": "yikama", "acik": ["06:00", "22:00"]},
+  {"id": "H1", "ad": "Bakım hattı", "islem": "bakim", "acik": ["06:00", "22:00"]},
+  {"id": "T1", "ad": "Tekerlek tornası", "islem": "torna", "acik": ["06:00", "22:00"]}
+ ],
+ "ekipler": [
+  {"id": "E1", "ad": "Yıkama ekibi", "yetki": ["yikama"], "vardiya": ["06:00", "14:00"]},
+  {"id": "E2", "ad": "Sabah bakım ekibi", "yetki": ["bakim"], "vardiya": ["06:00", "14:00"]},
+  {"id": "E3", "ad": "Torna ekibi", "yetki": ["torna"], "vardiya": ["08:00", "16:00"]},
+  {"id": "E4", "ad": "Akşam bakım ekibi", "yetki": ["bakim", "yikama"], "vardiya": ["14:00", "22:00"]}
+ ],
+ "atolye": {
+  "ad": "Onarım ve periyodik bakım atölyesi",
+  "yer": 1,
+  "vardiya": ["06:00", "22:00"],
+  "gunler": [1, 2, 3, 4, 5, 6],
+  "cekme": 90
+ },
+ "sure_duzeyi": {
+  "yikama": [[90, 25], [100, 50], [120, 25]],
+  "bakim": [[90, 25], [100, 50], [125, 25]],
+  "torna": [[90, 25], [100, 50], [120, 25]]
+ },
+ "gunluk_olay": [
+  {"ad": "Torna ekibi gelmedi", "tur": "ekip_yok", "kim": "E3", "binde": 10},
+  {"ad": "Torna 11:00'e kadar arızalı", "tur": "hat_kapali", "kim": "T1", "binde": 20, "bas": "06:00", "son": "11:00"},
+  {"ad": "Yeni torna 11:00'e kadar arızalı", "tur": "hat_kapali", "kim": "T2", "binde": 20, "bas": "06:00", "son": "11:00"}
+ ],
+ "yeniden_dagitim": {
+  "ad": "Vardiya ve yetki yeniden dağıtılır",
+  "kisa": "Yeniden dağıtım",
+  "yillik_gider": 1800000,
+  "degisim": [
+   {"tur": "vardiya", "ekip": "E3", "bas": "07:00", "son": "15:00"},
+   {"tur": "yetki", "ekip": "E4", "islem": "torna"}
+  ]
+ },
+ "yatirimlar": [
+  {"id": "torna2", "ad": "İkinci tekerlek tornası ve ekibi", "kisa": "İkinci torna", "tutar": 48000000, "omur_yil": 20, "devre_yil": 1, "yillik_gider": 5200000, "hatlar": [{"id": "T2", "ad": "İkinci torna", "islem": "torna", "acik": ["06:00", "22:00"]}], "ekipler": [{"id": "E6", "ad": "İkinci torna ekibi", "yetki": ["torna"], "vardiya": ["08:00", "16:00"]}], "atolye_yer": 0, "kurulum": {"gun": 10, "hatlar": ["T1"], "bas": "06:00", "son": "12:00", "atolye_yer": 0}},
+  {"id": "atolye2", "ad": "İkinci atölye yeri ve onarım ekibi", "kisa": "İkinci atölye yeri", "tutar": 30000000, "omur_yil": 25, "devre_yil": 1, "yillik_gider": 3600000, "hatlar": [], "ekipler": [], "atolye_yer": 1, "kurulum": {"gun": 5, "hatlar": [], "bas": "06:00", "son": "22:00", "atolye_yer": 1}}
+ ],
+ "butce": [35000000, 50000000, 35000000, 50000000, 35000000],
+ "hizmet": {"asgari_zamaninda_bp": 9700, "stres_asgari_bp": 9550},
+ "stres": {
+  "ad": "Atölye ve torna binasında ortak enerji kesintisi",
+  "yil": 5,
+  "bas_gun": 60,
+  "gun": 14,
+  "hatlar": ["T1"],
+  "ekipler": [],
+  "atolye_yer": 1
+ },
+ "maliyet": {"isletme": 60000000, "periyodik_bakim": 90000, "onarim_saat": 9000, "aksayan_gorev": 140000, "yolda_kalma": 220000}
+}

@@ -1,8 +1,8 @@
 # P3 · Sentetik bakım sahası
 
-**Paket 0.6.1 · Deney modeli 0.6.0**
+**Yerel paket 0.6.6 · Deney modeli 0.6.0**
 
-Paket sürümünü `kontrol` komutu gösterir. Saha modelinin, girdilerin ve görsellerin içeriği değişmediği için `sonuc.json` içindeki `surum` ve deney kimliği 0.6.0 ile korunur. Bu sayede önceki sahne ve film aynı kayda bağlı kalır.
+Paket sürümünü `kontrol` komutu gösterir. [Tek kaynak kaybı](kesinti.md) ve [aylık risk](rams.md) deneyleri ayrı üretilir. Saha modelinin, girdilerin ve görsellerin içeriği değişmediği için `sonuc.json` içindeki `surum` ve deney kimliği 0.6.0 ile korunur. Bu sayede önceki sahne ve film aynı kayda bağlı kalır.
 
  Amaç, iki ilave hattın hangi yılda işe yarayacağını ve hangi durumda hiçbir planın yeterli gelmediğini incelemek. Gerçek işletme kararı üretmez. Komutları skill kökünde, Python 3.12 ile çalıştırın.
 

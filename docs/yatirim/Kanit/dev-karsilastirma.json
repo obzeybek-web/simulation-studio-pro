@@ -1,0 +1,113 @@
+{
+ "aciklama": "0.6.6 ve 0.6.6-dev örneklerinin kayıtları değer değer karşılaştırıldı. Hesap dosyaları iki sürümde bayt bayt aynıdır, farklı olan yalnız kimlik alanlarıdır.",
+ "ayni_hesap_dosyasi": [
+  "aralik.py",
+  "filo.py",
+  "gecmis.py",
+  "horizon.py",
+  "kip.py",
+  "onbellek.py",
+  "rams.py",
+  "rota.py",
+  "site_plan.py",
+  "yatirim.py"
+ ],
+ "B": {
+  "deney": {
+   "dev": "e2dbe775ab18a8c0942d54c5a94fdc9bf10b3efdc1e1a87dc21b08e7e736682b",
+   "bu": "d5bc384d540c95bc5695261911d218697f557496cbc0fa7d174c456c3f83c726"
+  },
+  "karsilastirilan_deger": 8568,
+  "farkli_alan": [
+   "deney",
+   "kod_sha256",
+   "paket"
+  ],
+  "farkli_kod": [
+   "assets/yatirim.html",
+   "scripts/yatirim_report.py"
+  ],
+  "belge_metni_kimlik_disinda_ayni": {
+   "ozet.html": true,
+   "fizibilite.html": true
+  },
+  "girdi_ayni": true,
+  "karar": {
+   "durum": "secildi",
+   "secim": "d1-4-2",
+   "ikinci": "d1-4-1",
+   "teyit": null,
+   "acik": [
+    "Plan kümesinin tamamı denenmedi.",
+    "Seçimin yerini alabilecek 1 plan taze geleceklerde de elenemedi.",
+    "Bağımsız teyit yapılmadı."
+   ],
+   "bugunku_maliyet_tl": 524531910
+  },
+  "denenen_plan": 12,
+  "plan": 50,
+  "gelecek": {
+   "taban": 16,
+   "ek": 32,
+   "teyit": null
+  },
+  "sinir": {
+   "saniye": 60,
+   "isci": 2,
+   "degerlendirme": 2400,
+   "teyit_payi": 0,
+   "aday": 12,
+   "tekrar": 200,
+   "bellek_mib": 2048
+  },
+  "degerlendirme": 780
+ },
+ "C": {
+  "deney": {
+   "dev": "bd4872b9567c113b463e2bbc55d333843473e86a2758fc84d384a934b3fafb71",
+   "bu": "db32440819ee9a2f5a4eebce04418f561c1365cf9681062b5fe3aa91d1a77b7c"
+  },
+  "karsilastirilan_deger": 17694,
+  "farkli_alan": [
+   "deney",
+   "kod_sha256",
+   "paket"
+  ],
+  "farkli_kod": [
+   "assets/yatirim.html",
+   "scripts/yatirim_report.py"
+  ],
+  "belge_metni_kimlik_disinda_ayni": {
+   "ozet.html": true,
+   "fizibilite.html": true
+  },
+  "girdi_ayni": true,
+  "karar": {
+   "durum": "secildi",
+   "secim": "d1-4-2",
+   "ikinci": "d1-4-1",
+   "teyit": "belirsiz",
+   "acik": [
+    "Bağımsız teyit kesin sonuç vermedi."
+   ],
+   "bugunku_maliyet_tl": 524531910
+  },
+  "denenen_plan": 50,
+  "plan": 50,
+  "gelecek": {
+   "taban": 16,
+   "ek": 64,
+   "teyit": 200
+  },
+  "sinir": {
+   "saniye": 600,
+   "isci": 2,
+   "degerlendirme": 20000,
+   "teyit_payi": 20,
+   "aday": 72,
+   "tekrar": 200,
+   "bellek_mib": 2048
+  },
+  "degerlendirme": 6660
+ }
+}

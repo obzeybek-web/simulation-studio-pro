@@ -1,0 +1,582 @@
+{
+ "chrome": "159.0.8154.113",
+ "sha256": {
+  "Ornek-B/kayit/yatirim.html": "ce89c9612f345ce505524e6104ad529295a4739325135fc3052315098cc27d9a",
+  "Ornek-B/belgeler/ozet.html": "56a17a0e956dcdebcb5cce0025d33956b9c533fd28e87902150e0dc7335ce5da",
+  "Ornek-B/belgeler/fizibilite.html": "65652e985b6c0431116b718273d3ebd7cc016be35ea84d621837764272fbc774",
+  "Yetkili-Test-C/kayit/yatirim.html": "a9574e99618a04c64f15b7af62baed832f5428acc6e7836a5e23ebb8e863b990",
+  "Yetkili-Test-C/belgeler/ozet.html": "233f0a9fa137400f70eb070f0a6cf41b1b6f8cc8cea3d368ae91f61a0717017f",
+  "Yetkili-Test-C/belgeler/fizibilite.html": "1a056ee70273e35da7accd6453873632db5ddc990f871bff3a8d289959067440"
+ },
+ "gecen": 46,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "ad": "B · Üst karar, tutar ve kip rozeti kayıtla aynı",
+   "gecti": true,
+   "gozlem": [
+    "Ekipler bugün yeniden dağıtılır.",
+    "İkinci atölye yeri 2. yılda sipariş edilir, 3. yılda devreye girer.",
+    "İkinci torna 4. yılda sipariş edilir, 5. yılda devreye girer.",
+    "524,5 milyon TL",
+    "Geçici seçim. Denenen 12 plan içinde koşulları sağlayan, ortalama maliyeti en düşük plan",
+    "Hızlı ön arama. En iyi plan iddiası ve bağımsız teyit yok."
+   ]
+  },
+  {
+   "ad": "B · Kapsam ve bütçe satırı dürüst",
+   "gecti": true,
+   "gozlem": [
+    "Kip Bhızlı ön arama, varsayılan",
+    "12 / 50 plantam arama değil",
+    "16 ortak gelecekbütün adaylar, eleme",
+    "32 taze gelecek3 yakın aday, karar",
+    "Teyit yokyalnız C kipinde",
+    "780 değerlendirmesınır 2.400, 60 sn, 2 işçi"
+   ]
+  },
+  {
+   "ad": "B · Maliyetin dayanağı yazılı: taban, ek tekrar ve teyit tutarları kendi gelecek sayılarıyla",
+   "gecti": true,
+   "gozlem": {
+    "taban": [
+     16,
+     "524,5"
+    ],
+    "asama": [
+     [
+      "ek tekrar",
+      32,
+      "524,5"
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "B · Değişim hesabı seçilen planın, teyit güvencesi yalnız dondurulan adayların",
+   "gecti": true,
+   "gozlem": {
+    "rakip": [
+     "d1-4-3"
+    ],
+    "sinanmayan": []
+   }
+  },
+  {
+   "ad": "B · Beş yıllık takvimin sayıları kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "lokomotif": [
+     "11",
+     "11",
+     "12",
+     "12",
+     "13"
+    ]
+   }
+  },
+  {
+   "ad": "B · Benzetilen her planın hücresi, hesabı ve sahnesi kayıtla aynı, denenmeyenler kapalı ve sayısız",
+   "gecti": true,
+   "gozlem": {
+    "plan": 50,
+    "benzetilen": 12,
+    "kapali": 38,
+    "fark": []
+   }
+  },
+  {
+   "ad": "B · İki 3B sahnenin bütün haftaları aynı kayıttan, haftaların toplamı kaydın toplamı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 262,
+    "toplam": [
+     858,
+     310
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "B · Yan yana 3B dolu, yıllar ve planlar farklı, üstten bakış çalışıyor",
+   "gecti": true,
+   "gozlem": {
+    "renk": [
+     149,
+     149,
+     155,
+     175
+    ],
+    "y5": 367,
+    "ucgen": [
+     28398,
+     28662
+    ]
+   }
+  },
+  {
+   "ad": "B · Ek tekrar ve teyit tablosu: aday, koşul, sınır, pay ve fark kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "satir": [
+     [
+      "Yeniden dağıtım, ikinci atölye yeri 2. yıl, ikinci torna 4. yıl",
+      "4. yıl, eşik %97",
+      "100,1",
+      "77,374,3–80,3",
+      "19,9",
+      "ölçü plan",
+      "✓ Uygun"
+     ],
+     [
+      "Yeniden dağıtım, ikinci atölye yeri 3. yıl, ikinci torna 4. yıl",
+      "3. yıl, eşik %97",
+      "100,1",
+      "100,194,8–105,4",
+      "−5,2",
+      "−1,6 milyon TL−2,2 ile −1,0",
+      "? Hizmet kesin değil"
+     ],
+     [
+      "Yeniden dağıtım, ikinci atölye yeri 1. yıl, ikinci torna 4. yıl",
+      "4. yıl, eşik %97",
+      "100,1",
+      "76,873,8–79,9",
+      "20,3",
+      "+4,0 milyon TL3,4 ile 4,6",
+      "✓ Uygun"
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "B · Tutar eşikleri ve bütçe veya maliyet nedeni kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "adet": 3,
+    "ilk": [
+     "292.587 TL (yaklaşık +%109,0) üstünde: Yeniden dağıtım, ikinci atölye yeri 1. yıl, ikinci torna 4. yıl.",
+     "50.000.000 TL (yaklaşık +%4,2) üstünde: uygun plan yok, bütçe sınırı.",
+     "50.000.000 TL (yaklaşık +%66,7) üstünde: uygun plan yok, bütçe sınırı."
+    ]
+   }
+  },
+  {
+   "ad": "B · Kaydırıcı klavyeyle geziliyor, oynatma iki sahneyi aynı haftada tutuyor",
+   "gecti": true,
+   "gozlem": {
+    "deger": "1. yıl, 5 Ocak 2028",
+    "dur": 3
+   }
+  },
+  {
+   "ad": "B · Adsız denetim yok, başlık düzeyi atlamıyor",
+   "gecti": true,
+   "gozlem": {
+    "adsiz": [],
+    "baslik": 23
+   }
+  },
+  {
+   "ad": "B · On genişlikte taşma, kesik yazı ve küçük dokunma hedefi yok",
+   "gecti": true,
+   "gozlem": {
+    "320": 0,
+    "360": 0,
+    "390": 0,
+    "600": 0,
+    "761": 0,
+    "900": 0,
+    "1024": 0,
+    "1041": 0,
+    "1366": 0,
+    "1920": 0
+   }
+  },
+  {
+   "ad": "B · Metin kontrastı en az 4,5, açık tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 2080,
+    "enaz": 5.67,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "B · Metin kontrastı en az 4,5, koyu tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 2080,
+    "enaz": 5.18,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "B · Telefonda dokunma ve 3B, görüntüler bütün",
+   "gecti": true,
+   "gozlem": [
+    "Yalnız yeniden dağıtım",
+    "2",
+    0,
+    2,
+    9392,
+    8877,
+    8877
+   ]
+  },
+  {
+   "ad": "B · ozet.html: kayıttaki sayılar, betiksiz, taşmasız, okunur, basılabilir",
+   "gecti": true,
+   "gozlem": {
+    "eksik": [],
+    "grafik": 2,
+    "tasma": 0,
+    "kontrast": 5.8,
+    "kotu": [],
+    "a4_sayfa": 1
+   }
+  },
+  {
+   "ad": "B · fizibilite.html: kayıttaki sayılar, betiksiz, taşmasız, okunur, basılabilir",
+   "gecti": true,
+   "gozlem": {
+    "eksik": [],
+    "grafik": 6,
+    "tasma": 0,
+    "kontrast": 5.8,
+    "kotu": [],
+    "a4_sayfa": 10
+   }
+  },
+  {
+   "ad": "3B açılmayan tarayıcıda sayılar ve tablolar kalıyor",
+   "gecti": true,
+   "gozlem": [
+    true,
+    13,
+    true
+   ]
+  },
+  {
+   "ad": "Azaltılmış harekette lokomotifler anında yerleşiyor",
+   "gecti": true,
+   "gozlem": true
+  },
+  {
+   "ad": "Dış istek 0",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Betik hatası ve uyarı 0",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "C · Üst karar, tutar ve kip rozeti kayıtla aynı",
+   "gecti": true,
+   "gozlem": [
+    "Ekipler bugün yeniden dağıtılır.",
+    "İkinci atölye yeri 2. yılda sipariş edilir, 3. yılda devreye girer.",
+    "İkinci torna 4. yılda sipariş edilir, 5. yılda devreye girer.",
+    "524,5 milyon TL",
+    "Geçici seçim. Teyit kesinleşmediği için karar açık",
+    "Bağımsız teyit: belirsiz, karar açık"
+   ]
+  },
+  {
+   "ad": "C · Kapsam ve bütçe satırı dürüst",
+   "gecti": true,
+   "gozlem": [
+    "Kip Cgeniş tarama, kullanıcının açık seçimi",
+    "50 / 50 plankümenin tamamı",
+    "16 ortak gelecekbütün adaylar, eleme",
+    "64 taze gelecek3 yakın aday, karar",
+    "200 ayrı gelecek3 dondurulmuş aday",
+    "6.660 değerlendirmesınır 20.000, 600 sn, 2 işçi"
+   ]
+  },
+  {
+   "ad": "C · Maliyetin dayanağı yazılı: taban, ek tekrar ve teyit tutarları kendi gelecek sayılarıyla",
+   "gecti": true,
+   "gozlem": {
+    "taban": [
+     16,
+     "524,5"
+    ],
+    "asama": [
+     [
+      "ek tekrar",
+      64,
+      "526,3"
+     ],
+     [
+      "teyit",
+      200,
+      "525,1"
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "C · Değişim hesabı seçilen planın, teyit güvencesi yalnız dondurulan adayların",
+   "gecti": true,
+   "gozlem": {
+    "rakip": [
+     "d1-4-3"
+    ],
+    "sinanmayan": []
+   }
+  },
+  {
+   "ad": "C · Beş yıllık takvimin sayıları kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "lokomotif": [
+     "11",
+     "11",
+     "12",
+     "12",
+     "13"
+    ]
+   }
+  },
+  {
+   "ad": "C · Benzetilen her planın hücresi, hesabı ve sahnesi kayıtla aynı, denenmeyenler kapalı ve sayısız",
+   "gecti": true,
+   "gozlem": {
+    "plan": 50,
+    "benzetilen": 50,
+    "kapali": 0,
+    "fark": []
+   }
+  },
+  {
+   "ad": "C · İki 3B sahnenin bütün haftaları aynı kayıttan, haftaların toplamı kaydın toplamı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 262,
+    "toplam": [
+     858,
+     310
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "C · Yan yana 3B dolu, yıllar ve planlar farklı, üstten bakış çalışıyor",
+   "gecti": true,
+   "gozlem": {
+    "renk": [
+     149,
+     149,
+     155,
+     175
+    ],
+    "y5": 367,
+    "ucgen": [
+     28398,
+     28662
+    ]
+   }
+  },
+  {
+   "ad": "C · Ek tekrar ve teyit tablosu: aday, koşul, sınır, pay ve fark kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "satir": [
+     [
+      "Yeniden dağıtım, ikinci atölye yeri 2. yıl, ikinci torna 4. yıl",
+      "4. yıl, eşik %97",
+      "100,1",
+      "79,177,0–81,1",
+      "19,0",
+      "ölçü plan",
+      "✓ Uygun"
+     ],
+     [
+      "Yeniden dağıtım, ikinci atölye yeri 3. yıl, ikinci torna 4. yıl",
+      "3. yıl, eşik %97",
+      "100,1",
+      "101,297,4–104,9",
+      "−4,7",
+      "−1,6 milyon TL−2,1 ile −1,2",
+      "? Hizmet kesin değil"
+     ],
+     [
+      "Yeniden dağıtım, ikinci atölye yeri 1. yıl, ikinci torna 4. yıl",
+      "4. yıl, eşik %97",
+      "100,1",
+      "79,177,1–81,1",
+      "19,0",
+      "+4,0 milyon TL3,7 ile 4,3",
+      "✓ Uygun"
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "C · Tutar eşikleri ve bütçe veya maliyet nedeni kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "adet": 6,
+    "ilk": [
+     "292.587 TL (yaklaşık +%109,0) üstünde: Yeniden dağıtım, ikinci atölye yeri 1. yıl, ikinci torna 4. yıl.",
+     "499.756 TL (yaklaşık +%257,0) üstünde: Yeniden dağıtım, ikinci atölye yeri 1. yıl, ikinci torna 2. yıl.",
+     "5.265.092 TL (yaklaşık +%192,5) üstünde: İkinci atölye yeri 1. yıl, ikinci torna 2. yıl.",
+     "4.025.881 TL (yaklaşık −%91,6) altında: İkinci torna 1. yıl, ikinci atölye yeri 3. yıl."
+    ]
+   }
+  },
+  {
+   "ad": "C · Kaydırıcı klavyeyle geziliyor, oynatma iki sahneyi aynı haftada tutuyor",
+   "gecti": true,
+   "gozlem": {
+    "deger": "1. yıl, 5 Ocak 2028",
+    "dur": 3
+   }
+  },
+  {
+   "ad": "C · Adsız denetim yok, başlık düzeyi atlamıyor",
+   "gecti": true,
+   "gozlem": {
+    "adsiz": [],
+    "baslik": 23
+   }
+  },
+  {
+   "ad": "C · On genişlikte taşma, kesik yazı ve küçük dokunma hedefi yok",
+   "gecti": true,
+   "gozlem": {
+    "320": 0,
+    "360": 0,
+    "390": 0,
+    "600": 0,
+    "761": 0,
+    "900": 0,
+    "1024": 0,
+    "1041": 0,
+    "1366": 0,
+    "1920": 0
+   }
+  },
+  {
+   "ad": "C · Metin kontrastı en az 4,5, açık tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 2154,
+    "enaz": 5.67,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "C · Metin kontrastı en az 4,5, koyu tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 2154,
+    "enaz": 5.18,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "C · Telefonda dokunma ve 3B, görüntüler bütün",
+   "gecti": true,
+   "gozlem": [
+    "Yalnız yeniden dağıtım",
+    "2",
+    0,
+    2,
+    9794,
+    9443,
+    9443
+   ]
+  },
+  {
+   "ad": "C · ozet.html: kayıttaki sayılar, betiksiz, taşmasız, okunur, basılabilir",
+   "gecti": true,
+   "gozlem": {
+    "eksik": [],
+    "grafik": 2,
+    "tasma": 0,
+    "kontrast": 5.8,
+    "kotu": [],
+    "a4_sayfa": 1
+   }
+  },
+  {
+   "ad": "C · fizibilite.html: kayıttaki sayılar, betiksiz, taşmasız, okunur, basılabilir",
+   "gecti": true,
+   "gozlem": {
+    "eksik": [],
+    "grafik": 6,
+    "tasma": 0,
+    "kontrast": 5.8,
+    "kotu": [],
+    "a4_sayfa": 10
+   }
+  },
+  {
+   "ad": "Yarım kayıtlarda hiçbir sayfa veya belge kesin seçim söylemiyor",
+   "gecti": true,
+   "gozlem": {
+    "sayfa": 27,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Karar açıkken sayfa seçimi geçici diye sunuyor",
+   "gecti": true,
+   "gozlem": {
+    "sayfa": 15,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Değişim hesabının hangi planı ölçtüğü üç durumda da yazılı",
+   "gecti": true,
+   "gozlem": {
+    "sayfa": {
+     "yok": 4,
+     "secim": 20,
+     "baska_plan": 8
+    },
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Sınanmayan rakip varsa ve yalnız o zaman yazılıyor",
+   "gecti": true,
+   "gozlem": {
+    "sayfa": 6,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Her karar durumunda yönetici özeti tek A4 sayfa",
+   "gecti": true,
+   "gozlem": {
+    "ozet": 28,
+    "uzun": []
+   }
+  },
+  {
+   "ad": "Küçük örneklerde her karar durumu: sayfa ve belgeler telefonda ve masaüstünde",
+   "gecti": true,
+   "gozlem": {
+    "sayfa": 168,
+    "kotu": [],
+    "durumlar": [
+     "Kesin seçim yok",
+     "Geçici seçim. Teyit seçimi doğrulamadı, karar açık",
+     "Koşulları sağlayan, ortalama maliyeti en düşük plan",
+     "Seçim yapılamaz",
+     "Geçici seçim. Eşit maliyetli planlardan en sade olanı",
+     "Hesap yarım kaldı, kesin seçim yok",
+     "Geçici seçim. Daha iyi olabilecek 1 plan sınanmadı",
+     "Geçici seçim. Koşulları sağlayan, ortalama maliyeti en düşük plan",
+     "Uygulanabilir plan yok"
+    ]
+   }
+  }
+ ]
+}

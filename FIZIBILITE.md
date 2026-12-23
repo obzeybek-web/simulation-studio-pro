@@ -1,5 +1,7 @@
 # Beş yıllık bakım kapasitesi · Koşullu fizibilite
 
+> Bu rapor 0.6.0 saha modeline aittir. 0.6.6 yatırım takviminin fizibilitesi ayrı bir modeldir: [C raporu](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/Yetkili-Test-C/belgeler/fizibilite.html), [başlangıç](docs/yatirim/BASLA.md).
+
 **Karar durumu** · Sentetik çalışma için devam. Gerçek yatırım onayı için yeterli veri yok.
 
 [Çift görünüm](Deney/karsilastirma.html) · [Hesap eki](Deney/sonuc.json) · [Varsayımlar](simulation-studio-pro/examples/site.json) · [Kabul ve açık işler](KABUL.md)

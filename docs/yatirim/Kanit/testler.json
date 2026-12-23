@@ -1,0 +1,734 @@
+{
+ "surum": "0.6.6",
+ "aciklama": "Yerel ve sentetik doğrulama. Saha, uzman veya emniyet kabulü değildir.",
+ "unittest": {
+  "toplam": 431,
+  "gecen": 426,
+  "kalan": 0,
+  "atlanan": 5,
+  "sure_sn": 96,
+  "kesfedilenlerin_tamami_kostu": true,
+  "moduller": {
+   "test_acceptance": 9,
+   "test_calendar": 8,
+   "test_catalog": 5,
+   "test_design": 6,
+   "test_engine": 8,
+   "test_filo": 40,
+   "test_forecast": 8,
+   "test_gecmis": 32,
+   "test_harden": 7,
+   "test_horizon": 10,
+   "test_ifade": 7,
+   "test_kesinlik": 23,
+   "test_kip": 22,
+   "test_lab": 4,
+   "test_month": 5,
+   "test_notation": 5,
+   "test_onbellek": 12,
+   "test_optimize": 6,
+   "test_outage": 5,
+   "test_outage_report": 2,
+   "test_plots": 2,
+   "test_publish": 2,
+   "test_rams": 48,
+   "test_rams_report": 6,
+   "test_reliability": 8,
+   "test_rota": 29,
+   "test_rota_report": 6,
+   "test_sectors": 3,
+   "test_site": 5,
+   "test_solvers": 3,
+   "test_studio": 10,
+   "test_tani": 10,
+   "test_turkce": 8,
+   "test_yatirim": 33,
+   "test_yatirim_belge": 11,
+   "test_yatirim_ek": 8,
+   "test_yatirim_report": 10,
+   "test_yayin_girdi": 5
+  },
+  "kosarken_dosya_degismedi": true,
+  "atlama_nedenleri": [
+   {
+    "test": "TestPublish.test_geri_oku",
+    "neden": "İsteğe bağlı yayın paketi eksik · docx"
+   },
+   {
+    "test": "YayinGirdi.test_esitlik_ve_kesirli_oran",
+    "neden": "No module named 'docx'"
+   },
+   {
+    "test": "YayinGirdi.test_ikinci_yil",
+    "neden": "No module named 'docx'"
+   },
+   {
+    "test": "Solvers.test_cpsat",
+    "neden": "İsteğe bağlı ortools eksik"
+   },
+   {
+    "test": "Solvers.test_highs",
+    "neden": "İsteğe bağlı highspy eksik"
+   }
+  ]
+ },
+ "gecen": 36,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "ad": "B · Kayıt imzası, girdi, kip ve kod özetleri",
+   "gecti": true,
+   "gozlem": {
+    "deney": "d5bc384d540c95bc5695261911d218697f557496cbc0fa7d174c456c3f83c726",
+    "girdi": "1994fc549cc2e19ffc64fdbebfe44c13f891d8b446091926f30114cc8e763cc8"
+   }
+  },
+  {
+   "ad": "B · Benzetilen planların maliyeti, bütçesi ve durumu ayrı hesapla aynı",
+   "gecti": true,
+   "gozlem": {
+    "plan": 12,
+    "en_buyuk_fark_tl": 0.49,
+    "durum": {
+     "hizmet": 8,
+     "belirsiz": 2,
+     "uygun": 2
+    },
+    "fark": []
+   }
+  },
+  {
+   "ad": "B · Seçim, uygun planların en düşük maliyetlisi, denenmeyen planın sayısı yok",
+   "gecti": true,
+   "gozlem": {
+    "sira": [
+     "d1-4-2",
+     "d1-4-1"
+    ],
+    "milyon_tl": [
+     524.53,
+     527.91
+    ],
+    "denenmeyen": 38
+   }
+  },
+  {
+   "ad": "B · Bütçe sınırları aşılmadı, kayıt kısmi değil",
+   "gecti": true,
+   "gozlem": {
+    "taban": 384,
+    "ek": 192,
+    "teyit": 0,
+    "sinama": 156,
+    "iz": 48,
+    "kosul": 0,
+    "tohum": 0,
+    "toplam": 780,
+    "sinir": {
+     "saniye": 60,
+     "isci": 2,
+     "degerlendirme": 2400,
+     "teyit_payi": 0,
+     "aday": 12,
+     "tekrar": 200,
+     "bellek_mib": 2048
+    }
+   }
+  },
+  {
+   "ad": "B · Ek tekrar taze, sayısı baştan belli, adayları tabandan",
+   "gecti": true,
+   "gozlem": {
+    "adaylar": [
+     "d1-4-2",
+     "d1-4-3",
+     "d1-4-1"
+    ],
+    "ilk_gelecek": 17,
+    "tekrar": 32,
+    "sonuc": "ayni",
+    "hata": []
+   }
+  },
+  {
+   "ad": "B · B teyit yapmıyor ve kararı açık bırakıyor",
+   "gecti": true,
+   "gozlem": [
+    "Plan kümesinin tamamı denenmedi.",
+    "Seçimin yerini alabilecek 1 plan taze geleceklerde de elenemedi.",
+    "Bağımsız teyit yapılmadı."
+   ]
+  },
+  {
+   "ad": "B · Seçimin yerini alabilecek her plan ya sınandı ya adıyla açık bırakıldı",
+   "gecti": true,
+   "gozlem": {
+    "bakilan": 3,
+    "rakip": [
+     "d1-4-3"
+    ],
+    "sinanan": [
+     "d1-4-1",
+     "d1-4-2",
+     "d1-4-3"
+    ],
+    "sinanmayan": [],
+    "en_yakin_elenen": [
+     [
+      3.38,
+      "d1-4-1"
+     ],
+     [
+      10.38,
+      "d1-2-3"
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "B · Tutar eşikleri kayıttan bağımsız çözümle aynı",
+   "gecti": true,
+   "gozlem": {
+    "tutar": 8,
+    "degisim": 3,
+    "torna": [
+     [
+      50000000,
+      null,
+      "butce"
+     ]
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "B · Haftalar bütün ufku kapsıyor, toplam kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 262,
+    "ilk_hafta_gun": 2,
+    "son_hafta_gun": 5,
+    "toplam": [
+     858,
+     310
+    ]
+   }
+  },
+  {
+   "ad": "B · İzdeki günlerde kısıt ihlali ve çifte tahsis yok",
+   "gecti": true,
+   "gozlem": {
+    "gun": 15,
+    "adim": 206,
+    "sefer": 119,
+    "aksayan": 25,
+    "ihlal": [],
+    "toplam": [
+     858,
+     310
+    ]
+   }
+  },
+  {
+   "ad": "C · Kayıt imzası, girdi, kip ve kod özetleri",
+   "gecti": true,
+   "gozlem": {
+    "deney": "db32440819ee9a2f5a4eebce04418f561c1365cf9681062b5fe3aa91d1a77b7c",
+    "girdi": "1994fc549cc2e19ffc64fdbebfe44c13f891d8b446091926f30114cc8e763cc8"
+   }
+  },
+  {
+   "ad": "C · Benzetilen planların maliyeti, bütçesi ve durumu ayrı hesapla aynı",
+   "gecti": true,
+   "gozlem": {
+    "plan": 50,
+    "en_buyuk_fark_tl": 0.5,
+    "durum": {
+     "hizmet": 17,
+     "butce": 24,
+     "uygun": 4,
+     "belirsiz": 5
+    },
+    "fark": []
+   }
+  },
+  {
+   "ad": "C · Seçim, uygun planların en düşük maliyetlisi, denenmeyen planın sayısı yok",
+   "gecti": true,
+   "gozlem": {
+    "sira": [
+     "d1-4-2",
+     "d1-4-1",
+     "d0-2-1",
+     "d1-2-1"
+    ],
+    "milyon_tl": [
+     524.53,
+     527.91,
+     538.37,
+     541.02
+    ],
+    "denenmeyen": 0
+   }
+  },
+  {
+   "ad": "C · Bütçe sınırları aşılmadı, kayıt kısmi değil",
+   "gecti": true,
+   "gozlem": {
+    "taban": 1600,
+    "ek": 384,
+    "teyit": 1200,
+    "sinama": 156,
+    "iz": 200,
+    "kosul": 1560,
+    "tohum": 1560,
+    "toplam": 6660,
+    "sinir": {
+     "saniye": 600,
+     "isci": 2,
+     "degerlendirme": 20000,
+     "teyit_payi": 20,
+     "aday": 72,
+     "tekrar": 200,
+     "bellek_mib": 2048
+    }
+   }
+  },
+  {
+   "ad": "C · Ek tekrar taze, sayısı baştan belli, adayları tabandan",
+   "gecti": true,
+   "gozlem": {
+    "adaylar": [
+     "d1-4-2",
+     "d1-4-3",
+     "d1-4-1"
+    ],
+    "ilk_gelecek": 17,
+    "tekrar": 64,
+    "sonuc": "ayni",
+    "hata": []
+   }
+  },
+  {
+   "ad": "C · Teyit: dondurma özeti, görülmemiş tohum, aralık sayısı ve sonuç kuralı",
+   "gecti": true,
+   "gozlem": {
+    "adaylar": [
+     "d1-4-2",
+     "d1-4-3",
+     "d1-4-1"
+    ],
+    "tekrar": 200,
+    "aralik": 20,
+    "sonuc": "belirsiz",
+    "fark": {
+     "d1-4-3": {
+      "ort": -1646480,
+      "aralik": [
+       -2061764,
+       -1231195
+      ]
+     },
+     "d1-4-1": {
+      "ort": 4031079,
+      "aralik": [
+       3732019,
+       4330139
+      ]
+     }
+    },
+    "acik": [
+     "Bağımsız teyit kesin sonuç vermedi."
+    ]
+   }
+  },
+  {
+   "ad": "C · Seçimin yerini alabilecek her plan ya sınandı ya adıyla açık bırakıldı",
+   "gecti": true,
+   "gozlem": {
+    "bakilan": 8,
+    "rakip": [
+     "d1-4-3"
+    ],
+    "sinanan": [
+     "d1-4-1",
+     "d1-4-2",
+     "d1-4-3"
+    ],
+    "sinanmayan": [],
+    "en_yakin_elenen": [
+     [
+      3.48,
+      "d1-4-1"
+     ],
+     [
+      5.73,
+      "d0-2-3"
+     ]
+    ]
+   }
+  },
+  {
+   "ad": "C · Tutar eşikleri kayıttan bağımsız çözümle aynı",
+   "gecti": true,
+   "gozlem": {
+    "tutar": 8,
+    "degisim": 6,
+    "torna": [
+     [
+      50000000,
+      null,
+      "butce"
+     ]
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "C · Haftalar bütün ufku kapsıyor, toplam kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 262,
+    "ilk_hafta_gun": 2,
+    "son_hafta_gun": 5,
+    "toplam": [
+     858,
+     310
+    ]
+   }
+  },
+  {
+   "ad": "C · İzdeki günlerde kısıt ihlali ve çifte tahsis yok",
+   "gecti": true,
+   "gozlem": {
+    "gun": 15,
+    "adim": 206,
+    "sefer": 119,
+    "aksayan": 25,
+    "ihlal": [],
+    "toplam": [
+     858,
+     310
+    ]
+   }
+  },
+  {
+   "ad": "Hızlandırılan motor, dakika dakika ayrı gün hesabıyla aynı",
+   "gecti": true,
+   "gozlem": {
+    "tohum": 12,
+    "gun": 1920,
+    "aksamali_gun": 393,
+    "fark": 0
+   }
+  },
+  {
+   "ad": "B · ZIP kopyası önbelleksiz aynı kayıt baytlarını üretiyor",
+   "gecti": true,
+   "gozlem": {
+    "cikis": [
+     0,
+     0
+    ],
+    "sure_sn": 27
+   }
+  },
+  {
+   "ad": "B · yatirim-dogrula, başka işçi sayısıyla ve önbelleksiz",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "komut": "--isci 1",
+    "deney": "d5bc384d540c95bc5695261911d218697f557496cbc0fa7d174c456c3f83c726",
+    "sure_sn": 44
+   }
+  },
+  {
+   "ad": "C · yatirim-dogrula, başka işçi sayısıyla ve önbelleksiz",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "komut": "--mod C --kapsamli-onay --isci 8",
+    "deney": "db32440819ee9a2f5a4eebce04418f561c1365cf9681062b5fe3aa91d1a77b7c",
+    "sure_sn": 77
+   }
+  },
+  {
+   "ad": "Paket kilidi",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "eslesen": 129
+   }
+  },
+  {
+   "ad": "ZIP yalnız beceri dizini, içerik aynı",
+   "gecti": true,
+   "gozlem": {
+    "dosya": 130
+   }
+  },
+  {
+   "ad": "B · ZIP kopyası aynı üç belgeyi üretiyor",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "bayt": {
+     "ozet.html": 15212,
+     "fizibilite.html": 45241,
+     "sunum.pptx": 38938
+    }
+   }
+  },
+  {
+   "ad": "C · ZIP kopyası aynı üç belgeyi üretiyor",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "bayt": {
+     "ozet.html": 15267,
+     "fizibilite.html": 48012,
+     "sunum.pptx": 39590
+    }
+   }
+  },
+  {
+   "ad": "Ret: her biri çıkış 2, klasör açılmadı",
+   "gecti": true,
+   "gozlem": {
+    "ilk": [
+     0,
+     0
+    ],
+    "saha_etiketi": [
+     2,
+     "SSP-TASARIM-DEGER"
+    ],
+    "izinsiz_dosya": [
+     2,
+     "SSP-GIRDI-DEGER"
+    ],
+    "uzerine_yazma": [
+     2,
+     "SSP-GIRDI-DEGER"
+    ],
+    "baska_girdi": [
+     2,
+     "SSP-KAYIT-DEGER"
+    ],
+    "c_onaysiz": [
+     2,
+     "SSP-GIRDI-DEGER"
+    ],
+    "onay_kipsiz": [
+     2,
+     "SSP-GIRDI-DEGER"
+    ],
+    "c_dosyadan": [
+     2,
+     "SSP-TASARIM-DEGER"
+    ],
+    "kisaltma": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "b_siniri_asma": [
+     2,
+     "SSP-GIRDI-DEGER"
+    ],
+    "c_kaydi_b_ile": [
+     2,
+     "SSP-KAYIT-DEGER"
+    ],
+    "onbellek_baska_klasor": [
+     2,
+     "SSP-ONBELLEK-DEGER"
+    ],
+    "eski_sema_belge": [
+     2,
+     "SSP-KAYIT-DEGER"
+    ],
+    "dev_kaydi_dogrula": [
+     2,
+     "SSP-KAYIT-DEGER"
+    ],
+    "tahrifat_tutar": [
+     2,
+     null
+    ],
+    "tahrifat_onay": [
+     2,
+     null
+    ]
+   }
+  },
+  {
+   "ad": "Hata çıktısında yol, girdi değeri, kullanıcı adı ve iz dökümü yok",
+   "gecti": true,
+   "gozlem": {
+    "deneme": 13,
+    "sizinti": []
+   }
+  },
+  {
+   "ad": "Eski 11 komutun çıktısı 0.6.5-dev ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "fark": []
+   }
+  },
+  {
+   "ad": "Kesinti, rota ve RAMS deneylerinin sonuçları 0.6.5-dev ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "kaynak": [],
+    "rota": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ],
+    "rams": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ]
+   }
+  },
+  {
+   "ad": "Eski beceriden dosya silinmedi",
+   "gecti": true,
+   "gozlem": {
+    "eklenen": [
+     "scripts/cizim.py",
+     "scripts/kip.py",
+     "scripts/olcer.py",
+     "scripts/onbellek.py",
+     "scripts/sunum.py",
+     "scripts/tani.py",
+     "scripts/yatirim_belge.py",
+     "tests/test_ifade.py",
+     "tests/test_kesinlik.py",
+     "tests/test_kip.py",
+     "tests/test_onbellek.py",
+     "tests/test_tani.py",
+     "tests/test_yatirim_belge.py",
+     "tests/test_yatirim_ek.py"
+    ],
+    "degisen": [
+     "SKILL.md",
+     "assets/yatirim.html",
+     "references/kesinti.md",
+     "references/lock.json",
+     "references/p3.csv",
+     "references/rams.md",
+     "references/rota.md",
+     "references/saha.md",
+     "references/yatirim.md",
+     "scripts/aralik.py",
+     "scripts/filo.py",
+     "scripts/lab.py",
+     "scripts/rams_report.py",
+     "scripts/rota_report.py",
+     "scripts/yatirim.py",
+     "scripts/yatirim_report.py",
+     "tests/test_rams_report.py",
+     "tests/test_yatirim_report.py"
+    ],
+    "silinen": []
+   }
+  },
+  {
+   "ad": "Önceki düzeltme korunuyor: yarım kayıtta eski davranış kesin seçim veriyordu, bu sürüm yalnız ön iz veriyor",
+   "gecti": true,
+   "gozlem": {
+    "1a": [
+     "d0-2",
+     null,
+     "d0-2"
+    ],
+    "1b": [
+     "d0-4",
+     null,
+     "d0-4"
+    ],
+    "1c": [
+     "d0-2",
+     null,
+     "d0-2"
+    ],
+    "1d": [
+     "d0-2",
+     null,
+     "d0-2"
+    ]
+   }
+  },
+  {
+   "ad": "Önceki düzeltme korunuyor: sınanmayan rakip artık teyide giriyor veya adıyla açık kalıyor",
+   "gecti": true,
+   "gozlem": {
+    "2a": [
+     {
+      "sonuc": "belirsiz",
+      "sinanan": [
+       "d0-2-2",
+       "d0-2-0",
+       "d0-2-4",
+       "d0-2-1"
+      ],
+      "gelecek": 75
+     },
+     {
+      "sonuc": "dogrulanmadi",
+      "sinanan": [
+       "d0-2-2",
+       "d0-2-3",
+       "d0-2-0",
+       "d0-2-4",
+       "d0-1-0",
+       "d0-2-1"
+      ],
+      "gelecek": 50
+     }
+    ],
+    "2b": [
+     {
+      "sonuc": "dogrulandi",
+      "sinanan": [
+       "d0-3",
+       "d0-4",
+       "d0-0",
+       "d1-3"
+      ],
+      "gelecek": 25
+     },
+     {
+      "sonuc": "dogrulanmadi",
+      "sinanan": [
+       "d0-3",
+       "d1-4",
+       "d0-4",
+       "d0-0",
+       "d1-3"
+      ],
+      "gelecek": 20
+     }
+    ],
+    "2c": [
+     "d1-4"
+    ]
+   }
+  },
+  {
+   "ad": "Önceki düzeltme korunuyor: değişim hesabı hangi planı ölçtüğünü söylüyor",
+   "gecti": true,
+   "gozlem": {
+    "3a": [
+     "Seçim olmadığı için değişim noktası yok",
+     "Değişim hesabı bu seçim için kullanılamaz"
+    ],
+    "3b": "Değişim hesabı seçilen takvimin değil, taban seçiminin"
+   }
+  }
+ ]
+}

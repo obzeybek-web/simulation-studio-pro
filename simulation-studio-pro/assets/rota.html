@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Görev rotaları ve vardiya · Simulation Studio Pro</title>
+<style>
+:root{
+ --zemin:#eef1f5;--yuzey:#fff;--ink:#16202b;--soluk:#4c5a68;--cizgi:#cfd7df;--saat:#e3e8ee;--kapali:#dde3ea;--kapali2:#c9d2db;
+ --sec:#12456b;--secyazi:#fff;--vurgu:#e6eff6;--bar:#fff;
+ --i0:#17699c;--i1:#5f6a14;--i2:#a9480a;--i3:#7a3e78;--i4:#0f6e62;--i5:#5b5f66;
+ --plan:#1b6b3c;--yedek:#5c3a9e;--acik:#b0122c;--planz:#e5f2ea;--yedekz:#eee8f8;--acikz:#fbe7ea;
+}
+@media(prefers-color-scheme:dark){:root{
+ --zemin:#0f151b;--yuzey:#18212a;--ink:#e9eff4;--soluk:#a9b7c3;--cizgi:#34424f;--saat:#26323d;--kapali:#232e38;--kapali2:#34424f;
+ --sec:#a7d3f2;--secyazi:#0f151b;--vurgu:#223342;--bar:#0f151b;
+ --i0:#78bdea;--i1:#c5ce70;--i2:#f3a766;--i3:#d9a3d6;--i4:#6fd0c1;--i5:#b6bcc4;
+ --plan:#7ed3a0;--yedek:#c6aef2;--acik:#ff98a5;--planz:#1b3226;--yedekz:#2d2742;--acikz:#43212a;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--ink);font:16px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;font-weight:600}
+h3{font-size:15px;font-weight:600;margin:16px 0 6px}
+p{max-width:74ch}
+.sar{width:min(1320px,100% - 32px);margin-inline:auto}
+.soluk{color:var(--soluk);font-size:15px}
+.ust{border-bottom:1px solid var(--cizgi);background:var(--yuzey)}
+.ust .sar{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:11px;font-size:15px}
+.giris{padding-block:24px 18px;display:grid;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+.duz{background:none;border:1px solid var(--soluk);border-radius:4px;padding:6px 12px;font-size:15px}
+.duz:hover{background:var(--vurgu)}
+#basa{margin-left:auto;align-self:end}
+
+/* Koşullar ve müdahaleler */
+.secim{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:14px 18px 16px;display:grid;grid-template-columns:auto 1fr;gap:14px 28px;align-items:start}
+.grup{display:contents}
+.grup>h2{font-size:15px;color:var(--soluk);padding-top:27px;min-width:86px}
+.grup>div{display:flex;flex-wrap:wrap;gap:12px 28px}
+legend{font-size:14px;color:var(--soluk);padding:0;margin-bottom:4px}
+.dilim{display:flex;flex-wrap:wrap;gap:4px}
+.dilim label{position:relative}
+.dilim input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.dilim span{display:block;border:1px solid var(--soluk);border-radius:4px;padding:6px 11px;font-size:15px;line-height:1.3}
+.dilim label:hover span{background:var(--vurgu)}
+.dilim input:checked+span{background:var(--sec);border-color:var(--sec);color:var(--secyazi)}
+.dilim input:focus-visible+span{outline:3px solid var(--sec);outline-offset:2px}
+
+/* Sonuç */
+.sonuc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 44px;padding-block:24px 18px;align-items:start}
+.sonuc strong.dev{display:block;font-size:clamp(34px,5vw,58px);line-height:1.05;font-weight:600;letter-spacing:-.025em}
+.sonuc p+p{margin-top:7px}
+#ozet{font-size:18px;margin-top:9px}
+.islemler{display:grid;gap:9px;margin-top:8px}
+.islemler li{display:grid;grid-template-columns:74px 1fr;gap:2px 12px;align-items:center;font-size:15px}
+.islemler .olcek{display:flex;gap:3px;height:13px}
+.islemler .olcek i{flex:1;border:1px solid var(--soluk);border-radius:2px}
+.islemler .olcek i.dolu{background:var(--renk);border-color:var(--renk)}
+.islemler small{grid-column:2;font-size:14px;color:var(--soluk)}
+
+/* Görevler */
+.gorevler{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:8px}
+.gorevler button{width:100%;height:100%;text-align:left;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:11px 13px;display:grid;gap:3px;align-content:start}
+.gorevler button:hover{border-color:var(--soluk)}
+.gorevler [aria-pressed=true]{border-color:var(--sec);box-shadow:inset 0 0 0 2px var(--sec)}
+.gorevler b{font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.gorevler small{font-size:14px;color:var(--soluk)}
+.rozet{display:inline-block;border-radius:3px;padding:2px 8px;font-size:15px;line-height:1.35;justify-self:start}
+.plan{background:var(--planz);color:var(--plan)}.yedek{background:var(--yedekz);color:var(--yedek)}.acik{background:var(--acikz);color:var(--acik)}
+
+/* Çizelge ve ayrıntı */
+.sahne{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:8px;margin-top:8px;align-items:start}
+.kutu{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:16px 18px;min-width:0}
+#ayrinti{grid-column:2;grid-row:1;height:100%}
+#cizelge{grid-column:1;grid-row:1}
+.aciklama{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soluk);margin:7px 0 10px}
+.aciklama span{display:inline-flex;align-items:center;gap:6px}
+.aciklama i{width:20px;height:11px;border-radius:2px;background:var(--renk)}
+.satir,.saatler{display:grid;grid-template-columns:138px minmax(0,1fr);align-items:stretch}
+.saatler{font-size:13px;color:var(--soluk);height:20px}
+.saatler div{position:relative}
+.saatler span{position:absolute;transform:translateX(-50%)}
+.saatler span:first-child{transform:none}.saatler span:last-child{transform:translateX(-100%)}
+.satir{border-top:1px solid var(--cizgi)}
+.satir>button,.satir>div:first-child{background:none;border:0;padding:0 6px 0 0;text-align:left;font-size:15px;line-height:1.2;display:flex;align-items:center;gap:7px;min-width:0}
+.satir b{font-weight:600;min-width:22px}
+.satir small{font-size:13px;color:var(--soluk);line-height:1.2}
+.satir>button:hover b{text-decoration:underline;text-underline-offset:3px}
+.satir.secili{background:var(--vurgu)}
+.yol{position:relative;height:47px;background-image:linear-gradient(90deg,var(--saat) 1px,transparent 1px);background-size:calc(100%/var(--saatler)) 100%;overflow:hidden}
+.kaynak .yol{height:28px}
+.ara{font-size:14px;color:var(--soluk);padding:10px 0 4px}
+.bar{position:absolute;top:16px;height:20px;border-radius:2px;background:var(--renk);color:var(--bar);font-size:13px;line-height:20px;padding:0 4px;overflow:hidden;white-space:nowrap;container-type:inline-size;min-width:3px}
+.bar u{text-decoration:none;display:none}
+@container (min-width:15px){.bar u.kisa{display:inline}}
+@container (min-width:42px){.bar u{display:inline}}
+.kaynak .bar{top:4px}
+.iz{position:absolute;top:39px;height:4px;background:var(--renk);opacity:.62}
+.bekle{position:absolute;top:20px;height:12px;background:repeating-linear-gradient(115deg,var(--soluk) 0 1.5px,transparent 1.5px 6px);border-block:1px solid var(--cizgi)}
+.kapali{position:absolute;inset-block:0;background:repeating-linear-gradient(45deg,var(--kapali) 0 5px,var(--kapali2) 5px 6px)}
+.sefer{position:absolute;top:16px;height:20px;font-size:13px;line-height:18px;border:1px solid;border-radius:2px;padding:0 6px;overflow:hidden;white-space:nowrap}
+.bayrak{position:absolute;top:0;height:38px;border-left:2px solid;padding-left:3px;font-size:13px;line-height:14px;white-space:nowrap;background:none!important}
+
+#ayrinti h2{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+#ayrinti h2+p{margin-top:9px}
+#ayrinti p+p{margin-top:8px}
+.adimlar li{border-left:4px solid var(--renk);padding:1px 0 1px 10px;margin-bottom:9px;font-size:15px}
+.adimlar li.yok{border-left-style:dashed}
+.adimlar b{font-weight:600}
+.adimlar small,.adaylar span{display:block;font-size:14px;color:var(--soluk)}
+.adaylar li{display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:15px;padding:5px 0;border-top:1px solid var(--cizgi)}
+.adaylar .secilen{color:var(--yedek)}.adaylar .secilen span{color:inherit}
+.adaylar b{font-weight:600}
+
+section{padding-top:34px}
+section>p{margin:5px 0 12px}
+.kaydir{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--yuzey);font-size:15px}
+th,td{border:1px solid var(--cizgi);padding:8px 11px;text-align:left;font-weight:400;vertical-align:top}
+thead th{color:var(--soluk);font-size:14px}
+.matris td{padding:0;height:1px}
+.matris button{width:100%;height:100%;border:0;text-align:left;padding:8px 11px;background:none;min-height:42px}
+.matris .n0{background:var(--planz);color:var(--plan)}
+.matris button:hover{text-decoration:underline;text-underline-offset:3px}
+.matris [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sec)}
+.oneri{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.oneri small{color:var(--soluk);font-size:14px}
+.serit{position:relative;display:flex;height:40px;margin-top:26px;border:1px solid var(--soluk)}
+.serit div{border-right:1px solid var(--soluk);container-type:inline-size;overflow:hidden;font-size:15px;line-height:38px;text-align:center;white-space:nowrap}
+.serit div:nth-last-child(2){border-right:0}
+.serit u{text-decoration:none;display:none}
+@container (min-width:52px){.serit u{display:inline}}
+.serit em{position:absolute;top:-21px;bottom:-5px;border-left:3px solid var(--ink);font-style:normal;font-size:14px;line-height:16px;padding-left:5px;white-space:nowrap}
+.serit em.sola{border-left:0;border-right:3px solid var(--ink);padding:0 5px 0 0;transform:translateX(-100%)}
+.araliklar{display:grid;gap:4px;margin-top:12px;font-size:15px}
+.araliklar li{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:14px;justify-content:start}
+.araliklar{grid-template-columns:1fr}
+details{border-top:1px solid var(--cizgi);padding-block:12px}
+summary{cursor:pointer;font-weight:600;padding-block:3px}
+details p,details li{margin-top:7px;font-size:15px;max-width:86ch}
+details .kaydir{margin-top:10px;max-height:420px;overflow:auto}
+.ayrintilar{margin-top:34px}
+footer{padding-block:14px 34px;font-size:14px;color:var(--soluk);overflow-wrap:anywhere}
+
+@media(max-width:1040px){.sahne{grid-template-columns:minmax(0,1fr)}#ayrinti,#cizelge{grid-column:1;grid-row:auto}}
+@media(max-width:760px){
+ .secim{grid-template-columns:1fr;gap:10px;padding:13px}.grup>h2{padding-top:0}.grup>div{gap:10px 20px}
+ .sonuc{grid-template-columns:minmax(0,1fr);padding-block:18px}
+ .gorevler{grid-template-columns:repeat(2,minmax(0,1fr))}.kutu{padding:13px}
+ .satir,.saatler{grid-template-columns:34px minmax(0,1fr)}.satir small{display:none}
+ .saatler span.seyrek{display:none}.araliklar li{grid-template-columns:1fr;gap:0;margin-bottom:5px}
+ .matris th,.matris button{padding:7px 8px}
+}
+@media(max-width:350px){.gorevler{grid-template-columns:1fr}}
+@media print{.secim{display:none}body{background:#fff}*{print-color-adjust:exact}}
+</style>
+<body>
+<header class="ust"><div class="sar"><b>Simulation Studio Pro</b><span class="soluk">Sentetik deney. Saha onayı yok.</span></div></header>
+<main class="sar">
+<div class="giris">
+ <h1>Hangi görev aksar, hangisini yedek kurtarır?</h1>
+ <p class="soluk" id="soru"></p>
+</div>
+<form class="secim" id="secim" aria-label="Senaryo seçimi" onsubmit="return false"></form>
+<div class="sonuc">
+ <div aria-live="polite" aria-atomic="true"><strong class="dev" id="buyuk"></strong><p id="ozet"></p><p id="fark"></p><p class="soluk" id="sinir"></p></div>
+ <div><h2>Hangi işler sürdü?</h2><ul class="islemler" id="islemler"></ul></div>
+</div>
+<ul class="gorevler" id="gorevler" aria-label="Görevler"></ul>
+<div class="sahne">
+ <div class="kutu" id="ayrinti" role="region" aria-label="Seçili görevin nedeni"></div>
+ <div class="kutu" id="cizelge" role="region" aria-label="Gün çizelgesi"></div>
+</div>
+<section aria-labelledby="mb"><h2 id="mb">Müdahaleleri aynı günde karşılaştırın</h2>
+ <p class="soluk" id="mn"></p>
+ <div class="kaydir" id="matris"></div>
+ <div id="oneri"></div>
+</section>
+<section aria-labelledby="kb"><h2 id="kb">Vardiya ne kadar kayarsa sonuç değişir?</h2>
+ <p class="soluk" id="kn"></p><div id="kaydirma"></div>
+</section>
+<div class="ayrintilar">
+ <details><summary>Bu senaryonun olay kaydı</summary><div class="kaydir" tabindex="0" role="region" aria-label="Olay kaydı" id="olaylar"></div></details>
+ <details><summary>Seçim kuralları ve varsayımlar</summary><ul id="kurallar"></ul>
+  <p>Kapanma, vardiya ve geliş saatleri gün başında bilinir. İşlem süreleri kesindir. Her görev eşit ağırlıktadır. İhtiyaç saatinden sonra hazır olan lokomotif o görevi karşılamış sayılmaz. Hatlar arası geçiş sabit süre alır, manevra yolu ve sürücü modellenmez. Bu varsayımlardan biri değişirse sonuç da değişebilir.</p>
+  <p>Müdahaleler önce aksayan görev sayısına, sonra değişiklik sayısına göre sıralanır. Maliyet, mevzuat, emniyet ve ekip onayı hesaba katılmadı. Bütün adlar, saatler ve süreler kurgudur. Sonuç saha tavsiyesi değildir.</p></details>
+</div>
+<footer id="kimlik"></footer>
+</main>
+<script type="application/json" id="veri">@@VERI@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('veri').textContent),G=D.girdi,EK=G.eksenler,TABAN=D.sonuclar[D.temel];
+const dk=s=>+s.slice(0,2)*60+ +s.slice(3),saat=n=>String(n/60|0).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const [U0,U1]=G.ufuk.map(dk),yer=t=>(t-U0)/(U1-U0)*100,ISLEM=Object.keys(G.islemler),renk=k=>'--renk:var(--i'+ISLEM.indexOf(k)+')';
+const LOK=Object.fromEntries(G.lokomotifler.map(x=>[x.id,x])),GOREV=Object.fromEntries(G.gorevler.map(x=>[x.id,x]));
+const DURUM={plan:['✓','Planla zamanında'],yedek:['⇄','Yedekle zamanında'],acik:['✕','Aksadı']};
+const NEDEN={hat_kapali:'hat kapalı',hat_yetmez:'hattın kalan açık süresi yetmiyor',yetki_yok:'yetkili ekip yok',vardiya_disi:'yetkili ekip vardiyada değil',vardiya_yetmez:'ekibin kalan vardiyası yetmiyor',dolu:'sırada'};
+const OLAY={hat_acildi:'Hat açıldı',hat_kapandi:'Hat kapandı',vardiya_basladi:'Vardiya başladı',vardiya_bitti:'Vardiya bitti',geldi:'Lokomotif geldi',basladi:'başladı',bitti:'bitti',gorev_plan:'Görev planla karşılandı',gorev_yedek:'Görev yedekle karşılandı',gorev_acik:'Görev aksadı'};
+let secim=EK.map(()=>0),bakilan=null;
+
+function el(ad,oz,...ic){
+ const e=document.createElement(ad);
+ for(const [k,v] of Object.entries(oz||{})){
+  if(v===null||v===undefined||v===false)continue;
+  if(k==='tikla')e.addEventListener('click',v);else if(k==='stil')e.style.cssText=v;else e.setAttribute(k,v===true?'':v);
+ }
+ e.append(...ic.flat().filter(x=>x!==null&&x!==undefined&&x!==false));return e;
+}
+const dolduran=(id,...ic)=>$(id).replaceChildren(...ic.flat().filter(Boolean));
+const liste=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ve '+a.at(-1);
+const secenek=i=>EK[i].secenekler[secim[i]];
+const adlar=s=>EK.map((e,i)=>s[i]?e.secenekler[s[i]].ad:null).filter(Boolean);
+const rozet=d=>el('span',{class:'rozet '+d},DURUM[d][0]+' '+DURUM[d][1]);
+
+function kur(){
+ $('soru').textContent=G.lokomotifler.length+' lokomotif, '+G.gorevler.length+' görev, tek gün. Her lokomotif yalnız kendi rotasındaki hatlara girer. Koşulu veya müdahaleyi değiştirin, aynı gün yeniden kurulur.';
+ for(const [rol,baslik] of [['kosul','Koşul'],['mudahale','Müdahale']]){
+  const alan=el('div');
+  EK.forEach((e,i)=>{if(e.rol===rol)alan.append(el('fieldset',{},el('legend',{},e.ad),el('div',{class:'dilim'},e.secenekler.map((s,j)=>{
+   const g=el('input',{type:'radio',name:'eksen-'+e.id,value:j,checked:j===0});
+   g.addEventListener('change',()=>{secim[i]=j;ciz()});
+   return el('label',{},g,el('span',{},s.ad));
+  }))))});
+  if(rol==='kosul')alan.append(el('button',{type:'button',class:'duz',id:'basa',tikla:()=>sec(EK.map(()=>0))},'Başlangıca dön'));
+  $('secim').append(el('div',{class:'grup'},el('h2',{},baslik),alan));
+ }
+ dolduran('kurallar',D.kurallar.map(k=>el('li',{},k)));
+ $('kimlik').textContent='Paket '+D.paket+' · Model '+D.model+' · Deney '+D.deney+' · Girdi '+D.girdi_sha256;
+ const ilk=TABAN.gorevler.find(g=>g.durum==='yedek')||TABAN.gorevler.find(g=>g.durum==='acik')||TABAN.gorevler[0];
+ bakilan={tur:'gorev',id:ilk.id};
+}
+function sec(yeni){
+ secim=[...yeni];
+ EK.forEach((e,i)=>{document.querySelectorAll('input[name="eksen-'+e.id+'"]').forEach((g,j)=>{g.checked=j===secim[i]})});
+ ciz();
+}
+function bak(tur,id){bakilan={tur,id};ciz()}
+
+function ciz(){
+ const odak=document.activeElement&&document.activeElement.dataset.odak,R=D.sonuclar[secim.join('-')];
+ sonuc(R);gorevler(R);ayrinti(R);cizelge(R);matris(R);kaydirma(R);olaylar(R);
+ document.documentElement.dataset.senaryo=secim.join('-');
+ if(odak){const e=document.querySelector('[data-odak="'+odak+'"]');if(e)e.focus({preventScroll:true})}
+}
+
+function sonuc(R){
+ const n=R.gorevler.length,iyi=n-R.aksayan.length,f=R.aksayan.length-TABAN.aksayan.length;
+ $('buyuk').textContent=iyi+' / '+n+' görev zamanında';
+ const parca=[];
+ if(R.aksayan.length)parca.push('Aksayan görev: '+liste(R.aksayan)+'.');
+ if(R.yedekle.length)parca.push('Yedekle karşılanan görev: '+liste(R.gorevler.filter(g=>g.durum==='yedek').map(g=>g.id+' ('+g.lok+')'))+'.');
+ if(!R.aksayan.length)parca.unshift('Aksayan görev yok.');
+ $('ozet').textContent=parca.join(' ');
+ const yeni=R.aksayan.filter(g=>!TABAN.aksayan.includes(g)),giden=TABAN.aksayan.filter(g=>!R.aksayan.includes(g));
+ $('fark').textContent=secim.every(v=>!v)?'Bu, karşılaştırmanın başlangıç günü.':
+  'Başlangıca göre '+(f?Math.abs(f)+' aksama '+(f>0?'fazla':'az'):'aksama sayısı aynı')+'.'+(yeni.length?' Yeni aksayan: '+liste(yeni)+'.':'')+(giden.length?' Kurtulan: '+liste(giden)+'.':'');
+ const S=R.sira_denemesi,a=R.aksayan.length;let m='';
+ if(a&&a===R.alt_sinir)m='Bu hat, ekip ve vardiya düzeninde en az '+a+' görev aksar. Sırayı değiştirmek, iş bekletmek veya planlı tahsisi bozmak bunu azaltamaz.';
+ else if(a&&S.denenen&&S.en_az<a)m='Sonuç sıraya bağlı. Denenen '+S.denenen+' öncelik sırasının en iyisinde '+S.en_az+' aksama var.'+(S.one_al.length?' Bunun için '+S.one_al[0]+' lokomotifini öne almak yeterli.':'');
+ else if(a&&S.denenen)m='Denenen '+S.denenen+' öncelik sırasının hiçbirinde daha az aksama yok. Kaçınılmaz olduğu kanıtlanan aksama sayısı '+R.alt_sinir+'.';
+ else if(a)m='Kaçınılmaz olduğu kanıtlanan aksama sayısı '+R.alt_sinir+'. Öncelik sıraları tek tek denenmedi.';
+ if(a&&R.serbest_tahsis<a)m+=' Planlı lokomotifler başka göreve aktarılabilseydi aksama '+R.serbest_tahsis+' olurdu.';
+ $('sinir').textContent=m;
+ dolduran('islemler',ISLEM.map(k=>{
+  const s=R.islemler[k],t=TABAN.islemler[k];
+  const not=s.biten===s.toplam&&s.ayni===s.toplam?'Bütün adımlar başlangıçla aynı dakikada.':
+   (s.biten<s.toplam?(s.toplam-s.biten)+' adım bugün yapılamadı. ':'')+(secim.every(v=>!v)?'':s.ayni+' adım başlangıçla aynı dakikada.');
+  return el('li',{stil:renk(k)},el('span',{},G.islemler[k]),el('span',{class:'olcek',role:'img','aria-label':s.biten+' / '+s.toplam+' adım tamamlandı'},Array.from({length:s.toplam},(_,i)=>el('i',{class:i<s.biten?'dolu':null}))),el('small',{},s.biten+' / '+s.toplam+' adım tamamlandı. '+not));
+ }));
+}
+
+function gorevler(R){
+ dolduran('gorevler',R.gorevler.map(g=>{
+  const x=GOREV[g.id],t=TABAN.gorevler.find(v=>v.id===g.id),degisti=t.durum!==g.durum;
+  return el('li',{},el('button',{type:'button','data-odak':'g'+g.id,'aria-pressed':String(bakilan.tur==='gorev'&&bakilan.id===g.id),tikla:()=>bak('gorev',g.id)},
+   el('b',{},el('span',{},g.id),el('span',{},x.kalkis)),el('span',{},x.ad),
+   el('span',{class:'rozet '+g.durum},DURUM[g.durum][0]+' '+(g.durum==='acik'?'Aksadı':g.durum==='yedek'?'Yedek '+g.lok:g.lok+' zamanında')),
+   degisti?el('small',{},'Başlangıçta: '+(t.durum==='acik'?'aksadı':t.durum==='yedek'?'yedek '+t.lok:t.lok+' zamanında')):null));
+ }));
+}
+
+function rota(R,k){
+ const adim=R.adimlar.filter(s=>s.lok===k),once=TABAN.adimlar.filter(s=>s.lok===k);
+ if(!adim.length)return el('p',{class:'soluk'},'Bugün bakım işi yok.');
+ return el('ol',{class:'adimlar'},adim.map((s,i)=>{
+  const t=once[i],fark=t.bas!==s.bas;
+  return el('li',{stil:renk(s.islem),class:s.bas===null?'yok':null},
+   el('b',{},G.islemler[s.islem]+' '),s.bas===null?(s.hazir===null?'sıra gelmedi':'başlayamadı'):saat(s.bas)+'–'+saat(s.bit)+', '+s.hat+', '+s.ekip,
+   s.bekleme.slice(0,4).map(b=>el('small',{},saat(b[0])+'–'+saat(b[1])+' '+NEDEN[b[2]]+(b[2]==='dolu'?', önünde '+b[3].join(', '):''))),
+   fark?el('small',{},'Başlangıçta '+(t.bas===null?'başlayamadı':saat(t.bas)+'–'+saat(t.bit))):null);
+ }));
+}
+
+function ayrinti(R){
+ if(bakilan.tur==='lok'){
+  const k=bakilan.id,h=R.hazir[k],is=R.gorevler.filter(g=>g.lok===k);
+  dolduran('ayrinti',el('h2',{},k+', '+LOK[k].ad),
+   el('p',{},(h===null?'Gün içinde hazır olmuyor.':'Hazır olma '+saat(h)+'.')+(is.length?' Üstlendiği görev: '+liste(is.map(g=>g.id))+'.':' Bugün görev almadı.')),
+   el('h3',{},k+' rotası'),rota(R,k));
+  return;
+ }
+ const g=R.gorevler.find(x=>x.id===bakilan.id),x=GOREV[g.id],n=g.neden;
+ const kanit=!n?null:n.tur==='kisit'?'Sahada yalnız '+g.plan+' olsaydı da yetişmezdi. '+(n.tek_basina===null?'Gün içinde hazır olamazdı.':'En erken hazır olma '+saat(n.tek_basina)+'.'):
+  n.tur==='sira'?'Kısıtlar tek başına engel değil. Gecikmeyi sıradaki iş doğurdu.':null;
+ dolduran('ayrinti',el('h2',{},g.id+', '+x.ad,rozet(g.durum)),
+  el('p',{},g.metin),kanit?el('p',{class:'soluk'},kanit):null,
+  el('p',{class:'soluk'},'Kalkış '+x.kalkis+'. '+x.hazirlik+' dk hazırlık için lokomotif '+saat(g.ihtiyac)+' itibarıyla hazır olmalı.'),
+  el('h3',{},'Planlanan '+g.plan+' rotası'),rota(R,g.plan),
+  g.adaylar.length?[el('h3',{},'Diğer lokomotifler'),el('ul',{class:'adaylar'},g.adaylar.filter(a=>a.lok!==g.plan).map(a=>el('li',{class:a.kod==='secildi'?'secilen':null},el('b',{},a.lok),el('span',{},a.metin))))]:null);
+}
+
+function cizelge(R){
+ const saatler=(U1-U0)/60,ek=[];
+ for(let t=U0;t<=U1;t+=120)ek.push(el('span',{stil:'left:'+yer(t)+'%',class:(t-U0)%240&&t!==U1?'seyrek':null},saat(t)));
+ const kutu=(a,b)=>'left:'+yer(a)+'%;width:'+(yer(b)-yer(a))+'%';
+ const satirlar=G.lokomotifler.map(x=>{
+  const yol=el('div',{class:'yol','aria-hidden':'true'});
+  for(const s of R.adimlar.filter(s=>s.lok===x.id)){
+   for(const b of s.bekleme)yol.append(el('div',{class:'bekle',stil:kutu(b[0],b[1]),title:saat(b[0])+'–'+saat(b[1])+' '+NEDEN[b[2]]}));
+   if(s.bas!==null)yol.append(el('div',{class:'bar',stil:kutu(s.bas,s.bit)+';'+renk(s.islem),title:G.islemler[s.islem]+' '+saat(s.bas)+'–'+saat(s.bit)+' '+s.hat+' '+s.ekip},el('u',{},G.islemler[s.islem])));
+  }
+  for(const s of TABAN.adimlar)if(s.lok===x.id&&s.bas!==null)yol.append(el('div',{class:'iz',stil:kutu(s.bas,s.bit)+';'+renk(s.islem)}));
+  for(const g of R.gorevler){
+   if(g.lok===x.id)yol.append(el('div',{class:'sefer '+g.durum,stil:kutu(dk(GOREV[g.id].kalkis),dk(GOREV[g.id].donus))},g.id+' seferi'));
+   if(g.plan===x.id||g.lok===x.id)yol.append(el('div',{class:'bayrak '+g.durum,stil:'left:'+yer(g.ihtiyac)+'%'},(g.plan===x.id&&g.lok!==x.id?(g.lok?'⇄ ':'✕ '):'')+g.id));
+  }
+  const gorev=R.gorevler.find(g=>g.id===bakilan.id);
+  const secili=bakilan.tur==='lok'?bakilan.id===x.id:gorev.plan===x.id||gorev.lok===x.id;
+  return el('div',{class:'satir'+(secili?' secili':'')},el('button',{type:'button','data-odak':'l'+x.id,'aria-label':x.id+', '+x.ad+', rotasını göster',tikla:()=>bak('lok',x.id)},el('b',{},x.id),el('small',{},x.ad)),yol);
+ });
+ const kaynak=R.kaynaklar.map(x=>{
+  const yol=el('div',{class:'yol','aria-hidden':'true'});let t=U0;
+  for(const [a,b] of [...x.pencere,[U1,U1]]){if(a>t)yol.append(el('div',{class:'kapali',stil:kutu(t,a)}));t=b}
+  for(const s of R.adimlar)if(s.hat===x.id||s.ekip===x.id)yol.append(el('div',{class:'bar',stil:kutu(s.bas,s.bit)+';'+renk(s.islem),title:s.lok+' '+saat(s.bas)+'–'+saat(s.bit)},el('u',{class:'kisa'},s.lok)));
+  return el('div',{class:'satir kaynak'},el('div',{},el('b',{},x.id),el('small',{},x.ad)),yol);
+ });
+ dolduran('cizelge',el('h2',{},'Gün çizelgesi'),
+  el('div',{class:'aciklama'},ISLEM.map(k=>el('span',{},el('i',{stil:renk(k)}),G.islemler[k])),
+   el('span',{},el('i',{stil:'background:repeating-linear-gradient(115deg,var(--soluk) 0 1.5px,transparent 1.5px 6px)'}),'Bekleme'),
+   el('span',{},el('i',{stil:'background:repeating-linear-gradient(45deg,var(--kapali) 0 5px,var(--kapali2) 5px 6px)'}),'Kapalı veya vardiya dışı'),
+   el('span',{},el('i',{stil:'height:4px;opacity:.62;'+renk(ISLEM[0])}),'İnce şerit başlangıç günü'),
+   el('span',{},'Dikey çizgi ihtiyaç saati')),
+  el('div',{stil:'--saatler:'+saatler},el('div',{class:'saatler','aria-hidden':'true'},el('div'),el('div',{},ek)),satirlar,el('p',{class:'ara'},'Hatlar ve ekipler'),kaynak));
+}
+
+const MI=EK.findIndex(e=>e.rol==='mudahale'),KI=EK.findIndex(e=>e.rol==='kosul');
+function matris(R){
+ const diger=EK.map((e,i)=>i===MI||i===KI?null:e.ad+': '+secenek(i).ad).filter(Boolean);
+ $('mn').textContent='Hücreler aksayan görevleri gösterir. '+(diger.length?'Sabit tutulan seçimler: '+diger.join(', ')+'.':'');
+ dolduran('matris',el('table',{class:'matris'},
+  el('thead',{},el('tr',{},el('th',{scope:'col'},EK[MI].ad),EK[KI].secenekler.map(s=>el('th',{scope:'col'},EK[KI].ad+': '+s.ad)))),
+  el('tbody',{},EK[MI].secenekler.map((m,i)=>el('tr',{},el('th',{scope:'row'},m.ad),EK[KI].secenekler.map((k,j)=>{
+   const s=[...secim];s[MI]=i;s[KI]=j;const r=D.sonuclar[s.join('-')],a=r.aksayan;
+   return el('td',{},el('button',{type:'button',class:a.length?null:'n0','data-odak':'m'+i+j,'aria-pressed':String(s.every((v,x)=>v===secim[x])),tikla:()=>sec(s)},a.length?'✕ '+liste(a):'✓ Aksama yok'));
+  }))))));
+ const kosul=EK.map((e,i)=>e.rol==='kosul'?secim[i]:0).join('-'),K=D.karsilastirma.find(k=>k.kosul===kosul);
+ const metin=K.degisiklik===0?'Seçili koşulda denenen '+K.denenen+' müdahale bileşiminin hiçbiri aksamayı '+K.en_az+' sayısının altına indirmiyor.':
+  'Seçili koşulda '+K.denenen+' müdahale bileşimi denendi. En az aksama '+K.en_az+'. Buna en az değişiklikle ('+K.degisiklik+') ulaşanlar:';
+ dolduran('oneri',el('p',{stil:'margin-top:14px'},metin),K.degisiklik?el('div',{class:'oneri'},K.secenekler.map((o,i)=>{
+  const s=o.kod.split('-').map(Number),yalniz=EK.map((e,j)=>e.rol==='mudahale'?s[j]:0);
+  return el('button',{type:'button',class:'duz','data-odak':'o'+i,tikla:()=>sec(s)},adlar(yalniz).join(' + '),el('small',{},o.yeni_ekip?' (yeni ekip gerekir)':' (yeni ekip gerekmez)'));
+ })):null);
+}
+
+const kay=x=>x===0?'plan saati':Math.abs(x)+' dk '+(x<0?'erken':'geç');
+const kayAra=(a,b)=>a===b?kay(a):a*b>0?(a<0?-b+'–'+-a+' dk erken':a+'–'+b+' dk geç'):kay(a)+' – '+kay(b);
+function kaydirma(R){
+ const t=G.tarama,e=G.ekipler.find(x=>x.id===t.ekip),K=R.kaydirma,boy=t.ust-t.alt+1;
+ $('kn').textContent=e.id+' '+e.ad.toLocaleLowerCase('tr')+' planda '+e.vardiya.join('–')+' çalışıyor. Başlangıç ve bitiş birlikte, birer dakika kaydırıldı. Seçili diğer koşul ve müdahaleler aynı kaldı.';
+ const yuzde=(K.simdi-t.alt+.5)/boy*100;
+ dolduran('kaydirma',el('div',{class:'serit','aria-hidden':'true'},K.parcalar.map(p=>el('div',{class:p.aksayan.length?'acik':'plan',stil:'width:'+(p.ust-p.alt+1)/boy*100+'%'},el('u',{},p.aksayan.length?'✕ '+p.aksayan.join(' '):'✓'))),
+   K.simdi===null?el('span'):el('em',{class:yuzde>60?'sola':null,stil:'left:'+yuzde+'%'},'Seçili: '+kay(K.simdi))),
+  el('ul',{class:'araliklar'},K.parcalar.map(p=>el('li',{},el('span',{},kayAra(p.alt,p.ust)),el('span',{class:'soluk'},(p.aksayan.length?'Aksayan görev: '+liste(p.aksayan):'Aksama yok')+'.'+(p.yedek.length?' Yedekle: '+liste(p.yedek.map(y=>y[0]+' ('+y[1]+')'))+'.':''))))));
+}
+
+function olaylar(R){
+ dolduran('olaylar',el('table',{},el('thead',{},el('tr',{},['Saat','Olay','Kimlik','Hat','Ekip'].map(b=>el('th',{scope:'col'},b)))),
+  el('tbody',{},R.olaylar.map(o=>{
+   const adim=o[1]==='basladi'||o[1]==='bitti';
+   return el('tr',{},el('td',{},saat(o[0])),el('td',{},(adim?G.islemler[o[3]]+' ':'')+OLAY[o[1]]),el('td',{},o[2]+(!adim&&o[3]?', '+o[3]:'')),el('td',{},adim?o[4]:''),el('td',{},adim?o[5]:''));
+  }))));
+}
+kur();ciz();
+</script>
+</body></html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Aylık arıza ve aksama riski · Simulation Studio Pro</title>
+<style>
+:root{
+ --zemin:#eef1f5;--yuzey:#fff;--ink:#16202b;--soluk:#4c5a68;--cizgi:#cfd7df;--izgara:#e3e8ee;
+ --sec:#12456b;--secyazi:#fff;--vurgu:#e6eff6;
+ --p0:#a9480a;--p1:#17699c;--p2:#4c5a68;--p0z:#f6ddcc;--p1z:#cfe3f1;
+ --iyi:#1b6b3c;--iyiz:#e5f2ea;--kotu:#b0122c;--kotuz:#fbe7ea;--mor:#5c3a9e;--morz:#eee8f8;
+}
+@media(prefers-color-scheme:dark){:root{
+ --zemin:#0f151b;--yuzey:#18212a;--ink:#e9eff4;--soluk:#a9b7c3;--cizgi:#34424f;--izgara:#26323d;
+ --sec:#a7d3f2;--secyazi:#0f151b;--vurgu:#223342;
+ --p0:#f3a766;--p1:#78bdea;--p2:#a9b7c3;--p0z:#5a3820;--p1z:#1f4660;
+ --iyi:#7ed3a0;--iyiz:#1b3226;--kotu:#ff98a5;--kotuz:#43212a;--mor:#c6aef2;--morz:#2d2742;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--ink);font:16px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset,figure{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;font-weight:600}
+h3{font-size:16px;line-height:1.3;font-weight:600}
+b{font-weight:600}
+p{max-width:74ch}
+.sar{width:min(1320px,100% - 32px);margin-inline:auto}
+.soluk{color:var(--soluk);font-size:15px}
+.ust{border-bottom:1px solid var(--cizgi);background:var(--yuzey)}
+.ust .sar{display:flex;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;padding-block:11px;font-size:15px}
+.giris{padding-block:24px 20px;display:grid;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+.duz{background:none;border:1px solid var(--soluk);border-radius:4px;padding:6px 12px;font-size:15px}
+.duz:hover{background:var(--vurgu)}
+.kutu{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:18px 20px;min-width:0}
+section{padding-top:36px}
+section>p{margin:5px 0 12px}
+.rozet{display:inline-block;border-radius:3px;padding:2px 8px;font-size:14px;line-height:1.4}
+.r-iyi{background:var(--iyiz);color:var(--iyi)}.r-kotu{background:var(--kotuz);color:var(--kotu)}.r-yedek{background:var(--morz);color:var(--mor)}.r-notr{background:var(--izgara);color:var(--ink)}.r-p0{background:var(--p0z);color:var(--ink)}.r-p1{background:var(--p1z);color:var(--ink)}
+.im{display:inline-block;width:12px;height:12px;flex:none;background:var(--p1);border-radius:50%}
+.im.p0{background:var(--p0);border-radius:2px}
+.im.p2{background:var(--p2);border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ad{display:inline-flex;align-items:center;gap:8px}
+
+/* Kısa cevap */
+.cevap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px 48px;align-items:start}
+.olcu{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;align-items:end;padding-block:12px;border-top:1px solid var(--cizgi)}
+.olcu:last-of-type{border-bottom:1px solid var(--cizgi)}
+.olcu strong{display:block;font-size:clamp(34px,4.6vw,54px);line-height:1.02;font-weight:600;letter-spacing:-.025em}
+.olcu strong small{font-size:17px;font-weight:400;letter-spacing:0;color:var(--soluk)}
+.dagilim{display:flex;align-items:flex-end;height:58px;border-bottom:1px solid var(--soluk);gap:1px}
+.dagilim i{flex:1;min-width:0;background:var(--renk);border-radius:1px 1px 0 0}
+.uclar{display:flex;justify-content:space-between;font-size:13px;color:var(--soluk)}
+.sonuclar{display:grid;gap:16px}
+.sonuclar li{display:grid;gap:3px}
+.sonuclar b{font-size:18px;line-height:1.3}
+#ornekleme{margin-top:12px}
+.kararlar{display:grid;gap:9px;margin-top:4px}
+.kararlar>div,.kiyas{display:grid;gap:2px}
+.kararlar .rozet,.kiyas .rozet{justify-self:start}
+.kararlar dt{font-size:15px}
+
+/* Takvim */
+.takvim-alani{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:start}
+.anahtar{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soluk);margin:6px 0 12px}
+.anahtar span{display:inline-flex;align-items:center;gap:7px}
+.haftalar,.takvim{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.haftalar{font-size:13px;color:var(--soluk);margin-bottom:4px}
+.takvim button{position:relative;display:grid;gap:4px;width:100%;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:5px;padding:6px 7px 7px;text-align:left}
+.takvim button:hover{border-color:var(--soluk)}
+.takvim [aria-pressed=true]{border-color:var(--sec);box-shadow:inset 0 0 0 2px var(--sec)}
+.takvim .bas{display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:1.2;min-height:18px}
+.takvim .olay{color:var(--mor);font-size:13px}
+.sutun{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:62px}
+.sutun span{position:relative;background:var(--izgara);border-radius:2px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;font-size:14px;line-height:1.5}
+.sutun i{position:absolute;inset:auto 0 0;background:var(--zemin2);border-top:2px solid var(--renk)}
+.sutun em{position:relative;font-style:normal}
+.yon::before{content:attr(data-genis)}
+.kritik{margin-top:16px;border-top:1px solid var(--cizgi);padding-top:13px}
+.kritik ol{display:grid;gap:2px;margin-top:6px}
+.kritik button{width:100%;display:grid;grid-template-columns:94px 52px minmax(0,1fr);gap:10px;background:none;border:0;border-radius:3px;padding:5px 6px;text-align:left;font-size:15px}
+.kritik button:hover{background:var(--vurgu)}
+#gun-basi{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#gun-basi div{display:flex;gap:6px}
+#gun-basi .duz{min-width:38px;padding-inline:10px}
+.olasilik{display:grid;gap:9px;margin:14px 0 4px}
+.olasilik li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.cubuk{grid-column:1/-1;position:relative;height:10px;background:var(--izgara);border-radius:2px}
+.cubuk i{position:absolute;inset-block:0;left:0;background:var(--renk);border-radius:2px}
+.cubuk u{position:absolute;top:-3px;bottom:-3px;border-inline:2px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+#gun h3{margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--cizgi);padding:7px 10px 7px 0;text-align:left;font-weight:400;vertical-align:top}
+thead th{color:var(--soluk);font-size:14px;vertical-align:bottom}
+td.sayi,th.sayi{text-align:right;padding-right:0;padding-left:10px}
+.neden{display:block;font-size:14px;color:var(--soluk);line-height:1.35}
+
+/* Koşullar */
+.dilim{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.dilim label{position:relative}
+.dilim input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.dilim span{display:block;border:1px solid var(--soluk);border-radius:4px;padding:6px 11px;font-size:15px;line-height:1.3;background:var(--yuzey)}
+.dilim label:hover span{background:var(--vurgu)}
+.dilim input:checked+span{background:var(--sec);border-color:var(--sec);color:var(--secyazi)}
+.dilim input:focus-visible+span{outline:3px solid var(--sec);outline-offset:2px}
+.nokta-satir{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) minmax(150px,210px);gap:4px 20px;align-items:center;border-top:1px solid var(--cizgi);padding-block:9px;font-size:15px}
+.nokta-satir.secenek{grid-template-columns:minmax(150px,220px) minmax(0,1fr) minmax(240px,320px);align-items:start}
+.kiyas+.kiyas{margin-top:8px}
+.nokta-satir.bas{border:0;padding-block:0 3px;font-size:13px;color:var(--soluk)}
+.nokta-satir.secili{background:var(--vurgu);box-shadow:-10px 0 0 var(--vurgu),10px 0 0 var(--vurgu)}
+.yol{position:relative;height:26px;margin-inline:8px;background-image:linear-gradient(90deg,var(--cizgi) 1px,transparent 1px);background-size:calc(100%/3) 100%;border-right:1px solid var(--cizgi)}
+.yol .bag{position:absolute;top:12px;height:2px;background:var(--soluk);opacity:.55}
+.yol .im{position:absolute;top:7px;transform:translateX(-50%)}
+.yol .hata{position:absolute;top:10px;height:6px;background:var(--renk);opacity:.35}
+.eksen{position:relative;height:16px;margin-inline:8px}
+.eksen span{position:absolute;transform:translateX(-50%)}
+.deger{display:block;font-size:14px;color:var(--soluk)}
+
+/* Kesit */
+.kesit{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.kesit h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kesit dl{display:grid;gap:7px;font-size:15px;margin-top:12px}
+.kesit dl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px}
+.kesit dl .neden{grid-column:1/-1}
+.kesit svg{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+.kesit figcaption{font-size:14px;color:var(--soluk);margin-top:4px}
+.kesit .bosluk{border:1px dashed var(--soluk);border-radius:4px;padding:14px;margin-top:12px;font-size:15px;color:var(--soluk)}
+.ram{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;align-items:start}
+.kapi{border-color:var(--kotu)}
+.kapi ul{margin-top:8px;display:grid;gap:6px;font-size:15px}
+.kapi li{padding-left:16px;position:relative}
+.kapi li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border:1.5px solid var(--kotu)}
+
+/* Örnek ay */
+.seritler{display:grid;gap:5px;margin-bottom:14px}
+.seritler>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.serit{display:grid;grid-template-columns:repeat(auto-fit,minmax(26px,1fr));gap:2px}
+.serit button{height:26px;border:1px solid var(--soluk);border-radius:2px;background:none;padding:0;font-size:12px;line-height:1;overflow:hidden}
+.serit .dolu{background:var(--zemin2);border-color:var(--renk)}
+.serit [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+#iz .rozet{white-space:nowrap}
+.kaydir{overflow-x:auto}
+details{border-top:1px solid var(--cizgi);padding-block:12px}
+summary{cursor:pointer;font-weight:600;padding-block:3px}
+details p,details li{margin-top:7px;font-size:15px;max-width:86ch}
+.ayrintilar{margin-top:36px}
+footer{padding-block:14px 34px;font-size:14px;color:var(--soluk);overflow-wrap:anywhere}
+
+@media(max-width:1040px){.takvim-alani,.cevap,.ram{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .kutu{padding:13px}
+ .olcu{grid-template-columns:minmax(0,1fr);gap:8px}
+ .haftalar,.takvim{gap:3px}
+ .takvim button{padding:4px 3px;gap:3px}.takvim .bas{font-size:13px;padding-inline:2px}
+ .sutun{height:50px;gap:2px}.sutun span{font-size:11px;letter-spacing:-.03em}
+ .kritik button{grid-template-columns:86px 46px minmax(0,1fr);gap:6px;padding-inline:2px}
+ .nokta-satir,.nokta-satir.secenek{grid-template-columns:minmax(0,1fr)}.nokta-satir.bas>:first-child,.nokta-satir.bas>:last-child{display:none}
+ .seritler>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .serit{grid-template-columns:repeat(10,minmax(0,1fr))}.serit button{height:28px}
+ th,td{padding-right:6px}
+}
+@media(max-width:374px){.sutun{grid-template-columns:1fr;height:58px}.sutun span{align-items:center;line-height:1}.sutun i{border-top:0}.yon::before{content:attr(data-dar)}}
+@media print{body{background:#fff}*{print-color-adjust:exact}}
+</style>
+<body>
+<header class="ust"><div class="sar"><b>Simulation Studio Pro</b><span class="soluk">Sentetik deney. Saha onayı ve emniyet kararı yok.</span></div></header>
+<main class="sar">
+<div class="giris"><h1 id="baslik"></h1><p class="soluk" id="soru"></p></div>
+<div class="cevap">
+ <div id="olculer"></div>
+ <ul class="sonuclar" id="sonuclar"></ul>
+</div>
+<section aria-labelledby="tb"><h2 id="tb">Hangi gün, neden?</h2>
+ <p class="soluk">Bir gün seçin. Dolu kısım, o gün en az bir görevin aksadığı tekrarların payıdır. Zamanında yetişen yedek aksama sayılmaz.</p>
+ <div class="takvim-alani">
+  <div class="kutu">
+   <div class="anahtar" id="anahtar"></div>
+   <div class="haftalar" id="haftalar" aria-hidden="true"></div>
+   <div class="takvim" id="takvim" role="group" aria-label="Takvim. Ok tuşlarıyla gezinin."></div>
+   <div class="kritik" id="kritik"></div>
+  </div>
+  <div class="kutu" id="gun" role="region" aria-label="Seçili gün" aria-live="polite"></div>
+ </div>
+</section>
+<section aria-labelledby="kb"><h2 id="kb">Tercih hangi koşulda değişir?</h2>
+ <p class="soluk" id="kn"></p>
+ <div id="eksenler" class="dilim" role="radiogroup" aria-label="Değiştirilen koşul"></div>
+ <div class="kutu" id="tarama"></div>
+</section>
+<section aria-labelledby="ib"><h2 id="ib">Tek bir ayın izi</h2>
+ <p class="soluk" id="in"></p>
+ <div class="kutu" id="iz"></div>
+</section>
+<section aria-labelledby="vb"><h2 id="vb">Arıza varsayımı veriye dayanıyor mu?</h2>
+ <p class="soluk" id="vn"></p>
+ <div class="kesit" id="kesit"></div>
+ <p class="soluk" id="kayip" style="margin-top:12px"></p>
+</section>
+<section aria-labelledby="rb"><h2 id="rb">Güvenilirlik, kullanılabilirlik, bakım ve emniyet</h2>
+ <p class="soluk">Her satırın paydası ayrıdır. Kullanılabilirlik takvim saatine, görev başarısı göreve bölünür. Biri diğerinin yerine kullanılmaz.</p>
+ <div class="ram"><div class="kutu"><div class="kaydir" id="ram"></div><p class="soluk" id="ram-not" style="margin-top:12px"></p></div><div class="kutu kapi" id="kapi"></div></div>
+</section>
+<div class="ayrintilar">
+ <details><summary>Kurallar</summary><ul id="kurallar"></ul></details>
+ <details><summary>Dağılımlar ve sayısal varsayımlar</summary><div class="kaydir" id="varsayimlar"></div></details>
+ <details><summary>Belirsizlik nasıl okunur, neler kapsam dışı?</summary><div id="sinirlar"></div></details>
+</div>
+<footer id="kimlik"></footer>
+<svg id="tuval" width="0" height="0" hidden></svg>
+</main>
+<script type="application/json" id="veri">@@VERI@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('veri').textContent),G=D.girdi,P=D.politikalar,N=G.tekrar,GUN=D.gunler,BUGUN=GUN.length;
+const PLAN=G.gunluk_plan,GOREV=PLAN.gorevler,sayi=(x,n=1)=>{if(x===null)return 'yok';const m=Math.abs(x).toFixed(n).replace('.',',');return x<0&&/[1-9]/.test(m)?'−'+m:m},tam=x=>String(x).replace(/\B(?=(\d{3})+$)/g,'.');
+const saat=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0'),dk=s=>+s.slice(0,2)*60+ +s.slice(3);
+const yuzde=x=>x>0&&x<.005?'<%1':x<1&&x>=.995?'>%99':'%'+Math.round(x*100),hucreSayi=x=>x>0&&x<1?Math.min(99,Math.max(1,Math.round(100*x))):100*x,aral=a=>a===null?'aralık verilemez':sayi(a[0])+(a[0]<0?' ile ':'–')+sayi(a[1]);
+const NEDEN={duzen:['Plan düzeni','Hiçbir sapma olmasa da bu düzende aksar.'],sure:['Süre sapması','Adımlar plandaki sürede bitseydi yetişirdi.'],ariza:['Arıza veya onarım','Onarımdaki veya o gün arızalanan lokomotif sahada olsaydı yetişirdi.'],
+ bakim:['Planlı bakım','Bakımdaki lokomotif sahada olsaydı yetişirdi.'],kaynak:['Kapalı hat veya eksik ekip','Hat açık ve ekip görevde olsaydı yetişirdi.'],coklu:['Birden çok etken','Tek bir etkeni kaldırmak sonucu tek başına açıklamıyor.']};
+const KAPAT={yok:'Hepsi etkin',bakim:'Planlı bakım olmasa',ariza:'Arıza olmasa',kaynak:'Hat ve ekip hep hazır olsa',sure:'Süreler hiç sapmasa',hepsi:'Hiçbir belirsizlik olmasa'};
+let secili=1,eksen=0;
+
+function el(ad,oz,...ic){
+ const e=document.createElement(ad);
+ for(const [k,v] of Object.entries(oz||{})){
+  if(v===null||v===undefined||v===false)continue;
+  if(k==='tikla')e.addEventListener('click',v);else if(k==='stil')e.style.cssText=v;else e.setAttribute(k,v===true?'':v);
+ }
+ e.append(...ic.flat(3).filter(x=>x!==null&&x!==undefined&&x!==false));return e;
+}
+const svg=(ad,oz,...ic)=>{const e=document.createElementNS($('tuval').namespaceURI,ad);for(const [k,v] of Object.entries(oz))e.setAttribute(k,v);e.append(...ic);return e};
+const doldur=(id,...ic)=>$(id).replaceChildren(...ic.flat(3).filter(x=>x!==null&&x!==undefined&&x!==false));
+const liste=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ve '+a.at(-1);
+const renk=j=>'--renk:var(--p'+j+');--zemin2:var(--p'+j+'z)',im=j=>el('i',{class:'im p'+j,'aria-hidden':'true'}),ad=(j,m)=>el('span',{class:'ad'},im(j),m||P[j].kisa);
+const topla=o=>Object.values(o).reduce((a,b)=>a+b,0);
+function nedenler(g,j){const t={};for(const n of Object.values(g.p[j].neden))for(const [k,v] of Object.entries(n))t[k]=(t[k]||0)+v;return Object.entries(t).sort((a,b)=>b[1]-a[1])}
+const ESIK=G.karar.asgari_gun,AYIRMIYOR={esit:()=>ESIK?'Fark '+ESIK+' günü geçmiyor':'Fark yok',belirsiz:F=>F.aralik[0]>0||F.aralik[1]<0?'Yön belli, '+ESIK+' gün eşiği kesin değil':'Örneklem ayırmıyor'};
+const TERCIH={ikinci:()=>P[1].kisa+' daha iyi',ilk:()=>P[0].kisa+' daha iyi',...AYIRMIYOR},kesin=t=>t==='ilk'||t==='ikinci';
+/* Fark her zaman ilk eksi ikincidir. Eksiyse ilk düzen daha az aksar. Aralık da aynı yöne çevrilir. */
+const yon=F=>{const e=F.ort<0,a=F.aralik;return {az:!e,gun:sayi(Math.abs(F.ort)),aralik:aral(a&&e?[-a[1],-a[0]]:a)}};
+const farkMetni=F=>{const y=yon(F);return (y.gun==='0,0'?'Fark 0,0 gün':P[y.az?1:0].kisa+' '+y.gun+' gün az')+' ('+y.aralik+')'};
+const goreMetni=F=>{const y=yon(F);return (y.gun==='0,0'?'fark 0,0 gün':y.gun+' gün '+(y.az?'az':'fazla'))+' ('+y.aralik+')'};
+const tercihRozeti=(t,F)=>el('span',{class:'rozet '+(kesin(t)?'r-p'+(t==='ikinci'?1:0):'r-notr')},TERCIH[t](F));
+const PLANSIZ={goreve_verilmez:p=>'Bu düzende '+p+' göreve verilmiyor.',onarimda:p=>p+' onarımdaydı.',bakimda:p=>p+' planlı bakımdaydı.',bitmedi:p=>p+' gün içinde hazır olmadı.',
+ gec:(p,h,son)=>p+' '+saat(h)+' itibarıyla hazır, '+(h-son)+' dk geç.',arizalandi:(p,h,son,an)=>p+' aynı gün '+saat(an)+' arızalandı.'};
+const lokGelis=k=>dk(PLAN.lokomotifler.find(x=>x.id===k).gelis);
+function degerAdi(t,v){
+ if(t.tur==='kapat')return KAPAT[v];
+ if(t.tur==='rutin')return v==='her_gun'?'Her gün':'Yalnız sefer sonrası';
+ if(t.tur==='gelis')return degerKisa(t,v)+(v?', '+Math.abs(v)+' dk '+(v<0?'erken':'geç'):', planda');
+ return degerKisa(t,v)+(v===100?', varsayım':'');
+}
+const degerKisa=(t,v)=>t.tur==='gelis'?saat(lokGelis(t.kim)+v):t.tur==='sure'||t.tur==='ariza'?'× '+String(v/100).replace('.',','):degerAdi(t,v).toLocaleLowerCase('tr');
+
+/* Üst cevap */
+function ozet(){
+ const F=D.fark.aksamali_gun,K=D.karar,son=GUN.at(-1);
+ $('baslik').textContent=BUGUN+' günde hangi gün aksar, hangi düzen daha dayanıklı?';
+ $('soru').textContent=PLAN.lokomotifler.length+' lokomotif, günde '+GOREV.length+' görev, '+GUN[0].etiket+' – '+son.etiket+'. Arıza, değişken süre ve kaynak yokluğu altında iki düzen aynı '+tam(N)+' sentetik ayda karşılaştırıldı.';
+ const enCok=Math.max(...P.flatMap(p=>p.dagilim.map(x=>x[1])));
+ doldur('olculer',P.map((p,j)=>{
+  const d=Object.fromEntries(p.dagilim),o=p.aksamali_gun;
+  return el('div',{class:'olcu',stil:renk(j)},
+   el('div',{},ad(j,p.ad),el('strong',{'data-olcu':j},sayi(o.ort),el('small',{},' / '+BUGUN+' gün aksamalı')),el('span',{class:'soluk'},'%95 aralık '+aral(o.aralik)+'. Görevlerin '+yuzde(p.zamaninda)+' kadarı zamanında. Yolda kalan sefer de sayılırsa '+sayi(p.genis_gun.ort)+' gün.')),
+   el('div',{},el('div',{class:'dagilim',role:'img','aria-label':'Aylara göre aksamalı gün dağılımı. En az '+p.dagilim[0][0]+', en çok '+p.dagilim.at(-1)[0]+' gün.'},
+     Array.from({length:BUGUN+1},(_,i)=>el('i',{stil:'height:'+(d[i]?Math.max(2,58*d[i]/enCok):0)+'px'}))),
+    el('div',{class:'uclar','aria-hidden':'true'},el('span',{},'0'),el('span',{},'ayda aksamalı gün'),el('span',{},BUGUN))));
+ }),el('p',{class:'soluk',id:'ornekleme'},'Aksamalı gün, en az bir görevin zamanında çıkmadığı gündür. Aralıklar yalnız '+tam(N)+' tekrarın örneklem belirsizliğidir. Varsayımların doğru olduğunu veya sahada aynı sonucun çıkacağını göstermez.'));
+
+ const satir=(ust,...alt)=>el('li',{},el('b',{},ust),alt.filter(Boolean).map(a=>el('span',{class:'soluk'},a))),cikti=[];
+ const no=t=>t==='ikinci'?1:0,W=D.fark.genis_gun,olcu=(ad,t,F)=>el('div',{},el('dt',{},ad),el('dd',{class:'soluk'},tercihRozeti(t,F)),el('dd',{class:'soluk'},farkMetni(F)+'.'));
+ const BASLIK={ilk:()=>'Bu iki düzenden '+P[0].ad+' öne çıkıyor',ikinci:()=>'Bu iki düzenden '+P[1].ad+' öne çıkıyor',esit:()=>'İki düzen arasında '+(ESIK?ESIK+' günü aşan ':'')+'fark yok',
+  belirsiz:()=>'İki düzen arasında kesin tercih çıkmadı',celisik:()=>'İki ölçü ters düzeni gösteriyor, tek öneri yok',
+  yalniz_zamaninda:()=>P[no(K.tercih)].ad+' yalnız zamanında çıkışta öne çıkıyor',yalniz_yolda:()=>P[no(K.genis_tercih)].ad+' yalnız yolda kalan sefer de sayılınca öne çıkıyor'};
+ const ilkSatir=satir(BASLIK[K.birlikte](),...(K.birlikte==='celisik'?['Hangi ölçünün önce geldiği bir işletme kararıdır. Bu deney ikisini tek puanda birleştirmez.']:[]));
+ ilkSatir.append(el('dl',{class:'kararlar',id:'kararlar'},olcu('Zamanında çıkış, aksamalı gün',K.tercih,F),olcu('Yolda kalan sefer de sayılırsa',K.genis_tercih,W)));
+ cikti.push(ilkSatir);
+ const Q=D.taramalar.find(t=>t.tur==='kapat'),q=K.tercih==='ilk'?0:1,al=v=>Q&&(Q.satirlar.find(s=>s.deger===v)||{p:[]}).p[q];
+ const kaynak=Q?Object.keys(KAPAT).filter(v=>v!=='yok'&&v!=='hepsi'&&al(v)).sort((a,b)=>al(a).ort-al(b).ort)[0]:null;
+ // Aralıklar bile ayrık ve fark eşikten büyükse tek kaynak adı verilir.
+ if(kaynak&&al('yok').aralik[0]-al(kaynak).aralik[1]>ESIK)cikti.push(satir(P[q].kisa+' için en büyük risk kaynağı: '+NEDEN[kaynak][0].toLocaleLowerCase('tr'),KAPAT[kaynak]+' ayda '+sayi(al('yok').ort)+' yerine '+sayi(al(kaynak).ort)+' gün aksardı.'+(al('hepsi')?' Hiçbir belirsizlik olmasa '+sayi(al('hepsi').ort)+' gün.':'')));
+ else if(kaynak)cikti.push(satir(P[q].kisa+' için tek başına belirgin bir risk kaynağı çıkmadı','Denenen kaynakların hiçbirini kapatmak aksamalı günü kesin biçimde '+(ESIK?ESIK+' günden çok ':'')+'azaltmadı.'));
+ const A=D.alternatifler,S=D.secenek,iyi=A.find(a=>a.id===S.en_iyi),adi=i=>A.find(a=>a.id===i).kisa,iki=x=>[x.ilkten_az,x.ikinciden_az].map((F,j)=>P[j].kisa+' düzenine göre '+goreMetni(F)).join(', ')+'.';
+ const kisaca=a=>'Ayda '+sayi(a.aksamali_gun.ort)+' aksamalı gün ('+aral(a.aksamali_gun.aralik)+'), '+tam(S.tekrar)+' tekrar. ';
+ if(iyi)cikti.push(satir((iyi.genis.kiyas.every(k=>k==='az')?'Denenenler içinde en az aksayan: ':'Yalnız zamanında çıkışta en iyi denenen: ')+iyi.ad,kisaca(iyi)+iki(iyi),'Yolda kalan sefer de sayılırsa '+iki(iyi.genis),
+  S.ayrilmayan.length?liste(S.ayrilmayan.map(adi))+' ile farkı '+ESIK+' günü kesin aşmıyor.':null,'Uygulanabilirliği ve yetki şartları ayrıca incelenmeli.'));
+ else if(A.length){const a=[...A].sort((x,y)=>x.aksamali_gun.ort-y.aksamali_gun.ort)[0];
+  cikti.push(satir('Denenen hiçbir seçenek iki düzenden de kesin iyi değil','En az aksayanı '+a.ad+'. '+kisaca(a)+iki(a)))}
+ const ne={ikinci:P[1].kisa+' öne geçer',ilk:P[0].kisa+' öne geçer',esit:'fark '+K.asgari_gun+' günü geçmez',belirsiz:'fark '+K.asgari_gun+' gün eşiğini kesin aşmaz'};
+ const don=D.taramalar.flatMap(t=>Object.keys(ne).map(k=>[k,t.degisen.filter(v=>t.satirlar.find(s=>s.deger===v).tercih===k)]).filter(x=>x[1].length).map(([k,v])=>
+  t.ad+' '+v.map(x=>degerKisa(t,x)).join(' veya ')+' olursa '+ne[k]+'.'));
+ const R=D.taramalar.find(t=>t.tur==='rutin'),rs=R&&R.satirlar.find(s=>s.deger==='sefer_sonrasi');
+ const ters=D.taramalar.flatMap(t=>t.satirlar.filter(s=>kesin(s.tercih)&&kesin(s.genis.tercih)&&s.tercih!==s.genis.tercih).map(s=>t.ad+' '+degerKisa(t,s.deger)));
+ const gd=D.taramalar.flatMap(t=>t.genis_degisen.filter(v=>!t.degisen.includes(v)).map(v=>t.ad+' '+degerKisa(t,v)));
+ const ek=[ters.length?'İki ölçü şu koşullarda ters düzeni gösterir: '+liste(ters)+'.':null,gd.length?'Yalnız yolda kalan sefer de sayılınca değişen: '+liste(gd)+'.':null,
+  rs?'Rutin bakım yalnız sefer sonrası gerekirse '+farkMetni(rs.fark)+'.':null].filter(Boolean);
+ if(D.taramalar.length)cikti.push(satir(don.length?'Zamanında çıkış tercihi şu koşullarda değişir':'Denenen koşullarda zamanında çıkış tercihi değişmedi',...don,...ek));
+ doldur('sonuclar',cikti);
+}
+
+/* Takvim */
+function takvimKur(){
+ doldur('anahtar',P.map((p,j)=>el('span',{},im(j),el('span',{class:'yon','data-genis':j?'Sağ sütun':'Sol sütun','data-dar':j?'Alt kutu':'Üst kutu'}),p.kisa)),el('span',{},el('b',{stil:'color:var(--mor)'},'◆'),'Takvimde bilinen olay'));
+ doldur('haftalar',['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(h=>el('span',{},h)));
+ doldur('takvim',Array.from({length:GUN[0].hafta},()=>el('span',{'aria-hidden':'true'})),GUN.map(g=>{
+  const b=el('button',{type:'button','data-gun':g.no,'aria-label':g.etiket+'. '+P.map((p,j)=>p.kisa+' '+yuzde(g.p[j].oran)).join(', ')+'.'+(g.takvim.length?' '+g.takvim.join('. ')+'.':''),tikla:()=>sec(g.no)},
+   el('span',{class:'bas'},el('b',{},g.etiket.split(' ')[0]),g.takvim.length?el('span',{class:'olay'},'◆'):null),
+   el('span',{class:'sutun'},g.p.map((p,j)=>el('span',{stil:renk(j)},el('i',{stil:'height:'+100*p.oran+'%'}),el('em',{},String(hucreSayi(p.oran)))))));
+  b.addEventListener('keydown',e=>{
+   const y=e.key==='Home'?1:e.key==='End'?BUGUN:g.no+({ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]||0);
+   if(y===g.no||y<1||y>BUGUN)return;
+   e.preventDefault();sec(y);$('takvim').querySelector('[data-gun="'+y+'"]').focus();
+  });return b;
+ }));
+ const j=D.karar.tercih==='ilk'?0:1;
+ doldur('kritik',el('h3',{},P[j].kisa+' için en riskli günler'),el('ol',{},P[j].kritik.map(n=>{
+  const g=GUN[n-1],e=nedenler(g,j)[0];
+  return el('li',{},el('button',{type:'button',tikla:()=>sec(n)},el('b',{},g.etiket),el('span',{},yuzde(g.p[j].oran)),el('span',{class:'soluk'},g.takvim.length?g.takvim.join('. ')+'.':e?'En sık neden '+NEDEN[e[0]][0].toLocaleLowerCase('tr')+'.':'Hiçbir tekrarda aksama yok.')));
+ })));
+}
+function sec(n){secili=n;gunCiz();izCiz()}
+function gunCiz(){
+ const g=GUN[secili-1];
+ $('takvim').querySelectorAll('button').forEach(b=>{const s=+b.dataset.gun===secili;b.setAttribute('aria-pressed',String(s));b.tabIndex=s?0:-1});
+ const git=(d,isim,ok)=>el('button',{type:'button',class:'duz','aria-label':isim,'aria-disabled':String(secili+d<1||secili+d>BUGUN),'data-git':d,tikla:()=>{if(secili+d>=1&&secili+d<=BUGUN){sec(secili+d);document.querySelector('[data-git="'+d+'"]').focus()}}},ok);
+ const [ya,yb]=g.fark.yalniz,f=g.fark;
+ const enSik=(j,id)=>{const e=Object.entries(g.p[j].neden[id]).sort((a,b)=>b[1]-a[1])[0];return e?el('span',{class:'neden'},NEDEN[e[0]][0]):null};
+ const onarim=Object.keys(g.p[0].onarimda).filter(k=>Math.max(g.p[0].onarimda[k],g.p[1].onarimda[k])>=.02*N);
+ doldur('gun',
+  el('div',{id:'gun-basi'},el('h2',{},g.etiket),el('div',{},git(-1,'Önceki gün','‹'),git(1,'Sonraki gün','›'))),
+  el('p',{class:'soluk'},g.takvim.length?'Takvimde: '+g.takvim.join('. ')+'.':'Takvimde özel bir olay yok. Risk rastlantısal etkenlerden geliyor.'),
+  el('ul',{class:'olasilik'},g.p.map((p,j)=>el('li',{stil:renk(j)},ad(j),el('span',{},el('b',{},yuzde(p.oran)),' ('+yuzde(p.aralik[0])+'–'+yuzde(p.aralik[1])+')'),
+   el('span',{class:'cubuk','aria-hidden':'true'},el('i',{stil:'width:'+100*p.oran+'%'}),el('u',{stil:'left:'+100*p.aralik[0]+'%;width:'+100*(p.aralik[1]-p.aralik[0])+'%'}))))),
+  el('p',{class:'soluk',id:'gun-fark'},ya+yb===0?'İki düzen her tekrarda aynı sonucu verdi.':'Yalnız '+P[0].kisa+' aksadı: '+tam(ya)+' tekrar. Yalnız '+P[1].kisa+' aksadı: '+tam(yb)+' tekrar. Fark '+sayi(100*f.oran,0)+' puan ('+sayi(100*f.aralik[0],0)+' – '+sayi(100*f.aralik[1],0)+').'),
+  el('h3',{},'Görev görev aksama ve en sık neden'),
+  el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},'Görev'),P.map((p,j)=>el('th',{scope:'col'},ad(j))))),
+   el('tbody',{},GOREV.map(x=>el('tr',{},el('th',{scope:'row'},el('b',{},x.id),' '+x.kalkis),g.p.map((p,j)=>el('td',{},yuzde(p.gorev[x.id]/N),enSik(j,x.id))))))),
+  el('h3',{},'Nedenler, '+tam(N)+' tekrarda aksayan görev sayısı'),
+  el('div',{class:'kaydir'},el('table',{id:'nedenler'},el('tbody',{},Object.keys(NEDEN).filter(k=>g.p.some((_,j)=>nedenler(g,j).some(e=>e[0]===k))).map(k=>el('tr',{},el('th',{scope:'row'},NEDEN[k][0],el('span',{class:'neden'},NEDEN[k][1])),
+   g.p.map((_,j)=>el('td',{class:'sayi'},el('span',{class:'ad'},im(j),tam((nedenler(g,j).find(e=>e[0]===k)||[0,0])[1]))))))))),
+  onarim.length?el('p',{class:'soluk',stil:'margin-top:10px'},'Güne onarımda başlama payı ('+P[1].kisa+'): '+liste(onarim.map(k=>k+' '+yuzde(g.p[1].onarimda[k]/N)))+'.'):null);
+}
+
+/* Koşullar */
+function noktaSatiri(etiket,noktalar,sag,ek){
+ const x=v=>100*v/BUGUN,u=noktalar.map(n=>n.o.ort);
+ return el('div',{class:'nokta-satir'+(ek?' '+ek:'')},el('div',{},etiket,el('span',{class:'deger'},noktalar.map(n=>sayi(n.o.ort)).join(' ve ')+' gün')),
+  el('div',{class:'yol','aria-hidden':'true'},u.length>1?el('span',{class:'bag',stil:'left:'+x(Math.min(...u))+'%;width:'+x(Math.abs(u[0]-u[1]))+'%'}):null,
+   noktalar.map(n=>[n.o.aralik?el('span',{class:'hata',stil:renk(n.j)+';left:'+x(Math.max(0,n.o.aralik[0]))+'%;width:'+x(Math.min(BUGUN,n.o.aralik[1])-Math.max(0,n.o.aralik[0]))+'%'}):null,
+    el('i',{class:'im p'+n.j,stil:'left:'+x(n.o.ort)+'%'})])),
+  el('div',{},sag));
+}
+const KIYAS={az:['r-iyi',()=>'Daha az aksıyor'],cok:['r-kotu',()=>'Daha çok aksıyor'],esit:['r-notr',AYIRMIYOR.esit],belirsiz:['r-notr',AYIRMIYOR.belirsiz]};
+const yoldaDahil=(F,k,ana)=>el('span',{class:'deger'},'Yolda kalan dahil '+goreMetni(F)+(k===ana?'':'. '+KIYAS[k][1](F)+'.'));
+function taramaCiz(){
+ const T=D.taramalar,bas=el('div',{class:'nokta-satir bas'+(eksen===T.length?' secenek':''),'aria-hidden':'true'},el('span'),el('div',{class:'eksen'},[0,1,2,3].map(i=>el('span',{stil:'left:'+100*i/3+'%'},sayi(BUGUN*i/3,BUGUN%3?1:0)))),el('span'));
+ if(eksen===T.length){
+  doldur('tarama',bas,P.map((p,j)=>noktaSatiri(p.ad,[{o:D.tarama_tabani.p[j],j}],el('span',{class:'soluk'},'Karşılaştırılan düzen'),'secenek')),
+   D.alternatifler.map(a=>noktaSatiri(a.ad,[{o:a.aksamali_gun,j:2}],[a.ilkten_az,a.ikinciden_az].map((F,j)=>el('div',{class:'kiyas'},ad(j,P[j].kisa+' düzenine göre'),el('span',{class:'rozet '+KIYAS[a.kiyas[j]][0]},KIYAS[a.kiyas[j]][1](F)),
+    el('span',{class:'deger'},goreMetni(F)),yoldaDahil([a.genis.ilkten_az,a.genis.ikinciden_az][j],a.genis.kiyas[j],a.kiyas[j]))),'secenek')),
+   el('p',{class:'soluk',stil:'margin-top:12px'},'Hepsi aynı '+tam(G.tarama_tekrar)+' ayda çözüldü. Yeşil ve kırmızı, farkın aralığı bütünüyle '+ESIK+' günü aşınca kullanılır. En iyi görünen seçenek aynı tekrarlardan seçildiği için üstünlüğü biraz iyimser olabilir. Yetki değişikliği gerçek yeterlilik ve emniyet onayı ister.'));
+  return;
+ }
+ const t=T[eksen],temel=t.satirlar.find(s=>s.deger===t.taban).tercih,sinif=v=>!kesin(v)||!kesin(temel)?'r-notr':v===temel?'r-iyi':'r-kotu';
+ doldur('tarama',bas,t.satirlar.map(s=>noktaSatiri(degerAdi(t,s.deger),s.p.map((o,j)=>({o,j})),el('span',{},el('span',{class:'rozet '+sinif(s.tercih)},TERCIH[s.tercih](s.fark)),
+  el('span',{class:'deger'},farkMetni(s.fark)),el('span',{class:'deger'},'Yolda kalan dahil: '+farkMetni(s.genis.fark)+(s.genis.tercih===s.tercih?'':'. '+TERCIH[s.genis.tercih](s.genis.fark)+'.'))),s.deger===t.taban?'secili':'')),
+  el('p',{class:'soluk',stil:'margin-top:12px'},t.degisen.length?'Tercih değişen satırlar: '+liste(t.degisen.map(v=>degerAdi(t,v)))+'.':'Bu eksende tercih değişmiyor. Fark büyüyüp küçülebilir.'));
+}
+function taramaKur(){
+ $('kn').textContent='Her satır, tek bir varsayımı değiştirip aynı '+tam(G.tarama_tekrar)+' ayı yeniden çözer. Renkli satır temel koşuldur. Nokta ortalama, açık bant %95 örneklem aralığıdır. Yatay eksen ayda aksamalı gün sayısıdır. Yeşil etiket temel koşuldaki tercihin sürdüğünü, kırmızı ters döndüğünü gösterir.';
+ const adlar=[...D.taramalar.map(t=>t.ad),...(D.alternatifler.length?['Başka düzenler']:[])];
+ doldur('eksenler',adlar.map((a,i)=>{const g=el('input',{type:'radio',name:'eksen',value:i,checked:i===0});g.addEventListener('change',()=>{eksen=i;taramaCiz()});return el('label',{},g,el('span',{},a))}));
+ taramaCiz();
+}
+
+/* Örnek ay */
+function izKur(){
+ $('in').textContent='Aksamalı gün sayısı iki ortalamaya en yakın olan '+D.iz.tekrar+'. tekrar. Bir tahmin değil, tek bir olası aydır. Kutulara basınca yukarıdaki gün de değişir.';
+}
+function izCiz(){
+ const I=D.iz,g=I.gunler[secili-1],onceki=document.activeElement&&document.activeElement.dataset.iz;
+ const serit=P.map((p,j)=>el('div',{stil:renk(j)},el('span',{},ad(j),el('span',{class:'deger'},I.aksamali[j]+' aksamalı gün')),el('div',{class:'serit',role:'group','aria-label':p.kisa+', örnek ayın günleri'},I.gunler.map(d=>{
+  const n=d.p[j].gorev.filter(x=>x[2]==='acik').length;
+  return el('button',{type:'button',class:n?'dolu':null,'data-iz':j+'-'+d.no,'aria-pressed':String(d.no===secili),tabindex:d.no===secili?0:-1,'aria-label':GUN[d.no-1].etiket+', '+(n?n+' görev aksadı':'aksama yok'),tikla:()=>sec(d.no)},n?String(n):'');
+ }))));
+ serit.forEach(s=>s.querySelectorAll('button').forEach(b=>b.addEventListener('keydown',e=>{
+  const [j,n]=b.dataset.iz.split('-').map(Number),y=n+({ArrowLeft:-1,ArrowRight:1}[e.key]||0);
+  if(y===n||y<1||y>BUGUN)return;e.preventDefault();sec(y);document.querySelector('[data-iz="'+j+'-'+y+'"]').focus();
+ })));
+ const hucre=(x,j)=>{const [id,lok,durum,hazir,neden]=x,gg=GOREV.find(y=>y.id===id),son=dk(gg.kalkis)-gg.hazirlik,kesik=g.p[j].ariza.find(a=>a[1]===id);
+  const plan=gg.plan,kod=g.p[j].plansiz[id],bozuk=g.p[j].ariza.find(a=>a[0]===plan),neyse=kod?PLANSIZ[kod](plan,hazir,son,bozuk&&bozuk[2]):'';
+  // Yedek satırında hazır saati yedeğindir, planlı lokomotifin gecikmesi ayrı yazılmaz.
+  const metin=durum==='acik'?neyse+' Uygun yedek de yoktu. Belirleyici etken: '+NEDEN[neden][0].toLocaleLowerCase('tr')+'.':'Hazır '+saat(hazir)+', pay '+(son-hazir)+' dk.'+(durum==='yedek'?' '+(kod==='gec'?plan+' yetişmedi.':neyse):'')+(kesik?' Yolda '+saat(kesik[2]%1440)+' arızalandı.':'');
+  return el('td',{},el('span',{class:'rozet '+(durum==='acik'?'r-kotu':durum==='yedek'?'r-yedek':'r-iyi')},durum==='acik'?'✕ Aksadı':durum==='yedek'?'⇄ Yedek '+lok:'✓ '+lok),el('span',{class:'neden'},metin))};
+ const durum=j=>{const p=g.p[j],m=[];
+  if(p.onarimda.length)m.push('Güne onarımda başlayan: '+liste(p.onarimda)+'.');
+  for(const [k,t] of Object.entries(p.donen))m.push(k+' onarımdan '+saat(t)+' döndü.');
+  if(p.bakimda.length)m.push('Planlı bakımda: '+liste(p.bakimda)+'.');
+  return m.length?m.join(' '):'Bütün lokomotifler güne sahada başladı.'};
+ doldur('iz',el('div',{class:'seritler'},serit),el('h3',{},GUN[secili-1].etiket),
+  el('p',{class:'soluk',id:'iz-olay'},[...GUN[secili-1].takvim,...g.olay].length?'O gün: '+[...GUN[secili-1].takvim,...g.olay].join('. ')+'.':'O gün kaynaklarda bir yokluk yok.'),
+  el('div',{class:'kaydir',tabindex:0,role:'region','aria-label':'Örnek günün görevleri'},el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},'Görev'),P.map((_,j)=>el('th',{scope:'col'},ad(j))))),
+   el('tbody',{},GOREV.map(x=>el('tr',{},el('th',{scope:'row'},el('b',{},x.id),' '+x.kalkis),g.p.map((p,j)=>hucre(p.gorev.find(y=>y[0]===x.id),j)))),
+    el('tr',{},el('th',{scope:'row'},'Filo'),g.p.map((_,j)=>el('td',{class:'soluk'},durum(j))))))));
+ if(onceki){const j=onceki.split('-')[0],e=document.querySelector('[data-iz="'+j+'-'+secili+'"]');if(e)e.focus({preventScroll:true})}
+}
+
+/* Kesit */
+function egri(e,varsayim){
+ const son=e.yasam.at(-1).saat,W=320,H=132,x=t=>34+(W-40)*t/son,y=s=>6+(H-28)*(1-s);
+ let yol='M'+x(0)+' '+y(1),s=1;for(const r of e.yasam){yol+='H'+x(r.saat).toFixed(1);if(r.sagkalim!==s)yol+='V'+y(r.sagkalim).toFixed(1);s=r.sagkalim}
+ const ust=h=>Array.from({length:41},(_,i)=>(i?'L':'M')+x(son*i/40).toFixed(1)+' '+y(Math.exp(-h/10000*son*i/40)).toFixed(1)).join('');
+ const yazi=(a,b,m,uc)=>svg('text',{x:a,y:b,'font-size':11,fill:'var(--soluk)','text-anchor':uc},m);
+ return el('figure',{},svg('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Arızasız kalma payı. Basamaklı çizgi gözlem, kesikli çizgi varsayım.'},
+  ...[0,.5,1].map(v=>svg('path',{d:'M34 '+y(v)+'H'+(W-6),stroke:'var(--cizgi)'})),...[[0,'%0'],[.5,'%50'],[1,'%100']].map(([v,m])=>yazi(30,y(v)+4,m,'end')),
+  svg('path',{d:ust(varsayim),fill:'none',stroke:'var(--p0)','stroke-width':2,'stroke-dasharray':'5 4'}),svg('path',{d:yol,fill:'none',stroke:'var(--p1)','stroke-width':2.2}),
+  yazi(34,H-4,'0','start'),yazi(W-6,H-4,tam(son)+' hizmet saati','end')),
+  el('figcaption',{},'Son dönüşten beri arızasız kalma payı. Düz çizgi eğitim dönemi yaşam tablosu, kesikli çizgi varsayılan sabit hız.'));
+}
+const KIYASSIZ={egitim:'Eğitim maruziyeti yetersiz',dis_donem:'Dış dönemde hizmet yok',ikisi:'Eğitim maruziyeti yetersiz ve dış dönemde hizmet yok'};
+function kesitCiz(){
+ const K=D.kesit,U={aralikta:['r-iyi','Varsayım aralıkta'],aralik_disi:['r-kotu','Varsayım aralık dışında'],kesit_yetersiz:['r-notr','Maruziyet yetersiz']};
+ $('vn').textContent='Simülasyon yalnız varsayımı kullanır. Hesap, sentetik kesitin ilk '+tam(K.kesim)+' saatinden gelir ve varsayımı değiştirmez. Sonraki '+tam(K.son-K.kesim)+' saat ayrı tutuldu, ne varsayıma ne hesaba girdi. Hızlar 10.000 hizmet saati başınadır.';
+ doldur('kesit',G.gruplar.map(g=>{
+  const e=K.egitim[g.id],d=K.dis_donem[g.id],k=K.kiyas.gruplar[g.id],u=U[K.destek[g.id]],o=e.onarim,s=(a,b,c)=>el('div',{},el('dt',{},a),el('dd',{},b),c?el('dd',{class:'neden'},c):null);
+  return el('div',{class:'kutu'},el('h3',{},g.ad+' ('+g.lok.join(', ')+')',el('span',{class:'rozet '+u[0]},u[1])),
+   el('dl',{},s('Varsayım, simülasyonda kullanılan',el('b',{},tam(g.ariza_10000_saat))),
+    s('Hesap, eğitim dönemi',e.durum==='yeterli'?sayi(e.hiz):e.durum==='yok'?'Maruziyet yok, hız yok':'Hız kullanılmaz',e.hiz_aralik&&e.durum==='yeterli'?'%95 aralık '+aral(e.hiz_aralik):e.durum==='yetersiz'?'En az '+tam(K.asgari_maruziyet)+' saat gerekir':''),
+    s('Hizmet maruziyeti',tam(e.maruziyet)+' saat',tam(e.takvim)+' takvim saati içinde'),
+    s('Teyitli arıza',String(e.ariza),e.yinelenen+' tanesi yineleme, '+e.sansur+' açık aralık sansürlü'),
+    s('Hıza katılmayan bildirim',String(e.bildirim)),
+    s('Kapanan onarımların ortalaması',o.kapali?sayi(o.kapali_ortalama)+' saat':'yok',o.acik?o.acik+' onarım kesimde açıktı. Açık süre de sayılınca ortalama en az '+sayi(o.alt_ortalama)+' saat':'Kesimde açık onarım yok'),
+    s('Dış dönemde arıza',String(d.ariza),k.durum==='kiyaslanmadi'?KIYASSIZ[k.neden]+', kıyaslanmadı':'Eğitim hızından beklenen aralık '+tam(k.aralik[0])+'–'+tam(k.aralik[1]))),
+   k.durum==='kiyaslanmadi'?null:el('p',{stil:'margin-top:10px'},el('span',{class:'rozet '+(k.durum==='icinde'?'r-iyi':'r-kotu')},k.durum==='icinde'?'✓ Dış dönem aralıkta':'✕ Dış dönem aralık dışında')),
+   e.durum==='yeterli'?egri(e,g.ariza_10000_saat):el('div',{class:'bosluk'},'Eğri çizilmedi. Bu grubun arıza hızı yalnız varsayımdır.'));
+ }));
+ const kotu=G.gruplar.filter(g=>K.kiyas.gruplar[g.id].durum==='disinda').map(g=>g.ad),L=K.kiyas.kayip;
+ $('kayip').textContent=(kotu.length?liste(kotu)+' grubunda eğitim hızı dış dönemi tutmadı. Bu hız gelecek için tahmin sayılamaz, arıza hızı taramasına bakın. ':!K.kiyas.kiyaslanan?'Hiçbir grup kıyaslanamadı. Eğitim hızı dış dönemle sınanmış sayılmaz. ':
+   liste(G.gruplar.filter(g=>K.kiyas.gruplar[g.id].durum==='icinde').map(g=>g.ad))+' grubunda dış dönem beklenen aralıkta kaldı. Bu, geleceğin de öyle olacağını kanıtlamaz. ')+
+  (L?'Uyum kaybı grup hızlarıyla '+sayi(L.grup,2)+', tek ortak hızla '+sayi(L.ortak,2)+'. Küçük olan daha uyumludur, bu küçük kesitte üstünlük kanıtı değildir.':'');
+}
+function ramCiz(){
+ const r=P.map(p=>p.ram),s=(h,a,b,f)=>el('tr',{},el('th',{scope:'row'},el('b',{},h+' '),a,el('span',{class:'neden'},b)),r.map((x,j)=>el('td',{class:'sayi'},f(x,j))));
+ doldur('ram',el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},'Simülasyon çıktısı, ay başına ortalama'),P.map((_,j)=>el('th',{scope:'col',class:'sayi'},ad(j))))),el('tbody',{},
+  s('R','Yolda kalan sefer','Seferde oluşan arıza. Payda hizmet saati, filo toplamı.',x=>[sayi(x.R.ariza.ort),el('span',{class:'neden'},tam(Math.round(x.R.maruziyet_saat))+' saatte')]),
+  s('R','10.000 hizmet saatinde arıza','Seferdeki lokomotif karışımından çıkar.',x=>sayi(x.R.hiz_10000)),
+  s('A','Zaman bazlı kullanılabilirlik','Payda '+tam(r[0].A.takvim_saat)+' takvim saati.',x=>[yuzde1(x.A.kullanilabilirlik),el('span',{class:'neden'},'arıza '+yuzde1(x.A.ariza_payi)+', bakım '+yuzde1(x.A.bakim_payi))]),
+  s('A','Zamanında karşılanan görev','Payda '+tam(BUGUN*GOREV.length)+' görev. Kullanılabilirlikten ayrıdır.',(x,j)=>yuzde1(P[j].zamaninda)),
+  s('M','Tamamlanan onarım','Ay sonunda açık kalanlar ortalamaya bitmiş gibi katılmaz.',x=>[sayi(x.M.kapanan),el('span',{class:'neden'},sayi(x.M.acik_ay_sonu,2)+' açık kalan')]),
+  s('M','Arıza kaynaklı duruş','Bekleme ve çekme dahil. Onarım yerinde geçen iş ayrıca.',x=>[sayi(x.M.durus_saat,0)+' saat',el('span',{class:'neden'},sayi(x.M.is_saat,0)+' saat iş')]))));
+ const z=P.map(p=>p.zamaninda),a=r.map(x=>x.A.kullanilabilirlik),j=z[1]>z[0]?1:0,i=1-j,h=x=>tam(Math.round(x.R.maruziyet_saat));
+ $('ram-not').textContent=(z[j]-z[i])*(a[i]-a[j])>0&&r[j].R.maruziyet_saat>r[i].R.maruziyet_saat&&r[j].R.ariza.ort>r[i].R.ariza.ort?
+  P[j].kisa+' düzeninde daha çok görev zamanında çıkıyor ama kullanılabilirlik daha düşük. Yapılan sefer arttıkça hizmet '+h(r[i])+' saatten '+h(r[j])+' saate, yolda arıza '+sayi(r[i].R.ariza.ort)+' yerine '+sayi(r[j].R.ariza.ort)+' olaya, arıza duruşu '+sayi(r[i].M.durus_saat,0)+' saatten '+sayi(r[j].M.durus_saat,0)+' saate çıkıyor. İki ölçünün paydası ayrıdır, biri diğerini çürütmez.':'';
+ doldur('kapi',el('h3',{},'S · Emniyet: '+(D.emniyet.durum==='bekliyor'?'bekliyor':D.emniyet.durum)),el('p',{class:'soluk',stil:'margin-top:4px'},'Bu deney emniyet sonucu üretmez. Karar için gerekenler:'),el('ul',{},D.emniyet.gereken.map(x=>el('li',{},x))));
+}
+const yuzde1=x=>'%'+sayi(100*x);
+
+function altKur(){
+ doldur('kurallar',D.kurallar.map(k=>el('li',{},k)));
+ const o=G.onarim,s=(a,b)=>el('tr',{},el('th',{scope:'row'},a),el('td',{},b));
+ doldur('varsayimlar',el('table',{},el('tbody',{},
+  Object.entries(G.sure_yuzde).map(([k,v])=>s(PLAN.islemler[k]+' süresi','Üçgen dağılım. Planın en az %'+v[0]+', en sık %'+v[1]+', en çok %'+v[2]+' kadarı. Sapma kapatılınca plan süresi kullanılır.')),
+  s('Onarım süresi',o.saat_yuzde.map(x=>x[0]+' saat %'+x[1]).join(', ')+'. Çekme '+o.cekme+' dk. Onarım yeri '+o.vardiya.join('–')+' çalışır.'),
+  G.gruplar.map(g=>s(g.ad+' arıza hızı',tam(g.ariza_10000_saat)+' / 10.000 hizmet saati. Hız zamanla değişmez, yaşlanma yoktur.')),
+  G.gunluk_olay.map(x=>s(x.ad,'Her gün binde '+x.binde+' olasılıkla, birbirinden bağımsız.')),
+  G.takvim.map(x=>s(x.ad,'Günler: '+x.gunler.map(n=>GUN[n-1].etiket).join(', ')+'.')),
+  G.baslangic_onarim.map(x=>s('Ay başında '+x.lok,x.saat+' saat onarım işi devrediyor.')),
+  s('Karar eşiği','Fark aralığının tamamı '+ESIK+' günü aşarsa tercih yazılır. Zamanında çıkış ile yolda kalan sefer dahil ölçü ayrı karara bağlanır, yalnız ikisi de aynı yönde kesinse tek öneri yazılır. Eşik sonuçtan önce girdide belirlendi.'))));
+ doldur('sinirlar',[
+  'Günlük aralıklar Wilson, gün farkları eşlenmiş oran, aylık farklar eşlenmiş ortalama aralığıdır. Her biri tek başına %95’tir. Otuz günün aralığının birlikte doğru olacağı söylenmez.',
+  'Yeşil, kırmızı ve öneri cümlesi yalnız farkın aralığı bütünüyle '+ESIK+' günü aşınca kullanılır. Yönü belli ama eşiği aşmayan fark ayrı yazılır. Alternatifler iki ana düzene karşı, aynı '+tam(G.tarama_tekrar)+' tekrar eşlenerek kıyaslanır.',
+  'Tekrar sayısını artırmak aralığı daraltır, yanlış varsayımı düzeltmez. Varsayımların etkisi için koşullar bölümüne bakın.',
+  'Kısıtlar ilk tekrarların '+tam(D.denetim.gun)+' gününde ayrı bir denetimle sınandı. Yetki, vardiya, hat kapanması, sıra ve çifte tahsis ihlali '+D.denetim.ihlal+'.',
+  'Kapsam dışı: maliyet, mevzuat, emniyet uygunluğu, yolda arızalanan seferin kurtarılması, parça stoku, birden çok onarım yeri, hafta içi ve hafta sonu farklı görev planı, talep değişimi.',
+  'Bütün lokomotifler, saatler, arızalar ve kesit kurgudur. Sonuç yatırım, emniyet veya işletme kararı için kullanılamaz.'].map(x=>el('p',{},x)));
+ $('kimlik').textContent='Paket '+D.paket+' · Model '+D.model+' · Tohum '+G.tohum+' · Deney '+D.deney+' · Girdi '+D.girdi_sha256;
+}
+secili=P[D.karar.tercih==='ilk'?0:1].kritik[0];
+ozet();takvimKur();taramaKur();izKur();kesitCiz();ramCiz();altKur();gunCiz();izCiz();
+</script>
+</body></html>

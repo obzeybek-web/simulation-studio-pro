@@ -6,7 +6,7 @@ import sys
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.1"
+VERSION = "0.6.6"
 
 
 def read(path):
@@ -192,7 +192,26 @@ def main(args):
     if len(args)>=2 and args[0]=="panel":
         return build(Path(args[1]),args[2:])
     if not args:
-        return {"surum":VERSION,"komutlar":["saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+        return {"surum":VERSION,"komutlar":["yatirim yatirim1","yatirim-dogrula yatirim1","yatirim-butce","yatirim-belge KAYIT belge1","rams rams1","rams-dogrula rams1","rota rota1","rota-dogrula rota1","kaynak kesinti1","kaynak-dogrula kesinti1","saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+    # Klasör adı verilirse filo yatırım deneyi açılır. Seçenekle veya tek başına gelen yatirim eski ufuk hesabıdır.
+    if args[0]=="yatirim-dogrula" or args[0]=="yatirim" and len(args)>1 and not args[1].startswith("--"):
+        from yatirim_report import run
+        return run(args[1:], verify=args[0]=="yatirim-dogrula")
+    if args[0]=="yatirim-butce":
+        from yatirim_report import butce
+        return butce(args[1:])
+    if args[0]=="yatirim-belge":
+        from yatirim_belge import run
+        return run(args[1:])
+    if args[0] in ("rams", "rams-dogrula"):
+        from rams_report import run
+        return run(args[1:], verify=args[0]=="rams-dogrula")
+    if args[0] in ("rota", "rota-dogrula"):
+        from rota_report import run
+        return run(args[1:], verify=args[0]=="rota-dogrula")
+    if args[0] in ("kaynak", "kaynak-dogrula"):
+        from outage_report import run
+        return run(args[1:], verify=args[0]=="kaynak-dogrula")
     if args[0] in ("saha", "saha-dogrula"):
         from study import run
         return run(args[1:], verify=args[0]=="saha-dogrula")
@@ -225,12 +244,29 @@ def main(args):
     raise ValueError("Geçersiz istek. Komut listesi için lab.py çalıştırın.")
 
 
-if __name__=="__main__":
+def calistir(args):
+    """Komutu yürütür, çıkış kodunu döner. Kodlar eskisiyle aynıdır: 0 tamam, 1 eksik paket veya sınıflanmamış hata, 2 durdurulan işlem."""
+    import tani
+    # Yönlendirilen çıktının kodlaması bir harfi yazamazsa iş bittikten sonra hata verilmez, harf JSON kaçışıyla yazılır.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="ssp-json")
+    kayit = None
     try:
-        print(json.dumps(main(sys.argv[1:]), ensure_ascii=False, allow_nan=False,indent=2))
-    except ImportError:
-        sys.exit("İsteğe bağlı paket eksik. Belge ve çözücü bağımlılıkları için references/yenilikler.md dosyasını denetleyin.")
-    except (ArithmeticError,RuntimeError,TypeError,KeyError,OSError,ValueError,IndexError) as error:
-        print("İşlem durdu. "+("Girdi, paket veya çıktı adını doğrulayın." if type(error)!=ValueError else 
-              "Komutun birimlerini, yetkiyi, dosya türünü ve alanları doğrulayın."),file=sys.stderr)
-        sys.exit(2)
+        args, kayit = tani.ayir(args)
+        print(json.dumps(main(args), ensure_ascii=False, allow_nan=False,indent=2))
+        return 0
+    except KeyboardInterrupt:
+        print("İşlem kullanıcı tarafından durduruldu.",file=sys.stderr)
+        return 130
+    except Exception as error:
+        eski = isinstance(error, tani.ESKI)
+        t = tani.tani(error, args, VERSION)
+        ilk = ("İsteğe bağlı paket eksik. Belge ve çözücü bağımlılıkları için references/yenilikler.md dosyasını denetleyin."
+               if isinstance(error, ImportError) else "İşlem durdu. "+("Girdi, paket veya çıktı adını doğrulayın." if type(error)!=ValueError else
+               "Komutun birimlerini, yetkiyi, dosya türünü ve alanları doğrulayın."))
+        print(ilk+"\n"+tani.metin(t, None if kayit is None else tani.yaz(t, kayit)),file=sys.stderr)
+        return 2 if eski else 1
+
+
+if __name__=="__main__":
+    sys.exit(calistir(sys.argv[1:]))

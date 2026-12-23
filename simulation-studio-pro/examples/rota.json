@@ -1,0 +1,58 @@
+{
+  "sema": "rota-1",
+  "kaynak": "sentetik",
+  "birim": "dk",
+  "ufuk": ["06:00", "22:00"],
+  "gecis": 5,
+  "islemler": {"yikama": "Yıkama", "bakim": "Bakım", "torna": "Torna"},
+  "ozellikler": {"elektrik": "Elektrikli", "dizel": "Dizel", "agir": "Ağır yük"},
+  "hatlar": [
+    {"id": "Y1", "ad": "Yıkama hattı", "islem": "yikama", "acik": ["06:00", "22:00"]},
+    {"id": "H1", "ad": "Bakım hattı", "islem": "bakim", "acik": ["06:00", "22:00"]},
+    {"id": "T1", "ad": "Tekerlek tornası", "islem": "torna", "acik": ["06:00", "22:00"]}
+  ],
+  "ekipler": [
+    {"id": "E1", "ad": "Yıkama ekibi", "yetki": ["yikama"], "vardiya": ["06:00", "14:00"]},
+    {"id": "E2", "ad": "Sabah bakım ekibi", "yetki": ["bakim"], "vardiya": ["06:00", "14:00"]},
+    {"id": "E3", "ad": "Torna ekibi", "yetki": ["torna"], "vardiya": ["08:00", "16:00"]},
+    {"id": "E4", "ad": "Akşam bakım ekibi", "yetki": ["bakim", "yikama"], "vardiya": ["14:00", "22:00"]}
+  ],
+  "lokomotifler": [
+    {"id": "L1", "ad": "Elektrikli", "ozellik": ["elektrik"], "gelis": "06:00", "rota": [["torna", 90], ["bakim", 20]]},
+    {"id": "L2", "ad": "Ağır yük", "ozellik": ["elektrik", "agir"], "gelis": "06:00", "rota": [["yikama", 30], ["torna", 120], ["bakim", 30]]},
+    {"id": "L3", "ad": "Dizel", "ozellik": ["dizel"], "gelis": "06:30", "rota": [["bakim", 90], ["yikama", 30]]},
+    {"id": "L4", "ad": "Elektrikli", "ozellik": ["elektrik"], "gelis": "08:30", "rota": [["yikama", 40], ["bakim", 45]]},
+    {"id": "L5", "ad": "Çift modlu yedek", "ozellik": ["elektrik", "dizel"], "gelis": "06:10", "rota": [["yikama", 40]]},
+    {"id": "L6", "ad": "Dizel", "ozellik": ["dizel"], "gelis": "14:40", "rota": [["torna", 90], ["bakim", 30]]}
+  ],
+  "gorevler": [
+    {"id": "G1", "ad": "Sabah yükü", "kalkis": "09:30", "donus": "18:00", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L1"},
+    {"id": "G2", "ad": "Dizel hat seferi", "kalkis": "10:00", "donus": "18:00", "hazirlik": 15, "gerek": ["dizel"], "plan": "L3"},
+    {"id": "G3", "ad": "Ağır yük", "kalkis": "13:00", "donus": "20:00", "hazirlik": 15, "gerek": ["elektrik", "agir"], "plan": "L2"},
+    {"id": "G4", "ad": "İkindi yükü", "kalkis": "15:00", "donus": "21:00", "hazirlik": 15, "gerek": ["elektrik"], "plan": "L4"},
+    {"id": "G5", "ad": "Akşam dizel seferi", "kalkis": "17:15", "donus": "21:30", "hazirlik": 15, "gerek": ["dizel"], "plan": "L6"}
+  ],
+  "eksenler": [
+    {"id": "torna", "ad": "Torna", "rol": "kosul", "secenekler": [
+      {"id": "acik", "ad": "Açık", "degisim": []},
+      {"id": "sabah", "ad": "10:00'a kadar kapalı", "degisim": [{"tur": "kapat", "hat": "T1", "bas": "06:00", "son": "10:00"}]},
+      {"id": "gun", "ad": "Gün boyu kapalı", "degisim": [{"tur": "kapat", "hat": "T1", "bas": "06:00", "son": "22:00"}]}
+    ]},
+    {"id": "ekip", "ad": "Ekip ve vardiya", "rol": "mudahale", "secenekler": [
+      {"id": "plan", "ad": "Plandaki gibi", "degisim": []},
+      {"id": "kaydir30", "ad": "Torna vardiyası 30 dk geç", "degisim": [{"tur": "vardiya", "ekip": "E3", "bas": "08:30", "son": "16:30"}]},
+      {"id": "kaydir120", "ad": "Torna vardiyası 2 saat geç", "degisim": [{"tur": "vardiya", "ekip": "E3", "bas": "10:00", "son": "18:00"}]},
+      {"id": "yetki", "ad": "E4'e torna yetkisi", "degisim": [{"tur": "yetki", "ekip": "E4", "islem": "torna"}]},
+      {"id": "ekle", "ad": "Akşam torna ekibi ekle", "degisim": [{"tur": "ekip_ekle", "ekip": {"id": "E5", "ad": "Ek torna ekibi", "yetki": ["torna"], "vardiya": ["14:00", "22:00"]}}]}
+    ]},
+    {"id": "yedek", "ad": "Yedek lokomotif L5", "rol": "kosul", "secenekler": [
+      {"id": "var", "ad": "Kullanılabilir", "degisim": []},
+      {"id": "yok", "ad": "Göreve verilmez", "degisim": [{"tur": "goreve_verme", "lokomotif": "L5"}]}
+    ]},
+    {"id": "sira", "ad": "Hatlarda sıra", "rol": "mudahale", "secenekler": [
+      {"id": "kalkis", "ad": "Erken kalkan önce", "degisim": []},
+      {"id": "l2", "ad": "L2 öne alınır", "degisim": [{"tur": "one_al", "lokomotif": "L2"}]}
+    ]}
+  ],
+  "tarama": {"ekip": "E3", "alt": -60, "ust": 120}
+}

@@ -1,0 +1,179 @@
+{
+ "aciklama": "Aynı küçük sentetik kayıtlar ve aynı test dosyası (tests/test_ifade.py) iki sürümde koşturuldu. önce: 0.6.6-dev, şimdi: 0.6.6. Kayıtların bir bölümünde aksama sayımı kurgudur.",
+ "test": {
+  "once": {
+   "test": 7,
+   "atlanan": 0,
+   "kalan": [
+    "Belge.test_fizibilite_ve_sunum_olculen_secimi_soyler",
+    "Sayfa.test_ayri_tohum_satiri_kiminle_kiyaslandigini_yazar",
+    "Sayfa.test_bellek_sure_diye_yazilmaz",
+    "Sayfa.test_curuyen_secimin_basligi",
+    "Sayfa.test_ek_tekrar_neden_yok",
+    "Sayfa.test_tutar_notlari_olculen_secimi_soyler"
+   ]
+  },
+  "simdi": {
+   "test": 7,
+   "atlanan": 0,
+   "kalan": []
+  }
+ },
+ "duzeltmeler": [
+  {
+   "konu": "Ayrı tohum satırı hangi planla kıyaslandığını yazıyor",
+   "once": {
+    "taban_secimi": "d0-4",
+    "son_secim": "d0-3",
+    "ayri_tohum_satiri": [
+     "Başka gelecekler, tohum 7Tohum başına 10 gelecek",
+     "Hiçbir şey değişmez",
+     "Değişti"
+    ]
+   },
+   "simdi": {
+    "taban_secimi": "d0-4",
+    "son_secim": "d0-3",
+    "ayri_tohum_satiri": [
+     "Başka gelecekler, tohum 7Tohum başına 10 gelecek, seçilen planla kıyas",
+     "Hiçbir şey değişmez",
+     "Değişti"
+    ]
+   }
+  },
+  {
+   "konu": "Ek tekrarın yapılmama nedeni aşamaya göre ayrılıyor, bellek süre diye yazılmıyor",
+   "once": {
+    "teyit_yarim": {
+     "planlanan": 10,
+     "biten": 10,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · süre yetmedi"
+    },
+    "sinama_yarim": {
+     "planlanan": 40,
+     "biten": 40,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · süre yetmedi"
+    },
+    "bellek_sinamada": {
+     "planlanan": 10,
+     "biten": 10,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · süre yetmedi"
+    },
+    "taban_aralikli": {
+     "planlanan": 40,
+     "biten": 18,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · süre yetmedi"
+    },
+    "ek_hic": {
+     "planlanan": 10,
+     "biten": 10,
+     "ek_gerekli": true,
+     "satir": "Ek tekrar yok · süre yetmedi"
+    }
+   },
+   "simdi": {
+    "teyit_yarim": {
+     "planlanan": 10,
+     "biten": 10,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · gerek görülmedi"
+    },
+    "sinama_yarim": {
+     "planlanan": 40,
+     "biten": 40,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · gerek görülmedi"
+    },
+    "bellek_sinamada": {
+     "planlanan": 10,
+     "biten": 10,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · gerek görülmedi"
+    },
+    "taban_aralikli": {
+     "planlanan": 40,
+     "biten": 18,
+     "ek_gerekli": false,
+     "satir": "Ek tekrar yok · taban yarım, gerek belirlenmedi"
+    },
+    "ek_hic": {
+     "planlanan": 10,
+     "biten": 10,
+     "ek_gerekli": true,
+     "satir": "Ek tekrar yok · süre veya bellek yetmedi"
+    }
+   }
+  },
+  {
+   "konu": "Taban seçimine ait tutar notları ve sütunu taban seçimi diyor",
+   "once": {
+    "sayfa": [
+     "Kararı döndürmeyen tutarlar",
+     "0–5 kat arasında karar değişmiyor."
+    ],
+    "fizibilite_sutunu": [
+     "Karar ne zaman değişir?"
+    ],
+    "cizim_adi": [
+     "Kararın aynı kaldığı tutar aralığı"
+    ]
+   },
+   "simdi": {
+    "sayfa": [
+     "Taban seçimini döndürmeyen tutarlar",
+     "0–5 kat arasında taban seçimi değişmiyor."
+    ],
+    "fizibilite_sutunu": [
+     "Taban seçimi ne zaman değişir?"
+    ],
+    "cizim_adi": [
+     "Taban seçiminin aynı kaldığı tutar aralığı"
+    ]
+   }
+  },
+  {
+   "konu": "Teyidin doğrulamadığı seçimde başlık önce bunu söylüyor",
+   "once": {
+    "cift": {
+     "teyit": "dogrulanmadi",
+     "sinanmayan": 3,
+     "baslik": "Geçici seçim. Daha iyi olabilecek 3 plan sınanmadı",
+     "belge_basligi": "Bağımsız teyit modelin seçimini doğrulamadı, karar açık"
+    },
+    "esit": {
+     "teyit": "dogrulanmadi",
+     "sinanmayan": 0,
+     "baslik": "Geçici seçim. Eşit maliyetli planlardan en sade olanı",
+     "belge_basligi": "Bağımsız teyit modelin seçimini doğrulamadı, karar açık"
+    }
+   },
+   "simdi": {
+    "cift": {
+     "teyit": "dogrulanmadi",
+     "sinanmayan": 3,
+     "baslik": "Geçici seçim. Teyit seçimi doğrulamadı, karar açık",
+     "belge_basligi": "Bağımsız teyit modelin seçimini doğrulamadı, karar açık"
+    },
+    "esit": {
+     "teyit": "dogrulanmadi",
+     "sinanmayan": 0,
+     "baslik": "Geçici seçim. Teyit seçimi doğrulamadı, karar açık",
+     "belge_basligi": "Bağımsız teyit modelin seçimini doğrulamadı, karar açık"
+    }
+   }
+  }
+ ],
+ "chrome": {
+  "Ayrı tohum satırı": true,
+  "Ek tekrar nedeni": true,
+  "Taban seçimi notları": true,
+  "Çürüyen seçimin başlığı": true,
+  "Değişen ekranlarda telefonda ve masaüstünde taşma veya kesik yazı yok": true,
+  "Dış istek 0": true,
+  "Betik hatası 0": true
+ }
+}

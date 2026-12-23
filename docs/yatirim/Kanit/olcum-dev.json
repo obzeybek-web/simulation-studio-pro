@@ -1,0 +1,96 @@
+{
+ "olculen_surum": "0.6.6-dev",
+ "bu_surumde_yinelendi": false,
+ "neden": "Hesap dosyaları iki sürümde bayt bayt aynıdır, 0.6.6 yalnız ekran ve belge metnini değiştirir.",
+ "islemci_sayisi": 28,
+ "aciklama": "Süre ürünün kendi ölçümüdür, açılıştan kaydın yazılmasına kadar. İşlemci süresi ve bellek dışarıdan, bütün süreç ağacı için ölçülür, bellek yarım saniyede bir örneklenir. baska_surec_cekirdek, ölçüm sırasında bu işe ait olmayan süreçlerin ortalama kullandığı çekirdek sayısıdır.",
+ "B": {
+  "soguk": {
+   "sure_sn": 30.4,
+   "islemci_sn": 58,
+   "bellek_tepe_mib": 407,
+   "baska_surec_cekirdek": 13.6,
+   "degerlendirme": 780,
+   "kismi": false
+  },
+  "sicak": {
+   "sure_sn": 2.6,
+   "islemci_sn": 3,
+   "bellek_tepe_mib": 93,
+   "baska_surec_cekirdek": 16.9,
+   "degerlendirme": 780,
+   "kismi": false
+  },
+  "kapsam": "50 planın 12 tanesi denendi, tam arama değildir"
+ },
+ "C": {
+  "soguk": {
+   "sure_sn": 250.1,
+   "islemci_sn": 485,
+   "bellek_tepe_mib": 1043,
+   "baska_surec_cekirdek": 18.1,
+   "degerlendirme": 6660,
+   "kismi": false
+  },
+  "sicak": {
+   "sure_sn": 5.3,
+   "islemci_sn": 5,
+   "bellek_tepe_mib": 161,
+   "baska_surec_cekirdek": 7.5,
+   "degerlendirme": 6660,
+   "kismi": false
+  },
+  "kapsam": "50 planın 50 tanesi denendi, kümenin tamamı"
+ },
+ "degisim": {
+  "tutar_ve_iskonto": {
+   "onbellekli": {
+    "sure_sn": 3.8,
+    "islemci_sn": 4,
+    "bellek_tepe_mib": 123,
+    "baska_surec_cekirdek": 7.3,
+    "degerlendirme": 780,
+    "kismi": false
+   },
+   "onbelleksiz": {
+    "sure_sn": 26.1,
+    "islemci_sn": 51,
+    "bellek_tepe_mib": 413,
+    "baska_surec_cekirdek": 8.2,
+    "degerlendirme": 780,
+    "kismi": false
+   },
+   "ayni_bayt": true
+  },
+  "ariza_hizi": {
+   "onbellekli": {
+    "sure_sn": 21.4,
+    "islemci_sn": 41,
+    "bellek_tepe_mib": 414,
+    "baska_surec_cekirdek": 4.6,
+    "degerlendirme": 780,
+    "kismi": false
+   },
+   "onbelleksiz": {
+    "sure_sn": 20.5,
+    "islemci_sn": 40,
+    "bellek_tepe_mib": 414,
+    "baska_surec_cekirdek": 3.8,
+    "degerlendirme": 780,
+    "kismi": false
+   },
+   "ayni_bayt": true
+  }
+ },
+ "ayni_kapsamda_motor": {
+  "eski": "0.6.5-dev",
+  "yeni": "0.6.6-dev",
+  "oran": {
+   "sure_sn": 0.721,
+   "islemci_sn": 0.711,
+   "bellek_tepe_mib": 0.803
+  },
+  "karsilastirilan_deger": 16179,
+  "farkli_deger": 0
+ }
+}

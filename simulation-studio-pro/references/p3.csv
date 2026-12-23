@@ -1,39 +1,39 @@
 ﻿Anahtar;İstek;Paket;Durum;Kanıt veya sınır;Kabul için gereken
-SSP-30;Güvenilirlik ve bakım simülasyonu;R3;Sentetik;reliability.py, test_reliability.py;Tam olay ve maruziyet geçmişi, dış dönem, uzman incelemesi
-SSP-31;Arıza olasılığı ve yaşam döngüsü modellemesi;R3;Sentetik;reliability.py, test_reliability.py;Tam olay ve maruziyet geçmişi, dış dönem, uzman incelemesi
-SSP-211;Öngörücü bakım;R3;Açık;Gözlenen olaylar tahmin değildir;Gelecekte ölçülen fayda ve hata eşiği
-SSP-279;RAMS ve ECM;R3;Kısmi;reliability.py, test_reliability.py;Emniyet, mevzuat ve ECM için doğrulanmış yerel kaynak ve yetki
-SSP-268;Fizibilite ve yatırım raporu;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
+SSP-30;Güvenilirlik ve bakım simülasyonu;R3;Sentetik;reliability.py, test_reliability.py. rams.py + test_rams.py, 30 günlük takvimde 800 eşlenmiş sentetik tekrar. filo.py + test_filo.py, büyüyen filoda beş yıllık eşlenmiş sentetik gelecek;Tam olay ve maruziyet geçmişi, dış dönem, uzman incelemesi
+SSP-31;Arıza olasılığı ve yaşam döngüsü modellemesi;R3;Sentetik;reliability.py, test_reliability.py. gecmis.py + test_gecmis.py, sansürlü yaşam tablosu ve ayrı sentetik dış dönem. rams.py varsayılan sabit hızla çalışır. filo.py yıla göre girilen hızla çalışır, yaşlanma öngörmez;Tam olay ve maruziyet geçmişi, dış dönem, uzman incelemesi
+SSP-211;Öngörücü bakım;R3;Açık;Gözlenen olaylar tahmin değildir. rams.py arıza hızını varsayım olarak alır, öngörü başarısı sınanmadı;Gelecekte ölçülen fayda ve hata eşiği
+SSP-279;RAMS ve ECM;R3;Kısmi;reliability.py, test_reliability.py. rams.py R, A ve M çıktısı verir. S kapısı bekliyor. yatirim.py arıza ve onarım yükünü yatırım kararına taşır, S kapısı orada da bekliyor;Emniyet, mevzuat ve ECM için doğrulanmış yerel kaynak ve yetki
+SSP-268;Fizibilite ve yatırım raporu;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py. yatirim.py, yatirim_report.py, yatirim.html, test_yatirim.py. kip.py + test_kip.py, B ön arama, açık seçimle C ve bağımsız teyit. yatirim_belge.py + test_yatirim_belge.py, özet, fizibilite ve sunum;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
 SSP-299;İlk kapsamlı saha;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-301;Kapsamlı uygulama;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-303;Filo anlık kaydı;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
-SSP-305;Tip ve adet alanı;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-305;Tip ve adet alanı;Y3;Sentetik;site_plan.py, test_site.py. filo.py + test_filo.py, üç tür ve ayrı arıza, bakım ve görev yükü;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-307;Filo grubu 1;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-308;Filo grubu 2;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-309;Filo grubu 3;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-310;Filo grubu 4;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-311;Filo grubu 5;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
 SSP-312;Filo grubu 6;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
-SSP-313;Filo toplamının uzlaşması;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
-SSP-315;Kaynak envanteri;Y3;Sentetik;site_plan.py, test_site.py;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
-SSP-317;Ana araç bakım hatları;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-318;Diğer araç bakım hatları;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-319;Tekerlek işleme;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-320;Yıkama;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-321;Döner köprü;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-322;Manevra;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-323;Vardiya;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-324;Ekip ve yetki;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-325;Ambar;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-326;Kritik parça;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-327;Bakım türü;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-328;Arıza geçmişi;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-329;Bakım süresi;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-330;Kontrol ve serbest bırakma;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-331;Diğer işyerleri ve transfer;Y3;Kısmi;15 adımda günlük üst sınır, kaynak kapanma testi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
-SSP-333;Gerçek kapasite;Y3;Kısmi;site.json, site_plan.py, saha.md;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
-SSP-335;Yatırım sorusu;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
-SSP-337;Beş yıllık yatırım ve karşılaştırma;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
+SSP-313;Filo toplamının uzlaşması;Y3;Sentetik;site_plan.py, test_site.py. filo.py + test_filo.py, katılım yılları artış yoluyla uzlaşmazsa girdi reddedilir;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-315;Kaynak envanteri;Y3;Sentetik;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. yatirim.py + test_yatirim.py, her hat, ekip ve atölye yeri 30 gün tek tek kapatılır;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-317;Ana araç bakım hatları;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. rota.py + test_rota.py, 60 sentetik günlük senaryoda ayrı rota ve vardiya. filo.py + test_filo.py, beş yıllık günlük çizelgede bakım hattı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-318;Diğer araç bakım hatları;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-319;Tekerlek işleme;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. rota.py + test_rota.py, 60 sentetik günlük senaryoda ayrı rota ve vardiya. filo.py + test_filo.py, ikinci torna yatırımı ve kurulum kesintisi;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-320;Yıkama;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. rota.py + test_rota.py, 60 sentetik günlük senaryoda ayrı rota ve vardiya. filo.py + test_filo.py, beş yıllık günlük çizelgede yıkama hattı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-321;Döner köprü;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-322;Manevra;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-323;Vardiya;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. rota.py + test_rota.py, 60 sentetik günlük senaryoda ayrı rota ve vardiya. rams.py + test_rams.py, 30 günlük sentetik takvimde iki vardiya düzeni. filo.py + test_filo.py, haftanın gününe göre görev ve rutin;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-324;Ekip ve yetki;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. rota.py + test_rota.py, 60 sentetik günlük senaryoda ayrı rota ve vardiya. rams.py + test_rams.py, ekip yokluğu olasılığı. filo.py + test_filo.py, ekipsiz yatırım kapasite eklemez;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-325;Ambar;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-326;Kritik parça;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-327;Bakım türü;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. filo.py + test_filo.py, rutin, periyodik bakım ve arıza onarımı ayrı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-328;Arıza geçmişi;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. gecmis.py + test_gecmis.py, sentetik arıza, bakım ve bildirim kesiti;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-329;Bakım süresi;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı. rota.py + test_rota.py, 60 sentetik günlük senaryoda ayrı rota ve vardiya. rams.py + test_rams.py, değişken bakım ve onarım süresi. filo.py + test_filo.py, yıla devreden yarım iş ve atölye sırası;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-330;Kontrol ve serbest bırakma;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-331;Diğer işyerleri ve transfer;Y3;Kısmi;outage.py + test_outage.py, 22 takvimde tek kaynak kaybı ve gün sınırı;Tekil iş rotası, vardiya, kapasite, tahsis ve süre doğrulaması
+SSP-333;Gerçek kapasite;Y3;Kısmi;site.json, site_plan.py, saha.md. yatirim.py, yatırımsız zamanında çıkan görev, yalnız sentetik;Tarih, yetki, yerel ölçüler ve bağımsız saha doğrulaması
+SSP-335;Yatırım sorusu;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py. yatirim.py, yatirim_report.py, yatirim.html, test_yatirim.py, sipariş ve devreye giriş yılı. kip.py, denenmeyen plan ve açık kalan karar yazılır;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
+SSP-337;Beş yıllık yatırım ve karşılaştırma;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py. yatirim.py, yatirim_report.py, yatirim.html, test_yatirim.py, eşlenmiş geleceklerde kıyas. kip.py + test_kip.py, taze geleceklerde ek tekrar;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
 SSP-61;Fotogerçekçi modelleme;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
 SSP-63;Gerçekçi metal, beton, cam ve diğer yüzeyler;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
 SSP-65;HDRI çevresel aydınlatma;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması

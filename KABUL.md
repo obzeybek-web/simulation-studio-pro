@@ -1,5 +1,7 @@
 # 0.6.1 · Yerel test defteri
 
+> Bu defter önceki 0.6.1 sürümüne aittir. Güncel testler: [0.6.6 sürüm notları](docs/yatirim/SURUM.md#test-özeti). Aşağıdaki ZIP, kilit ve P3 bağlantıları depodaki 0.6.6 dosyalarını açar. Burada sayılan dosyalar [v0.6.1 etiketindedir](https://github.com/obzeybek-web/simulation-studio-pro/tree/v0.6.1).
+
 22 Aralık 2026 · [Başlangıç](BASLA.md) · [Fizibilite](FIZIBILITE.md) · [İzlenebilirlik](simulation-studio-pro/references/p3.csv)
 
 ## 1 · Karma süreler

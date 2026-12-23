@@ -1,0 +1,221 @@
+{
+ "yontem": "PowerPoint otomasyonu, salt okunur ve penceresiz. Slayt dışına çıkan nesne, kutusundan taşan metin, çakışan metin ve uyarı şeridine giren tablo sayılır.",
+ "teslim": {
+  "Ornek-B/belgeler/sunum.pptx": {
+   "sha256": "c06d7319ea19d377aba154496325bae0fa7952e5231684ff3da3b515939db5df",
+   "slayt": 13,
+   "basliklar": [
+    "Filo 10 lokomotiften 13 lokomotife çıkarken yatırım takvimi",
+    "Model iki siparişli takvimi öne çıkarıyor, karar açık",
+    "Yatırım yapılmazsa hizmet eşiği 2. yıldan sonra korunmuyor",
+    "Siparişler bütçeye sığıyor ve ihtiyaçtan bir adım önce veriliyor",
+    "Seçilen takvim yatırımsız yoldan 13,3 milyon TL daha ucuz",
+    "En yüksek yıllık tutar 4. yılda: 186,2 milyon TL",
+    "Denenen 12 plan içinde 2 plan koşulları sağlıyor",
+    "Ek tekrar seçimi değiştirmedi",
+    "Kararı değiştirebilen etkenler: hizmet eşiği ve ikinci torna tutarı",
+    "Siparişten önce kapatılması gereken riskler",
+    "Uygulama adımları ve her adımdan önce bakılacaklar",
+    "Varsayımlar, kapsam ve kaynak",
+    "English summary"
+   ],
+   "bulgu": [],
+   "surum": "16.0",
+   "dosya_degismedi": true
+  },
+  "Yetkili-Test-C/belgeler/sunum.pptx": {
+   "sha256": "394ab9d9cb8c50469144ebcb3a0ba16260be09c4187b380f81e4b62c361e3f28",
+   "slayt": 13,
+   "basliklar": [
+    "Filo 10 lokomotiften 13 lokomotife çıkarken yatırım takvimi",
+    "Model iki siparişli takvimi öne çıkarıyor, karar açık",
+    "Yatırım yapılmazsa hizmet eşiği 2. yıldan sonra korunmuyor",
+    "Siparişler bütçeye sığıyor ve ihtiyaçtan bir adım önce veriliyor",
+    "Seçilen takvim yatırımsız yoldan 13,3 milyon TL daha ucuz",
+    "En yüksek yıllık tutar 4. yılda: 186,2 milyon TL",
+    "Denenen 50 plan içinde 4 plan koşulları sağlıyor",
+    "Görülmemiş geleceklerde sonuç kesinleşmedi, karar açık",
+    "Kararı değiştirebilen etkenler: hizmet eşiği, ikinci torna tutarı ve arıza hızı",
+    "Siparişten önce kapatılması gereken riskler",
+    "Uygulama adımları ve her adımdan önce bakılacaklar",
+    "Varsayımlar, kapsam ve kaynak",
+    "English summary"
+   ],
+   "bulgu": [],
+   "surum": "16.0",
+   "dosya_degismedi": true
+  }
+ },
+ "kucuk_ornekler": {
+  "belirsiz": {
+   "sha256": "b99cbc4f1d2db4a8d598d06b3bd682bf12b1ce24d75f0cfa638889cb428c3454",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "degisti": {
+   "sha256": "d4009a20d63c8196d499f9a4359aac6b1385342d577a94e86f81f3b4f107fe7b",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "dogrulandi": {
+   "sha256": "e820ba9c834c3ea02037a361032fd74767e9cbfb3a3f2943a88c70601e70f713",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "eksik": {
+   "sha256": "7d04993f216d8e191b72980ba82d934e76f7cb077fcce682bab62954cbe9833d",
+   "slayt": 12,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "esit": {
+   "sha256": "4e8257e60d933aa0098a799293e46c44fae4c358cf7a4649e7c73a30a4813c33",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "ifade_baska": {
+   "sha256": "7091132c83cd3ebaf16ada710ee74a26ff4bb2db713b17264a209d3d5d185835",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "ifade_cift": {
+   "sha256": "7ce8e6b1c3d679693f5849f1d9151dbe8460480f309e3c04070cc1c04a898014",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "ifade_ek_hic": {
+   "sha256": "818360fcc092eab039c91710ec887f0c5e5a1a028f168d2362b7e2e44e1b58ec",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "ifade_esit": {
+   "sha256": "d42c4fc16ff91fb1a720e7547a42f2a503a0e0f1ed8f08e154983ffefab98fc6",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "ifade_taban_aralikli": {
+   "sha256": "302b50ed102ec5e8f2e74a18cc0ff895ea1364c522d38a921b091886af22003a",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "ifade_teyit_yarim": {
+   "sha256": "f5013ad9244246466ffa1f2776edd98e61a44c56167eb3e7b56f0bee1b1ef298",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi1a": {
+   "sha256": "0f9539558f4757fa19bd1d45466d9825f90e46e2a8af63541b92af386374630c",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi1b": {
+   "sha256": "c286a4915faacbca8daa19d212328053fc790b534dbb189828e21a4fef8d12b7",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi1c": {
+   "sha256": "f5013ad9244246466ffa1f2776edd98e61a44c56167eb3e7b56f0bee1b1ef298",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi1d": {
+   "sha256": "9a33120dfa02d2b03460bac2a077388169d0ed60eb2eb970289a2b346aae8143",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi2a": {
+   "sha256": "a80fe6a76b4fbc6c8605f713cbf010d97ff6d0b0befbfe20f0f105359ba5b899",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi2b": {
+   "sha256": "25377433df84252f2c7563538c025fb60bb54cc4fd64b8d42f66c1959e926036",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi2c": {
+   "sha256": "ec7cbf640375c64fa96fcb1d37683edf70f67b106344d930b6be115fdcbbdfdb",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi2d": {
+   "sha256": "7d357275a90463c50534661943baaba53eaeebca1adbb1e24253b0015fa2c6c2",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi3a": {
+   "sha256": "e695eec8208320281224cc1ad47f8fa39ffac1c7fc6846f4afa3f9902f761c22",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "karsi3b": {
+   "sha256": "9a264ada361b4bead1f808a833f7a73704521f43cd9bdce78d18bbb89bb56fed",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "kismi": {
+   "sha256": "8282e06684a91ba89b5ca64553c1a0eb8a9d5b6d8ba0f5a477925836d71f29fb",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "kismi_teyit": {
+   "sha256": "c503585bccaf8d644122f2dec350766e08b74dd8e378d7b3843b46785e6b06e4",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "kotu": {
+   "sha256": "ce172b7d80cc8fdb28f489a9334ce761ad27911651e55784e488ba90cb565c0c",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "kucuk": {
+   "sha256": "108ebd13027e7e7d91822deede5697317662dfffa6f29e2a25f3927fab05cdb3",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "omur": {
+   "sha256": "e29d5116db52cde4e60cb73da319348027df767c69f9a8e7f9e429df10914cca",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "uclu": {
+   "sha256": "9e0d924fda2d6cc2316aab0a02e3981a862747c15e918f28728000434ac3982e",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  },
+  "uygulanamaz": {
+   "sha256": "72439a98bdcfeec8c559f4e9d6fe83189bc1b354ee97e41dd9d2bf6516ff2767",
+   "slayt": 13,
+   "bulgu": [],
+   "dosya_degismedi": true
+  }
+ },
+ "bulgu": 0,
+ "dosyalar_degismedi": true
+}
