@@ -1,6 +1,6 @@
 # P3 · Sentetik bakım sahası
 
-**Yerel paket 0.6.6 · Deney modeli 0.6.0**
+**Yerel paket 0.6.8 · Deney modeli 0.6.0**
 
 Paket sürümünü `kontrol` komutu gösterir. [Tek kaynak kaybı](kesinti.md) ve [aylık risk](rams.md) deneyleri ayrı üretilir. Saha modelinin, girdilerin ve görsellerin içeriği değişmediği için `sonuc.json` içindeki `surum` ve deney kimliği 0.6.0 ile korunur. Bu sayede önceki sahne ve film aynı kayda bağlı kalır.
 

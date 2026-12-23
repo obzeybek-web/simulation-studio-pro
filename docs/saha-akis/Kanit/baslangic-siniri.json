@@ -1,0 +1,320 @@
+{
+ "aciklama": "Aynı test dosyası düzeltmeden önceki ve sonraki kodla koştu. Sayılar baslangic-siniri.md belgesinin kaynağıdır.",
+ "once": {
+  "kod": {
+   "scripts/akis.py": "48be566f6a640e98",
+   "scripts/akis_denetim.py": "ec937c13ee91dbea",
+   "scripts/akis_karar.py": "2bb6b6ae89780808",
+   "tests/test_akis_sinir.py": "c8341c29b9cf9d1d",
+   "tests/akis_vaka.py": "06c6c11bfc31ff93"
+  },
+  "test": {
+   "komut": "python -B -X utf8 -m unittest -v test_akis_sinir   (tests klasöründe)",
+   "cikis": 1,
+   "kosan": 23,
+   "sure_sn": 0.23,
+   "sonuc": "FAILED (failures=22, errors=2)",
+   "kalan_test": 21,
+   "kalan": {
+    "IlkDakika.test_deney_ve_tarama_uretilir": [
+     "horizon.Hata: Senaryo olay izi denetiminden geçmedi."
+    ],
+    "IlkDakika.test_komut_kaydeder_ve_dogrular": [
+     "horizon.Hata: Senaryo olay izi denetiminden geçmedi."
+    ],
+    "IlkDakika.test_cok_hazir_arac_birlikte_cikar_biri_kalir": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], {'G1': 'L1', 'G2': 'L2', 'G3': 'L3'}) != ([], {'G1': 'L1', 'G2': 'L2', 'G3': 'L3'})"
+    ],
+    "IlkDakika.test_hazir_arac_ilk_dakikada_cikar": [
+     "AssertionError: Lists differ: ['bos_yedek', 'dakika_sirasi'] != []"
+    ],
+    "IlkDakika.test_her_dakika_cikip_donen_arac": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], []) != ([], [])"
+    ],
+    "IlkDakika.test_ikame_yalniz_uygun_ve_hazir_aractan": [
+     "(hazir=('L1', 'L2')) AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], ('yedek', 'L2'), 45) != ([], ('yedek', 'L2'), 45)"
+    ],
+    "IlkDakika.test_iki_dakikalik_gun_ve_gunun_iki_ucu": [
+     "(bas=0) AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], [], ['dis', 0, 2, 2]) != ([], [], ['dis', 0, 2, 2])",
+     "(bas=360) AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], [], ['dis', 0, 362, 362]) != ([], [], ['dis', 0, 362, 362])",
+     "(bas=1438) AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], [], ['dis', 0, 1440, 1440]) != ([], [], ['dis', 0, 1440, 1440])"
+    ],
+    "IlkDakika.test_ilk_dakika_ve_bir_sonraki_hazirlikli_ve_hazirliksiz": [
+     "(ihtiyac=360, hazirlik=0) AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], [], 0, [['[41 chars]20]]) != ([], [], 0, [['cikis', 0, 360, 360], ['gore[13 chars]20]])"
+    ],
+    "IlkDakika.test_tek_arac_iki_es_gorevden_birini_alir": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], {'G1': None, 'G2': 'L1'}, ['G1']) != ([], {'G1': None, 'G2': 'L1'}, ['G1'])"
+    ],
+    "Tahrif.test_ayni_dakikada_birlikte_duranlar_ayni_yer_no_alamaz": [
+     "AssertionError: 'yer_no' not found in []"
+    ],
+    "Tahrif.test_dogru_iz_gecer": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], {'G1': 'L1', 'G2': 'L2'}) != ([], {'G1': 'L1', 'G2': 'L2'})"
+    ],
+    "Tahrif.test_gun_basinda_ayni_yer_no": [
+     "(lok='L2') AssertionError: 'yer_no' not found in ['bos_yedek', 'dakika_sirasi']",
+     "(lok='L3') AssertionError: 'yer_no' not found in ['bos_yedek', 'dakika_sirasi']"
+    ],
+    "Tahrif.test_sahte_kayitlar": [
+     "AssertionError: Lists differ: ['bos_yedek', 'dakika_sirasi'] != []"
+    ],
+    "TamTarama.test_ilk_dakikada_gorevli_sikisik_gunler": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], []) != ([], [])"
+    ],
+    "TamTarama.test_kucuk_gunlerin_tamami_bir_ve_iki_gorev": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], []) != ([], [])"
+    ],
+    "TamTarama.test_kucuk_gunlerin_tamami_uc_gorev": [
+     "AssertionError: Tuples differ: (['bos_yedek', 'dakika_sirasi'], []) != ([], [])"
+    ],
+    "TaramaMetni.test_artis": [
+     "AssertionError: 'L3 e[36 chars]nde de görev aksar: G1, G3. 60 dakikaya kadar [15 chars]ndi.' != 'L3 e[36 chars]nde daha çok görev aksar: G1, G3. 60 dakikaya [21 chars]ndi.'"
+    ],
+    "TaramaMetni.test_azalis_acik_yazilir": [
+     "AssertionError: 'L3 g[54 chars]yor, ama hangi görevin aksadığı değişiyor. 60 [30 chars]ndi.' != 'L3 g[54 chars]yor, şu gecikmelerde azalıyor: 20–60 dk (aksay[48 chars]ndi.'"
+    ],
+    "TaramaMetni.test_esitlik_ve_degisen_gorev": [
+     "AssertionError: 'L3 g[44 chars]yısı artmıyor, ama hangi görevin aksadığı deği[40 chars]ndi.' != 'L3 g[44 chars]yısı değişmiyor, ama hangi görevin aksadığı de[57 chars]ndi.'"
+    ],
+    "TaramaMetni.test_gercek_gunde_azalis_kayda_yazilir": [
+     "AssertionError: 'L2 geç kalınca önerilen düzende aksayan görev sayısı artmıyor, şu gecikmelerde azalıyor: 51–60 dk (aksayan görev yok). 60 dakikaya kadar her dakika denendi.' not found in ['L2 geç kalınca önerilen düzende aksayan görev sayısı artmıyor, ama han"
+    ],
+    "TaramaMetni.test_tekduze_olmayan": [
+     "AssertionError: 'L3 en az 30 dk geç gelirse önerilen düzende daha çok görev aksar: G1, G2.' not found in 'L3 en az 30 dk geç gelirse önerilen düzende de görev aksar: G1, G2. 60 dakikaya kadar her dakika denendi.'"
+    ]
+   }
+  },
+  "komut": {
+   "saha-akis": {
+    "cikis": 2,
+    "cikti": null,
+    "hata": "edi.\nTanı: SSP-KOMUT-DEGER · aşama komut · sınıf Hata · işlem ac793475 · konum lab.py:198 > akis_report.py:64 > akis_report.py:51 > akis_report.py:30 > akis_karar.py:340 > horizon.py:27\nAynı tanıyı dosyaya almak için komuta --tani-kaydi YENI_DOSYA.json ekleyin. Girdi, yol ve seçenek değeri yazılmaz."
+   },
+   "saha-akis-dogrula": {
+    "cikis": 2,
+    "cikti": null,
+    "hata": "dını doğrulayın.\nNeden: Çıktı klasörünü denetleyin.\nTanı: SSP-KOMUT-DEGER · aşama komut · sınıf Hata · işlem cd8e0a83 · konum lab.py:262 > lab.py:198 > akis_report.py:61 > horizon.py:27\nAynı tanıyı dosyaya almak için komuta --tani-kaydi YENI_DOSYA.json ekleyin. Girdi, yol ve seçenek değeri yazılmaz."
+   }
+  }
+ },
+ "sonra": {
+  "kod": {
+   "scripts/akis.py": "48be566f6a640e98",
+   "scripts/akis_denetim.py": "cae23b3ded07eb5f",
+   "scripts/akis_karar.py": "3c6cf095b2b185c5",
+   "tests/test_akis_sinir.py": "c8341c29b9cf9d1d",
+   "tests/akis_vaka.py": "06c6c11bfc31ff93"
+  },
+  "test": {
+   "komut": "python -B -X utf8 -m unittest -v test_akis_sinir   (tests klasöründe)",
+   "cikis": 0,
+   "kosan": 23,
+   "sure_sn": 8.452,
+   "sonuc": "OK",
+   "kalan_test": 0,
+   "kalan": {}
+  },
+  "komut": {
+   "saha-akis": {
+    "cikis": 0,
+    "cikti": {
+     "deney": "4fd06c5619730d9df0ecaee0d9a7a1146b639d5c7b283278f0447b49ee2e8280",
+     "girdi_sha256": "1e8b732fbb6be4cc0b6618cbde50bc52696f46beb8130b663e3cd64ebda2fa6e",
+     "veri": "sentetik",
+     "saha_onayi": false,
+     "yatirim_onayi": false,
+     "emniyet": "bekliyor",
+     "islem": "oluşturuldu",
+     "kip": {
+      "ad": "B",
+      "azami": 2400,
+      "ust_sinir": 178
+     },
+     "durum": "mudahalesiz",
+     "oneri": null,
+     "en_yalin": null,
+     "mevcut": {
+      "aksayan": [],
+      "yedekle": [],
+      "gecikme_dk": 0,
+      "sahada_dk": 45,
+      "darbogaz": []
+     },
+     "onerilen": null,
+     "gerekce": [
+      "Mevcut düzende 1 görevin 0 tanesi aksıyor: yok. Yedekle kurtulan: yok.",
+      "Denenen hiçbir düzen daha az aksama vermiyor. Müdahale önerilmiyor."
+     ],
+     "karari_degistiren": [],
+     "kilitlenen": [],
+     "gelecek_bilgisi": {
+      "mevcut": 2
+     },
+     "dosyalar": {
+      "saha-akis.html": "1b75e8bbb1d11ffa1a59da4b79a1dcca70b94ff49b1cf95ff4add00a4cd0565c",
+      "saha-akis.json": "7af528ec2233135316aea75286d30851cffd2d1f41f122097ffd8663e0a63a1d"
+     }
+    },
+    "hata": ""
+   },
+   "saha-akis-dogrula": {
+    "cikis": 0,
+    "cikti": {
+     "deney": "4fd06c5619730d9df0ecaee0d9a7a1146b639d5c7b283278f0447b49ee2e8280",
+     "girdi_sha256": "1e8b732fbb6be4cc0b6618cbde50bc52696f46beb8130b663e3cd64ebda2fa6e",
+     "veri": "sentetik",
+     "saha_onayi": false,
+     "yatirim_onayi": false,
+     "emniyet": "bekliyor",
+     "islem": "yeniden doğrulandı",
+     "kip": {
+      "ad": "B",
+      "azami": 2400,
+      "ust_sinir": 178
+     },
+     "durum": "mudahalesiz",
+     "oneri": null,
+     "en_yalin": null,
+     "mevcut": {
+      "aksayan": [],
+      "yedekle": [],
+      "gecikme_dk": 0,
+      "sahada_dk": 45,
+      "darbogaz": []
+     },
+     "onerilen": null,
+     "gerekce": [
+      "Mevcut düzende 1 görevin 0 tanesi aksıyor: yok. Yedekle kurtulan: yok.",
+      "Denenen hiçbir düzen daha az aksama vermiyor. Müdahale önerilmiyor."
+     ],
+     "karari_degistiren": [],
+     "kilitlenen": [],
+     "gelecek_bilgisi": {
+      "mevcut": 2
+     },
+     "dosyalar": {
+      "saha-akis.html": "1b75e8bbb1d11ffa1a59da4b79a1dcca70b94ff49b1cf95ff4add00a4cd0565c",
+      "saha-akis.json": "7af528ec2233135316aea75286d30851cffd2d1f41f122097ffd8663e0a63a1d"
+     }
+    },
+    "hata": ""
+   }
+  }
+ },
+ "tarama": {
+  "gunler": {
+   "1 görev, 06:00": {
+    "gun": 90,
+    "gorev": 90,
+    "ilk_dakikada_cikan_arac": 30,
+    "son_dakikada_kalkis": 20,
+    "yedek": 27,
+    "onceki_denetimin_reddettigi": 30,
+    "motor_kaydi_degisen_gun": 0
+   },
+   "2 görev, 06:00": {
+    "gun": 989,
+    "gorev": 1978,
+    "aksayan": 67,
+    "yedek": 590,
+    "ilk_dakikada_cikan_arac": 649,
+    "ayni_dakikada_girip_cikan": 100,
+    "son_dakikada_kalkis": 446,
+    "onceki_denetimin_reddettigi": 559,
+    "motor_kaydi_degisen_gun": 0
+   },
+   "3 görev, 06:00": {
+    "gun": 2478,
+    "gorev": 7434,
+    "aksayan": 1054,
+    "yedek": 1808,
+    "ilk_dakikada_cikan_arac": 2340,
+    "ayni_dakikada_girip_cikan": 1144,
+    "son_dakikada_kalkis": 1588,
+    "onceki_denetimin_reddettigi": 1824,
+    "motor_kaydi_degisen_gun": 0
+   },
+   "2 görev, 4 dk": {
+    "gun": 3180,
+    "gorev": 6360,
+    "aksayan": 204,
+    "yedek": 1924,
+    "ilk_dakikada_cikan_arac": 1576,
+    "ayni_dakikada_girip_cikan": 280,
+    "son_dakikada_kalkis": 854,
+    "onceki_denetimin_reddettigi": 1416,
+    "motor_kaydi_degisen_gun": 0
+   },
+   "2 görev, 00:00": {
+    "gun": 989,
+    "gorev": 1978,
+    "aksayan": 67,
+    "yedek": 590,
+    "ilk_dakikada_cikan_arac": 649,
+    "ayni_dakikada_girip_cikan": 100,
+    "son_dakikada_kalkis": 446,
+    "onceki_denetimin_reddettigi": 559,
+    "motor_kaydi_degisen_gun": 0
+   },
+   "2 görev, 24:00 bitiş": {
+    "gun": 989,
+    "gorev": 1978,
+    "aksayan": 67,
+    "yedek": 590,
+    "ilk_dakikada_cikan_arac": 649,
+    "ayni_dakikada_girip_cikan": 100,
+    "son_dakikada_kalkis": 446,
+    "onceki_denetimin_reddettigi": 559,
+    "motor_kaydi_degisen_gun": 0
+   },
+   "ilk dakika, sıkışık": {
+    "gun": 6000,
+    "gorev": 40771,
+    "aksayan": 15950,
+    "yedek": 12814,
+    "ilk_dakikada_cikan_arac": 3903,
+    "ayni_dakikada_girip_cikan": 2189,
+    "son_dakikada_kalkis": 1652,
+    "zincirli_dakika": 1915,
+    "onceki_denetimin_reddettigi": 3509,
+    "motor_kaydi_degisen_gun": 0
+   }
+  },
+  "hata": [],
+  "tahrif": {
+   "bir dakika kayan yer değişimi: denenen": {
+    "simdi": 98114,
+    "once": 98114
+   },
+   "bir dakika kayan yer değişimi: kabul edilen": {
+    "simdi": 0,
+    "once": 0
+   },
+   "birlikte duranlara aynı numara, sıfır dakikalık duruş: denenen": {
+    "simdi": 614,
+    "once": 614
+   },
+   "birlikte duranlara aynı numara, sıfır dakikalık duruş: kabul edilen": {
+    "simdi": 0,
+    "once": 59
+   },
+   "birlikte duranlara aynı numara: denenen": {
+    "simdi": 7588,
+    "once": 7588
+   },
+   "birlikte duranlara aynı numara: kabul edilen": {
+    "simdi": 0,
+    "once": 32
+   },
+   "ilk karşılanan görev açık bırakıldı: denenen": {
+    "simdi": 1783,
+    "once": 1783
+   },
+   "ilk karşılanan görev açık bırakıldı: kabul edilen": {
+    "simdi": 0,
+    "once": 0
+   }
+  },
+  "kabul_edilen_bozuk_iz": []
+ }
+}

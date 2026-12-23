@@ -67,7 +67,7 @@ class RamsKaydi(unittest.TestCase):
             self.assertEqual(lab.main(dogrula)["deney"], r["deney"])
 
     def test_kayit_kimligi_ve_surum(self):
-        self.assertEqual({rams_report.PAKET, rota_report.PAKET, lab.VERSION}, {"0.6.6"})
+        self.assertEqual({rams_report.PAKET, rota_report.PAKET, lab.VERSION}, {"0.6.8"})
         kayit = json.loads(self.dosya["rams.json"])
         self.assertEqual(kayit, json.loads(json.dumps(self.out)))
         imza = kayit.pop("deney")

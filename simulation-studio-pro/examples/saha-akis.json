@@ -1,0 +1,83 @@
+{
+ "sema": "saha-akis-1",
+ "kaynak": "sentetik",
+ "birim": "dk",
+ "ufuk": ["05:00", "19:00"],
+ "ozellikler": {"yolcu": "Yolcu treni", "yuk": "Ağır yük"},
+ "islemler": {"bakim": "Rutin bakım", "onarim": "Onarım", "ayar": "Yeniden iş ve ayar"},
+ "saha": {
+  "giris": {"ad": "Giriş hatları", "aci": 180, "yer": 2},
+  "cikis": {"ad": "Hazır hatları", "aci": 0, "yer": 5},
+  "ekip_gecis": 5,
+  "azami_test": 2,
+  "test_sure": 25,
+  "serbest_sure": 10
+ },
+ "ambar": {
+  "gorevliler": [{"id": "A1", "ad": "Ambar görevlisi", "acik": [["06:00", "14:00"]]}],
+  "toplama": 20,
+  "teslim": 5,
+  "kabul": 15,
+  "istek": "hatta"
+ },
+ "kopruler": [
+  {"id": "K1", "ad": "Döner köprü", "aci": 180, "derece_dk": 45, "gecis": 2, "acik": [["05:00", "19:00"]]}
+ ],
+ "manevra_ekipleri": [
+  {"id": "M1", "ad": "Manevra ekibi", "acik": [["05:00", "13:00"], ["13:30", "19:00"]]}
+ ],
+ "manevra_araclari": [
+  {"id": "V1", "ad": "Manevra aracı", "aci": 225, "baglama": 2, "acik": [["05:00", "19:00"]]}
+ ],
+ "hatlar": [
+  {"id": "H1", "ad": "Bakım hattı", "aci": 45, "islem": ["bakim"], "acik": [["05:00", "19:00"]]},
+  {"id": "H2", "ad": "Onarım hattı", "aci": 90, "islem": ["onarim", "ayar"], "acik": [["05:00", "19:00"]]},
+  {"id": "H3", "ad": "Test hattı", "aci": 315, "islem": ["test"], "acik": [["05:00", "19:00"]]}
+ ],
+ "ekipler": [
+  {"id": "E1", "ad": "Bakım ekibi", "yetki": ["bakim"], "acik": [["05:00", "13:00"]]},
+  {"id": "E2", "ad": "Onarım ekibi", "yetki": ["onarim", "ayar"], "acik": [["05:00", "19:00"]]},
+  {"id": "T1", "ad": "Test ekibi", "yetki": ["test"], "acik": [["05:00", "19:00"]]},
+  {"id": "S1", "ad": "Serbest bırakma yetkilisi", "yetki": ["serbest"], "acik": [["08:00", "16:00"]]}
+ ],
+ "parcalar": [
+  {"id": "P1", "ad": "Fren kontrol valfi", "stok": 1, "ikmal": [["10:30", 2]]},
+  {"id": "P2", "ad": "Cer motoru kömürü", "stok": 4, "ikmal": []}
+ ],
+ "lokomotifler": [
+  {"id": "L1", "ad": "Lokomotif 1", "ozellik": ["yolcu"], "gelis": "05:00", "isler": [["bakim", 60]], "test": ["gecti"], "yeniden": ["ayar", 25]},
+  {"id": "L2", "ad": "Lokomotif 2", "ozellik": ["yuk", "yolcu"], "gelis": "05:20", "isler": [["onarim", 60, "P1", 1]], "test": ["gecti"], "yeniden": ["ayar", 25]},
+  {"id": "L3", "ad": "Lokomotif 3", "ozellik": ["yuk"], "gelis": "05:40", "isler": [["onarim", 50, "P1", 1]], "test": ["gecti"], "yeniden": ["ayar", 25]},
+  {"id": "L4", "ad": "Lokomotif 4", "ozellik": ["yolcu"], "gelis": "06:30", "isler": [["bakim", 50, "P2", 1]], "test": ["gecti"], "yeniden": ["ayar", 25]},
+  {"id": "L5", "ad": "Lokomotif 5", "ozellik": ["yolcu"], "gelis": "hazir", "isler": [], "test": [], "yeniden": null}
+ ],
+ "gorevler": [
+  {"id": "G1", "ad": "Sabah yolcu", "kalkis": "08:15", "donus": "12:00", "hazirlik": 15, "gerek": ["yolcu"], "plan": "L1"},
+  {"id": "G2", "ad": "Kuşluk yük", "kalkis": "09:45", "donus": "14:30", "hazirlik": 15, "gerek": ["yuk"], "plan": "L2"},
+  {"id": "G3", "ad": "Öğle yük", "kalkis": "11:30", "donus": "16:00", "hazirlik": 15, "gerek": ["yuk"], "plan": "L3"},
+  {"id": "G4", "ad": "Öğle yolcu", "kalkis": "11:30", "donus": "15:00", "hazirlik": 15, "gerek": ["yolcu"], "plan": "L4"}
+ ],
+ "kosullar": [
+  {"id": "temel", "ad": "Temel koşul", "degisim": []},
+  {"id": "test", "ad": "L2 ilk testte kalır", "degisim": [{"tur": "test", "lokomotif": "L2", "sonuclar": ["kaldi", "gecti"]}]},
+  {"id": "kopru", "ad": "Köprü 06:20–07:20 kapalı", "degisim": [{"tur": "kapat", "kaynak": "K1", "bas": "06:20", "son": "07:20"}]},
+  {"id": "ambar", "ad": "Ambar görevlisi 09:00'a kadar yok", "degisim": [{"tur": "kapat", "kaynak": "A1", "bas": "05:00", "son": "09:00"}]},
+  {"id": "ikmal", "ad": "İkmal gelmez", "degisim": [{"tur": "ikmal", "parca": "P1", "ikmal": []}]},
+  {"id": "onarim", "ad": "L2 onarımı 60 yerine 100 dk", "degisim": [{"tur": "sure", "lokomotif": "L2", "no": 1, "sure": 100}]},
+  {"id": "ortak", "ad": "Ortak kayıp: yavaş köprü ve 08:00'e kadar ambar yok", "degisim": [{"tur": "hiz", "kopru": "K1", "derece_dk": 15}, {"tur": "kapat", "kaynak": "A1", "bas": "05:00", "son": "08:00"}]}
+ ],
+ "duzenler": [
+  {"id": "mevcut", "ad": "Mevcut düzen", "degisim": []},
+  {"id": "stok", "ad": "Yalnız stok: P1 +1", "degisim": [{"tur": "stok", "parca": "P1", "fark": 1}]},
+  {"id": "serbest", "ad": "Serbest bırakma 06:00'da başlar", "degisim": [{"tur": "pencere", "kaynak": "S1", "acik": [["06:00", "14:00"]]}]},
+  {"id": "manevra", "ad": "İkinci manevra ekibi ve aracı", "degisim": [{"tur": "ekle", "tablo": "manevra_ekipleri", "kayit": {"id": "M2", "ad": "İkinci manevra ekibi", "acik": [["05:00", "13:00"]]}}, {"tur": "ekle", "tablo": "manevra_araclari", "kayit": {"id": "V2", "ad": "İkinci manevra aracı", "aci": 135, "baglama": 2, "acik": [["05:00", "19:00"]]}}]},
+  {"id": "istek", "ad": "Önce parça, sonra hatta alma", "degisim": [{"tur": "istek", "deger": "once_parca"}]},
+  {"id": "ambar", "ad": "Ambar 05:00'te açılır", "degisim": [{"tur": "pencere", "kaynak": "A1", "acik": [["05:00", "13:00"]]}]},
+  {"id": "stok_serbest", "ad": "Stok +1 ve erken serbest bırakma", "degisim": [{"tur": "stok", "parca": "P1", "fark": 1}, {"tur": "pencere", "kaynak": "S1", "acik": [["06:00", "14:00"]]}]},
+  {"id": "stok_manevra", "ad": "Stok +1 ve ikinci manevra", "degisim": [{"tur": "stok", "parca": "P1", "fark": 1}, {"tur": "ekle", "tablo": "manevra_ekipleri", "kayit": {"id": "M2", "ad": "İkinci manevra ekibi", "acik": [["05:00", "13:00"]]}}, {"tur": "ekle", "tablo": "manevra_araclari", "kayit": {"id": "V2", "ad": "İkinci manevra aracı", "aci": 135, "baglama": 2, "acik": [["05:00", "19:00"]]}}]},
+  {"id": "stok_serbest_ayar", "ad": "Stok +1, erken serbest, test hattında ayar", "degisim": [{"tur": "stok", "parca": "P1", "fark": 1}, {"tur": "pencere", "kaynak": "S1", "acik": [["06:00", "14:00"]]}, {"tur": "hat_islem", "hat": "H3", "islem": "ayar"}]},
+  {"id": "stok_serbest_ambar", "ad": "Stok +1, erken serbest, erken ambar", "degisim": [{"tur": "stok", "parca": "P1", "fark": 1}, {"tur": "pencere", "kaynak": "S1", "acik": [["06:00", "14:00"]]}, {"tur": "pencere", "kaynak": "A1", "acik": [["05:00", "13:00"]]}]},
+  {"id": "dortlu", "ad": "Stok +1, erken serbest, erken ambar, test hattında ayar", "degisim": [{"tur": "stok", "parca": "P1", "fark": 1}, {"tur": "pencere", "kaynak": "S1", "acik": [["06:00", "14:00"]]}, {"tur": "pencere", "kaynak": "A1", "acik": [["05:00", "13:00"]]}, {"tur": "hat_islem", "hat": "H3", "islem": "ayar"}]}
+ ],
+ "tarama": {"lokomotif": "L3", "ust": 240}
+}

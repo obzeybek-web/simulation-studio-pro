@@ -6,7 +6,7 @@ import sys
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.6"
+VERSION = "0.6.8"
 
 
 def read(path):
@@ -192,7 +192,13 @@ def main(args):
     if len(args)>=2 and args[0]=="panel":
         return build(Path(args[1]),args[2:])
     if not args:
-        return {"surum":VERSION,"komutlar":["yatirim yatirim1","yatirim-dogrula yatirim1","yatirim-butce","yatirim-belge KAYIT belge1","rams rams1","rams-dogrula rams1","rota rota1","rota-dogrula rota1","kaynak kesinti1","kaynak-dogrula kesinti1","saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+        return {"surum":VERSION,"komutlar":["saha-akis akis1","saha-akis-dogrula akis1","erken-uyari uyari1","erken-uyari-dogrula uyari1","yatirim yatirim1","yatirim-dogrula yatirim1","yatirim-butce","yatirim-belge KAYIT belge1","rams rams1","rams-dogrula rams1","rota rota1","rota-dogrula rota1","kaynak kesinti1","kaynak-dogrula kesinti1","saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+    if args[0] in ("saha-akis", "saha-akis-dogrula"):
+        from akis_report import run
+        return run(args[1:], verify=args[0]=="saha-akis-dogrula")
+    if args[0] in ("erken-uyari", "erken-uyari-dogrula"):
+        from erken_report import run
+        return run(args[1:], verify=args[0]=="erken-uyari-dogrula")
     # Klasör adı verilirse filo yatırım deneyi açılır. Seçenekle veya tek başına gelen yatirim eski ufuk hesabıdır.
     if args[0]=="yatirim-dogrula" or args[0]=="yatirim" and len(args)>1 and not args[1].startswith("--"):
         from yatirim_report import run

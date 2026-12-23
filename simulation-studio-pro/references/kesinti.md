@@ -1,6 +1,6 @@
 # Bir kaynak geçici olarak kapanırsa
 
-0.6.2-dev ile eklenen, 0.6.6 paketinde değişmeyen yerel ve sentetik P3 deneyi. Her işin farklı rotadan geçtiği gün için [rota deneyini](rota.md) kullanın. Python 3.12 ile bu paketin skill dizininde çalıştırın.
+0.6.2-dev ile eklenen, 0.6.8 paketinde değişmeyen yerel ve sentetik P3 deneyi. Her işin farklı rotadan geçtiği gün için [rota deneyini](rota.md) kullanın. Python 3.12 ile bu paketin skill dizininde çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py kontrol

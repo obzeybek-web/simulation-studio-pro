@@ -20,7 +20,7 @@ from site_plan import digest
 from yatirim import SURUM
 
 ROOT = Path(__file__).resolve().parents[1]
-PAKET = "0.6.6"
+PAKET = "0.6.8"
 KOD = ("assets/filo.js", "assets/three.min.js", "assets/yatirim.html", "scripts/aralik.py", "scripts/filo.py", "scripts/gecmis.py", "scripts/horizon.py",
        "scripts/kip.py", "scripts/rams.py", "scripts/rota.py", "scripts/site_plan.py", "scripts/yatirim.py", "scripts/yatirim_report.py")
 

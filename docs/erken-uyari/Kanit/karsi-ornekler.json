@@ -1,0 +1,686 @@
+{
+ "aciklama": "Aynı 16 geçerli kesit, düzeltmeden önceki ve sonraki kodla gerçek komuttan geçti. Çıkış 2, komutun sonuç vermeden durduğunu gösterir. Kesitleri tests/erken_vaka.py kurar.",
+ "kod_once": {
+  "erken.py": "16092aaa16e38416",
+  "erken_report.py": "6ded4c20cf1013a9"
+ },
+ "kod_sonra": {
+  "erken.py": "52593b22da61819a",
+  "erken_report.py": "ed19a23a07fa297e"
+ },
+ "ornekler": {
+  "kural_desteksiz_belirsiz": {
+   "once": {
+    "cikis": 0,
+    "durum": "belirsiz",
+    "oneri": "Modelin basit kuraldan iyi olduğu kesin değil, basit kuralla kalın",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 329,
+    "rastgeleye_gore": {
+     "model": [
+      8.618421,
+      18.947368
+     ],
+     "kural": [
+      -3.947368,
+      2.960526
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A03",
+     "A08",
+     "A13",
+     "A18",
+     "A23"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "belirsiz",
+    "oneri": "Öneri yok: hangi sıranın daha iyi olduğu kesin değil",
+    "kume_neden": "sira",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 329,
+    "rastgeleye_gore": {
+     "model": [
+      8.618421,
+      18.947368
+     ],
+     "kural": [
+      -3.947368,
+      2.960526
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "kismi",
+     "alinan": 1,
+     "disarida": 39
+    }
+   }
+  },
+  "kural_desteksiz_esit": {
+   "once": {
+    "cikis": 0,
+    "durum": "esit",
+    "oneri": "İki sıra arasında anlamlı fark yok, basit kuralla kalın",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 329,
+    "rastgeleye_gore": {
+     "model": [
+      8.618421,
+      18.947368
+     ],
+     "kural": [
+      -3.947368,
+      2.960526
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A03",
+     "A08",
+     "A13",
+     "A18",
+     "A23"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "esit",
+    "oneri": "Öneri yok: iki sıra arasında anlamlı fark yok, basit kural rastgele seçimi kesin geçmiyor",
+    "kume_neden": "sira",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 329,
+    "rastgeleye_gore": {
+     "model": [
+      8.618421,
+      18.947368
+     ],
+     "kural": [
+      -3.947368,
+      2.960526
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "kismi",
+     "alinan": 1,
+     "disarida": 39
+    }
+   }
+  },
+  "dis_yetersiz_gurultu": {
+   "once": {
+    "cikis": 0,
+    "durum": "yetersiz",
+    "oneri": "Sonuç belirsiz: dış dönemde yeterli arıza yok, basit kuralla kalın",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 15,
+    "rastgeleye_gore": {
+     "model": [
+      -13.919414,
+      -2.300366
+     ],
+     "kural": [
+      -9.714286,
+      10.428571
+     ]
+    },
+    "kalibrasyon": "sapma",
+    "onerilen": [
+     "A04",
+     "A01",
+     "A12",
+     "A15",
+     "A06"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "yetersiz",
+    "oneri": "Öneri yok: dış dönemde yeterli arıza yok",
+    "kume_neden": "sira",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 15,
+    "rastgeleye_gore": {
+     "model": [
+      -13.919414,
+      -2.300366
+     ],
+     "kural": [
+      -9.714286,
+      10.428571
+     ]
+    },
+    "kalibrasyon": "sapma",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "kismi",
+     "alinan": 15,
+     "disarida": 1
+    }
+   }
+  },
+  "esik_ustu_yok": {
+   "once": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Önümüzdeki hafta inceleme sırasını modelden almayı deneyin",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A30",
+     "A20",
+     "A02",
+     "A03",
+     "A29"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Öneri yok: bu hafta hiçbir araç risk eşiğini geçmiyor",
+    "kume_neden": "esik",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "kalibrasyon_sapma": {
+   "once": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Önümüzdeki hafta inceleme sırasını modelden almayı deneyin",
+    "vardiyaya_yazilan": 8,
+    "kapasite": 8,
+    "gorulebilir": 77,
+    "rastgeleye_gore": {
+     "model": [
+      3.109859,
+      8.031869
+     ],
+     "kural": [
+      0.952701,
+      4.474913
+     ]
+    },
+    "kalibrasyon": "sapma",
+    "onerilen": [
+     "A06",
+     "A04",
+     "A30",
+     "A20",
+     "A02",
+     "A03",
+     "A29",
+     "A24"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Öneri yok: modelin sırası önde, ama risk yüzdesi dış dönemde tutmadı",
+    "kume_neden": "yuzde",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 8,
+    "gorulebilir": 77,
+    "rastgeleye_gore": {
+     "model": [
+      3.109859,
+      8.031869
+     ],
+     "kural": [
+      0.952701,
+      4.474913
+     ]
+    },
+    "kalibrasyon": "sapma",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "karsilik_kesin_degil": {
+   "once": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Önümüzdeki hafta inceleme sırasını modelden almayı deneyin",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A06",
+     "A30",
+     "A20",
+     "A02",
+     "A03"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Öneri yok: sıra rastgeleden iyi, ama ayrılan yerin karşılığı kesin değil",
+    "kume_neden": "puan",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "kural_destekli": {
+   "once": {
+    "cikis": 0,
+    "durum": "esit",
+    "oneri": "İki sıra arasında anlamlı fark yok, basit kuralla kalın",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A06",
+     "A29",
+     "A20",
+     "A02",
+     "A13"
+    ]
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "esit",
+    "oneri": "Önümüzdeki hafta 5 araca inceleme ayırmayı deneyin",
+    "vardiyaya_yazilan": 5,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A06",
+     "A29",
+     "A20",
+     "A02",
+     "A13"
+    ],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "sayac_cumartesi": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-DEGER",
+    "neden": "Liste boyutu sınır dışında.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Önümüzdeki hafta A06 için inceleme ayırmayı deneyin",
+    "vardiyaya_yazilan": 1,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.947248,
+      21.413303
+     ],
+     "kural": [
+      6.206802,
+      14.656187
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A06"
+    ],
+    "arsiv_ozeti": {
+     "durum": "yok",
+     "alinan": 0,
+     "disarida": 40
+    }
+   }
+  },
+  "uzun_kimlik": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-DEGER",
+    "neden": "Birim kimliği geçersiz.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Önümüzdeki hafta LOKO-ELEKTRIK-06 için inceleme ayırmayı deneyin",
+    "vardiyaya_yazilan": 1,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "LOKO-ELEKTRIK-06"
+    ],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "hizmetsiz_ariza": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-DEGER",
+    "neden": "Her arızadan önce pozitif hizmet gerekir.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Önümüzdeki hafta A06 için inceleme ayırmayı deneyin",
+    "vardiyaya_yazilan": 1,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.493785,
+      21.573673
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [
+     "A06"
+    ],
+    "arsiv_ozeti": {
+     "durum": "kismi",
+     "alinan": 39,
+     "disarida": 1
+    }
+   }
+  },
+  "dis_az_pencere": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-SAYI",
+    "neden": "Hesapta tanımsız bir işlem oluştu.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "yetersiz",
+    "oneri": "Öneri yok: dış dönemde yeterli arıza yok",
+    "kume_neden": "sira",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 0,
+    "rastgeleye_gore": {
+     "model": [
+      0.0,
+      0.0
+     ],
+     "kural": [
+      0.0,
+      0.0
+     ]
+    },
+    "kalibrasyon": "belirsiz",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "dis_uygun_yok": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-DEGER",
+    "neden": "Dış dönemde sıralanabilen ve sonucu bilinen araç yok.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "yetersiz",
+    "oneri": "Öneri yok: dış dönemde sınanabilen araç yok",
+    "kume_neden": "veri",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 0,
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "ayar_bos": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-SAYI",
+    "neden": "Hesapta tanımsız bir işlem oluştu.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "yetersiz",
+    "oneri": "Öneri yok: ayar döneminde sıralanabilen araç yok",
+    "kume_neden": "veri",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "kontrol_ufku_uzun": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-DEGER",
+    "neden": "Dış dönemde olgunlaşmış en az sekiz hafta gerekli.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "belirsiz",
+    "oneri": "Öneri yok: hangi sıranın daha iyi olduğu kesin değil",
+    "kume_neden": "sira",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 21,
+    "rastgeleye_gore": {
+     "model": [
+      7.068546,
+      35.037494
+     ],
+     "kural": [
+      -2.860518,
+      17.08851
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  },
+  "filo_bitti": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-ALAN",
+    "neden": "Beklenen alan veya tür bulunamadı.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "model",
+    "oneri": "Öneri yok: önümüzdeki hafta sıralanabilen araç yok",
+    "kume_neden": "arac",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 5,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      11.949024,
+      21.417742
+     ],
+     "kural": [
+      6.206802,
+      14.659739
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "kismi",
+     "alinan": 39,
+     "disarida": 1
+    }
+   }
+  },
+  "bes_secenek": {
+   "once": {
+    "cikis": 2,
+    "tani": "SSP-KOMUT-DEGER",
+    "neden": "Liste boyutu sınır dışında.",
+    "onerilen": []
+   },
+   "sonra": {
+    "cikis": 0,
+    "durum": "belirsiz",
+    "oneri": "Öneri yok: hangi sıranın daha iyi olduğu kesin değil",
+    "kume_neden": "sira",
+    "vardiyaya_yazilan": 0,
+    "kapasite": 3,
+    "gorulebilir": 153,
+    "rastgeleye_gore": {
+     "model": [
+      14.76079,
+      29.385818
+     ],
+     "kural": [
+      10.600591,
+      25.070347
+     ]
+    },
+    "kalibrasyon": "tutarli",
+    "onerilen": [],
+    "arsiv_ozeti": {
+     "durum": "tam",
+     "alinan": 40,
+     "disarida": 0
+    }
+   }
+  }
+ }
+}

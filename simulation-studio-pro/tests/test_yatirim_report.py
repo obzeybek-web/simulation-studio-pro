@@ -93,7 +93,7 @@ class YatirimKaydi(unittest.TestCase):
         self.assertIn("Muhasebedeki amortisman süresi ayrıdır", self.dosya["yatirim.html"].decode("utf-8"))
 
     def test_kayit_kimligi_ve_surum(self):
-        self.assertEqual({yatirim_report.PAKET, rams_report.PAKET, rota_report.PAKET, lab.VERSION}, {"0.6.6"})
+        self.assertEqual({yatirim_report.PAKET, rams_report.PAKET, rota_report.PAKET, lab.VERSION}, {"0.6.8"})
         kayit = json.loads(self.dosya["yatirim.json"])
         self.assertEqual(kayit, json.loads(json.dumps(self.out)))
         imza = kayit.pop("deney")

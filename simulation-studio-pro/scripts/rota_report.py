@@ -10,7 +10,7 @@ from rota import SURUM, deney
 from site_plan import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAKET = "0.6.6"
+PAKET = "0.6.8"
 KOD = ("assets/rota.html", "scripts/rota.py", "scripts/rota_report.py")
 
 

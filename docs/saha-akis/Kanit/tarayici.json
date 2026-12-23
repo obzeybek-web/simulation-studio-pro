@@ -1,0 +1,290 @@
+{
+ "chrome": "159.0.8154.113",
+ "sha256": {
+  "Kanit/Ayni-Dakika/saha-akis.html": "27d5a0ad3a772764ab85c3af5660e0ffb5ecc17e96b96932748519fc8beeafa2",
+  "Ornek/saha-akis.html": "9d1b11946df73e30e9b63e23fcb4b57720e44a712271fa34651e5b46a00fd6fb",
+  "Karsi-Tek-Degisiklik/saha-akis.html": "fdc2a39e9d5d43f947692f6cab76414ddf92a708c8f244f0b3ecc86fe4c77bae"
+ },
+ "olcum": {
+  "en_uzun_acilis_ms": 2011,
+  "kare_p95_ms": 36.2,
+  "saat_secimi_p95_ms": 9.8,
+  "duzen_secimi_p95_ms": 45.5,
+  "yeni_yerlesim_en_uzun_ms": 963,
+  "cizici": "donanım",
+  "arac": 5,
+  "olay": 116,
+  "html_bayt": 2134597,
+  "es_zamanli_yuk": false
+ },
+ "gecen": 20,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "ad": "77 koşul ve düzen birleşiminde ilk, ilk fark, ara ve son anda iki 3B görünüm, tablo, görev ve olay kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "birlesim": 77,
+    "an": 308,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Adsız denetim yok, başlık düzeyi atlamıyor, 3B görünümün metin karşılığı var",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Aynı dakika kaydı: 07:39 ve 07:40 ekranı, satır sırası, ileri ve geri sarma kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "dakika": 12,
+    "satir": [
+     "G1 zamanında, planlanan L2.",
+     "L2 göreve çıktı: G1.",
+     "L1 yerleşti: Hazır.",
+     "G2 zamanında, planlanan L1."
+    ],
+    "once": {
+     "L1": [
+      [
+       "dis",
+       "Saha dışı Bekliyor. Hazır hatları dolu: L2"
+      ],
+      [
+       "dis",
+       "Saha dışı Bekliyor. Hazır hatları dolu: L2"
+      ]
+     ],
+     "L2": [
+      [
+       "cikis",
+       "Hazır Hazır"
+      ],
+      [
+       "cikis",
+       "Hazır Hazır"
+      ]
+     ]
+    },
+    "sonra": {
+     "L1": [
+      [
+       "cikis",
+       "Hazır G2 için ayrıldı, 07:50 çıkar"
+      ],
+      [
+       "cikis",
+       "Hazır G2 için ayrıldı, 07:50 çıkar"
+      ]
+     ],
+     "L2": [
+      [
+       "gorev",
+       "Görevde Görevde: G1"
+      ],
+      [
+       "gorev",
+       "Görevde Görevde: G1"
+      ]
+     ]
+    },
+    "fark": []
+   }
+  },
+  {
+   "ad": "Başlat ve duraklat tek saati yürütüyor, durunca saat sabit",
+   "gecti": true,
+   "gozlem": {
+    "ilk": 301.2,
+    "son": 331
+   }
+  },
+  {
+   "ad": "Dokuz genişlikte taşma, kesik veya çakışan yazı ve küçük dokunma hedefi yok",
+   "gecti": true,
+   "gozlem": {
+    "320": 0,
+    "360": 0,
+    "390": 0,
+    "600": 0,
+    "721": 0,
+    "900": 0,
+    "1041": 0,
+    "1366": 0,
+    "1920": 0
+   }
+  },
+  {
+   "ad": "Dönüş beklemesi hazır olana kadar beklemeden ayrı yazılıyor",
+   "gecti": true,
+   "gozlem": [
+    [
+     "Aksayan görev",
+     "0"
+    ],
+    [
+     "Yedekle karşılanan görev",
+     "0"
+    ],
+    [
+     "Plandaki araçların gecikmesi",
+     "0 dk"
+    ],
+    [
+     "Hazır olana kadar sahada",
+     "45 dk"
+    ],
+    [
+     "Bunun beklemesi",
+     "0 dk"
+    ],
+    [
+     "Görev dönüşü yer beklemesi",
+     "490 dk"
+    ],
+    [
+     "Gün sonunda bitmeyen araç",
+     "0"
+    ]
+   ]
+  },
+  {
+   "ad": "Girdideki HTML ve betik yalnız yazı olarak görünüyor",
+   "gecti": true,
+   "gozlem": {
+    "resim": 0,
+    "yazi": true,
+    "betik": 4
+   }
+  },
+  {
+   "ad": "Her görev ve lokomotifte neden paneli kayıtla aynı, nedenden saate iniliyor",
+   "gecti": true,
+   "gozlem": {
+    "fark": [],
+    "saat": "05:40"
+   }
+  },
+  {
+   "ad": "KPI, koşul tablosu, kaynak sınaması, stok defteri, açık iş, ilk fark ve çizelge kayıtla aynı",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Karsi-Tek-Degisiklik · gömülü kayıt JSON ile aynı, başlık, gerekçe, değişme koşulu ve İngilizce özet kayıttan",
+   "gecti": true,
+   "gozlem": [
+    "b8e4990e1f6e19b0",
+    "Denenen düzenler 1 aksayan görevi azaltmıyor, müdahale önerilmiyor"
+   ]
+  },
+  {
+   "ad": "Klavye: olay, ilk fark, kaydırıcı uçları, koşul tablosu ve kamera",
+   "gecti": true,
+   "gozlem": {
+    "saatler": [
+     300,
+     306,
+     313,
+     306
+    ],
+    "f": 331,
+    "son": [
+     1139,
+     "18:59"
+    ],
+    "sec": [
+     "test",
+     "stok",
+     "stok"
+    ]
+   }
+  },
+  {
+   "ad": "Manevranın hiçbir faz sınırında lokomotif veya araç 3B görünümde sıçramıyor",
+   "gecti": true,
+   "gozlem": {
+    "en_buyuk_kopma": 0,
+    "nerede": [
+     "V1",
+     431
+    ],
+    "sinir": 144,
+    "sahaya_yeni_gelen": 1,
+    "lokomotif_boyu": 11
+   }
+  },
+  {
+   "ad": "Metin kontrastı en az 4,5, açık tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 664,
+    "enaz": 5.88,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Metin kontrastı en az 4,5, koyu tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 664,
+    "enaz": 6.91,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Ornek · gömülü kayıt JSON ile aynı, başlık, gerekçe, değişme koşulu ve İngilizce özet kayıttan",
+   "gecti": true,
+   "gozlem": [
+    "66e3f37071bee26f",
+    "Önerilen düzende aksayan görev 1 yerine 0. Tek değişiklik yetmiyor."
+   ]
+  },
+  {
+   "ad": "Telefonda başlatınca iki 3B görünüm aynı anda ekranda, dokunarak nedene iniliyor",
+   "gecti": true,
+   "gozlem": {
+    "tuval": [
+     true,
+     true
+    ],
+    "tas": 0,
+    "saat": 312.9228,
+    "n": "G3"
+   }
+  },
+  {
+   "ad": "WebGL yokken açıklama ve aynı bilgiyi veren tablo çalışıyor",
+   "gecti": true,
+   "gozlem": {
+    "yok": [
+     true,
+     true
+    ],
+    "metin": "3B görünüm açılamadı. Tarayıcı WebGL desteklemiyor veya grafik bağlantısı koptu. Aynı bilgi aşağıdaki \"Şu anda kim nerede?\" tablosundadır.Yeniden dene",
+    "satir": 5,
+    "saat": "10:20",
+    "l3": "H2 Onarım hattı\nBekliyor. Serbest stok yok: P1 Fren kontrol valfi"
+   }
+  },
+  {
+   "ad": "Öneride her olay dakikası ileri ve geri sarınca 3B, tablo, görev, olay ve köprü kayıtla aynı",
+   "gecti": true,
+   "gozlem": {
+    "dakika": 93,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Dış istek 0",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Betik hatası, uyarı ve iletişim kutusu 0",
+   "gecti": true,
+   "gozlem": []
+  }
+ ]
+}

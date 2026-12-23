@@ -1,0 +1,298 @@
+{
+ "aciklama": "Her tohumda ayrı bir sentetik kesit üretildi ve bütün deney koştu. Ayar tohumları sentetik dünyanın sıklıklarını ayarlarken bakılan kesitlerdir. Yeni tohumlar öneri kuralı son hâlini aldıktan sonra ilk kez üretildi. Kuralın önceki hâliyle bakılmış kesitler burada yoktur. Teslim örneğinin tohumu hiçbirinde yoktur.",
+ "sinyalsiz_yeni_tohumlar": {
+  "tohumlar": "2001-2200",
+  "kesit": 200,
+  "durum": {
+   "sinyalsiz": 199,
+   "belirsiz": 1
+  },
+  "kapasiteler": [
+   [
+    [
+     "sinyalsiz",
+     "sinyalsiz",
+     "sinyalsiz",
+     null
+    ],
+    199
+   ],
+   [
+    [
+     "belirsiz",
+     "belirsiz",
+     "sinyalsiz",
+     null
+    ],
+    1
+   ]
+  ],
+  "oneri_cikan": 0,
+  "oneri_yok_nedeni": {
+   "sira": 200
+  },
+  "herhangi_kapasitede_oneri": 0,
+  "oneri_yontemi": {},
+  "onerilen_arac_ortalama": 0.0,
+  "kural": {
+   "ariza": 75,
+   "bildirim": 48,
+   "bakim": 38,
+   "gozlem": 39
+  },
+  "ortalama": {
+   "olay": 170.6,
+   "egitim": 156.41,
+   "model": 22.305,
+   "basit": 21.805,
+   "fark": 0.132,
+   "ayrim": 0.5,
+   "oran": 1.003,
+   "sn": 5.204
+  },
+  "kalibrasyon": {
+   "tutarli": 165,
+   "sapma": 35
+  },
+  "kontrol_ufku": {
+   "sinyalsiz": 200
+  },
+  "kapsama": {
+   "kesit": 200,
+   "fark": {
+    "ayri_ayri": 0.995,
+    "birlikte": 0.99
+   },
+   "model": {
+    "ayri_ayri": 0.9917,
+    "birlikte": 0.985
+   },
+   "kural": {
+    "ayri_ayri": 0.9817,
+    "birlikte": 0.955
+   }
+  },
+  "herhangi_kapasitede_ustunluk": {
+   "model": 0,
+   "kural": 0
+  }
+ },
+ "sinyalli_yeni_tohumlar": {
+  "tohumlar": "2001-2060",
+  "kesit": 60,
+  "durum": {
+   "model": 48,
+   "belirsiz": 12
+  },
+  "kapasiteler": [
+   [
+    [
+     "belirsiz",
+     "model",
+     "model",
+     null
+    ],
+    36
+   ],
+   [
+    [
+     "model",
+     "model",
+     "model",
+     null
+    ],
+    10
+   ],
+   [
+    [
+     "belirsiz",
+     "belirsiz",
+     "model",
+     null
+    ],
+    10
+   ],
+   [
+    [
+     "belirsiz",
+     "belirsiz",
+     "belirsiz",
+     null
+    ],
+    2
+   ],
+   [
+    [
+     "model",
+     "model",
+     "belirsiz",
+     null
+    ],
+    1
+   ],
+   [
+    [
+     "belirsiz",
+     "model",
+     "belirsiz",
+     null
+    ],
+    1
+   ]
+  ],
+  "oneri_cikan": 43,
+  "oneri_yok_nedeni": {
+   "yuzde": 4,
+   "sira": 12,
+   "esik": 1
+  },
+  "herhangi_kapasitede_oneri": 52,
+  "oneri_yontemi": {
+   "model": 43
+  },
+  "onerilen_arac_ortalama": 2.86,
+  "kural": {
+   "gozlem": 42,
+   "bildirim": 18
+  },
+  "ortalama": {
+   "olay": 143.367,
+   "egitim": 130.467,
+   "model": 83.75,
+   "basit": 59.333,
+   "fark": 6.425,
+   "ayrim": 0.823,
+   "oran": 1.011,
+   "sn": 5.925
+  },
+  "kalibrasyon": {
+   "tutarli": 55,
+   "sapma": 5
+  },
+  "kontrol_ufku": {
+   "model": 52,
+   "belirsiz": 8
+  }
+ },
+ "seyrek_yeni_tohumlar": {
+  "tohumlar": "2001-2040",
+  "kesit": 40,
+  "durum": {
+   "yetersiz": 40
+  },
+  "kapasiteler": [
+   [
+    [],
+    40
+   ]
+  ],
+  "oneri_cikan": 0,
+  "oneri_yok_nedeni": {
+   "veri": 40
+  },
+  "herhangi_kapasitede_oneri": 0,
+  "oneri_yontemi": {},
+  "onerilen_arac_ortalama": 0.0,
+  "kural": {
+   "gozlem": 16,
+   "ariza": 10,
+   "bildirim": 13,
+   "bakim": 1
+  },
+  "ortalama": {
+   "olay": 10.95,
+   "egitim": 9.925,
+   "model": 0.0,
+   "basit": 0.0,
+   "fark": 0.0,
+   "ayrim": 0.0,
+   "oran": 0.0,
+   "sn": 0.968
+  },
+  "kalibrasyon": {
+   "None": 40
+  },
+  "kontrol_ufku": {
+   "None": 40
+  }
+ },
+ "sinyalli_ayar_tohumlari": {
+  "tohumlar": "1-40",
+  "kesit": 40,
+  "durum": {
+   "model": 38,
+   "belirsiz": 2
+  },
+  "kapasiteler": [
+   [
+    [
+     "belirsiz",
+     "model",
+     "model",
+     null
+    ],
+    25
+   ],
+   [
+    [
+     "model",
+     "model",
+     "model",
+     null
+    ],
+    12
+   ],
+   [
+    [
+     "belirsiz",
+     "belirsiz",
+     "model",
+     null
+    ],
+    2
+   ],
+   [
+    [
+     "model",
+     "model",
+     "belirsiz",
+     null
+    ],
+    1
+   ]
+  ],
+  "oneri_cikan": 33,
+  "oneri_yok_nedeni": {
+   "yuzde": 3,
+   "esik": 2,
+   "sira": 2
+  },
+  "herhangi_kapasitede_oneri": 34,
+  "oneri_yontemi": {
+   "model": 33
+  },
+  "onerilen_arac_ortalama": 3.18,
+  "kural": {
+   "bildirim": 19,
+   "gozlem": 21
+  },
+  "ortalama": {
+   "olay": 146.525,
+   "egitim": 135.15,
+   "model": 86.125,
+   "basit": 59.275,
+   "fark": 7.066,
+   "ayrim": 0.819,
+   "oran": 1.001,
+   "sn": 5.29
+  },
+  "kalibrasyon": {
+   "tutarli": 36,
+   "sapma": 4
+  },
+  "kontrol_ufku": {
+   "model": 37,
+   "belirsiz": 3
+  }
+ }
+}

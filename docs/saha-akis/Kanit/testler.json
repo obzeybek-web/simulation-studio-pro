@@ -1,0 +1,672 @@
+{
+ "python": "3.12.10",
+ "gecen": 44,
+ "kalan": 0,
+ "sha256": {
+  "Ornek/saha-akis.html": "9d1b11946df73e30e9b63e23fcb4b57720e44a712271fa34651e5b46a00fd6fb",
+  "Ornek/saha-akis.json": "137227b16be0fa7ea8954d0e28acbf3883bd61ae110bcdc7404366bc9ea0d5c3",
+  "Karsi-Tek-Degisiklik/saha-akis.html": "fdc2a39e9d5d43f947692f6cab76414ddf92a708c8f244f0b3ecc86fe4c77bae",
+  "Karsi-Tek-Degisiklik/saha-akis.json": "98dc60f0e77f1a54ae90dec87f06680448e237b2e58cc1c75595b4ff81bbfa4e",
+  "Kanit/Ayni-Dakika/saha-akis.html": "27d5a0ad3a772764ab85c3af5660e0ffb5ecc17e96b96932748519fc8beeafa2",
+  "Kanit/Ayni-Dakika/saha-akis.json": "8b8c64204f1fa27bbd13739bfb7c0e2a5512dfe37f9ef454e32bc6f1eee2809f",
+  "Erken-Uyari/Ornek/erken-uyari.html": "e32ed36f0ba4bf58ce990b1a7389b3f9caf92f46b103bdd4520f47c3b7d3f954",
+  "Erken-Uyari/Ornek/erken-uyari.json": "af9b4ac1a7d767cf44d5985d2cab9cd41a1c5371ce69da76c02422f71d418694",
+  "Erken-Uyari/Karsi-Sinyalsiz/erken-uyari.html": "28441b86f414006e1f71122177c7e1a474dffe7faabef289515a3d605e73bf65",
+  "Erken-Uyari/Karsi-Sinyalsiz/erken-uyari.json": "d7c7360bfcbb3d17fc638042cfa91359182da8d29e2789fd15f01af9f3a64e72",
+  "Erken-Uyari/Karsi-Seyrek/erken-uyari.html": "db8a5a60f06912268c9ccf64ac49c024e634491ee333d61271b84d5b1ae99983",
+  "Erken-Uyari/Karsi-Seyrek/erken-uyari.json": "d38a03d48edcfcb2460558771cc43ad8e846a619f40fd6b576310650fc4e6495",
+  "simulation-studio-pro.zip": "324bfc417b58fd3406b0bea9b636e3edf7a1c1c1f27bc08cfe8d54faafacc24b"
+ },
+ "sonuc": [
+  {
+   "ad": "yatirim deneyinin sonucu 0.6.6 ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "farkli_alan": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ]
+   }
+  },
+  {
+   "ad": "rams deneyinin sonucu 0.6.6 ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "farkli_alan": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ]
+   }
+  },
+  {
+   "ad": "erken-uyari deneyinin sonucu 0.6.7-dev ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "farkli_alan": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ]
+   }
+  },
+  {
+   "ad": "kaynak deneyinin sonucu 0.6.6 ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "farkli_alan": []
+   }
+  },
+  {
+   "ad": "rota deneyinin sonucu 0.6.6 ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "farkli_alan": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ]
+   }
+  },
+  {
+   "ad": "ZIP tek beceri dizini taşıyor, içerik klasörle aynı",
+   "gecti": true,
+   "gozlem": {
+    "dosya": 152,
+    "bayt": 1064172,
+    "sha256": "324bfc417b58fd3406b0bea9b636e3edf7a1c1c1f27bc08cfe8d54faafacc24b"
+   }
+  },
+  {
+   "ad": "ZIP kopyası temiz klasörde aynı kayıtları üretiyor",
+   "gecti": true,
+   "gozlem": {
+    "kontrol": 0,
+    "ornek": 0,
+    "dosya": 0,
+    "karsi": 0,
+    "dakika": 0,
+    "erken": 0
+   }
+  },
+  {
+   "ad": "Kullanım pakete dosya eklemiyor, girdi değişmiyor",
+   "gecti": true,
+   "gozlem": {
+    "dosya": 152
+   }
+  },
+  {
+   "ad": "Eski 12 komutun çıktısı 0.6.6 ile aynı",
+   "gecti": true,
+   "gozlem": {
+    "komut": [
+     "yatirim",
+     "katalog",
+     "optimizasyon",
+     "tahmin",
+     "alan",
+     "kuyruk",
+     "sor",
+     "yorumla",
+     "kiyas",
+     "butce",
+     "kesfet",
+     "yatirim-butce"
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "Yanlış, izinsiz veya eksik girdi: her biri çıkış 2, klasör açılmadı",
+   "gecti": true,
+   "gozlem": {
+    "saha_etiketi": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "izinsiz_dosya": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "izin_kisaltma": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "yanlis_birim": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "fazla_alan": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "testi_cikar": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "eksi_stok": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "yarim_json": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "olmayan_dosya": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "uzerine_yazma": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "baska_girdi": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ],
+    "baska_kayit": [
+     2,
+     "SSP-KOMUT-DEGER"
+    ]
+   }
+  },
+  {
+   "ad": "Hata çıktısında yol, girdi değeri, kullanıcı adı ve iz dökümü yok",
+   "gecti": true,
+   "gozlem": {
+    "deneme": 12,
+    "sizinti": []
+   }
+  },
+  {
+   "ad": "Tek sayısı veya onay alanı değiştirilmiş kayıt reddediliyor",
+   "gecti": true,
+   "gozlem": {
+    "sayi": [
+     true,
+     2
+    ],
+    "onay": [
+     true,
+     2
+    ]
+   }
+  },
+  {
+   "ad": "Ornek: bayt bayt yeniden üretildi, imza ve kod özetleri tutuyor",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "deney": "66e3f37071bee26f",
+    "durum": "kosullu",
+    "sure_sn": 15.5,
+    "hata": ""
+   }
+  },
+  {
+   "ad": "Ornek: saha, yatırım ve emniyet onayı verilmedi, gelecek bilgisi sızmadı",
+   "gecti": true,
+   "gozlem": {
+    "mevcut": {
+     "denenen": 9,
+     "sizan": []
+    },
+    "dortlu": {
+     "denenen": 9,
+     "sizan": []
+    }
+   }
+  },
+  {
+   "ad": "Karsi-Tek-Degisiklik: bayt bayt yeniden üretildi, imza ve kod özetleri tutuyor",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "deney": "b8e4990e1f6e19b0",
+    "durum": "mudahalesiz",
+    "sure_sn": 13.3,
+    "hata": ""
+   }
+  },
+  {
+   "ad": "Karsi-Tek-Degisiklik: saha, yatırım ve emniyet onayı verilmedi, gelecek bilgisi sızmadı",
+   "gecti": true,
+   "gozlem": {
+    "mevcut": {
+     "denenen": 9,
+     "sizan": []
+    }
+   }
+  },
+  {
+   "ad": "Kanit/Ayni-Dakika: bayt bayt yeniden üretildi, imza ve kod özetleri tutuyor",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "deney": "349bbb0ca10d2a04",
+    "durum": "mudahalesiz",
+    "sure_sn": 1.1,
+    "hata": ""
+   }
+  },
+  {
+   "ad": "Kanit/Ayni-Dakika: saha, yatırım ve emniyet onayı verilmedi, gelecek bilgisi sızmadı",
+   "gecti": true,
+   "gozlem": {
+    "mevcut": {
+     "denenen": 2,
+     "sizan": []
+    }
+   }
+  },
+  {
+   "ad": "Ornek: bütün senaryolar paket kodu olmadan yeniden hesaplandı, kaynak, konum, stok, test ve görev kaydı tutarlı",
+   "gecti": true,
+   "gozlem": {
+    "senaryo": 77,
+    "hareket": 875,
+    "is_": 875,
+    "stok": 898,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Ornek: öneri ham aksayan görev sayılarından yeniden kuruldu",
+   "gecti": true,
+   "gozlem": {
+    "puan": {
+     "mevcut": [
+      1,
+      2,
+      9,
+      0
+     ],
+     "stok": [
+      1,
+      2,
+      9,
+      1
+     ],
+     "serbest": [
+      1,
+      2,
+      9,
+      1
+     ],
+     "manevra": [
+      1,
+      2,
+      9,
+      2
+     ],
+     "istek": [
+      1,
+      2,
+      10,
+      1
+     ],
+     "ambar": [
+      1,
+      2,
+      9,
+      1
+     ],
+     "stok_serbest": [
+      0,
+      2,
+      7,
+      2
+     ],
+     "stok_manevra": [
+      1,
+      2,
+      9,
+      3
+     ],
+     "stok_serbest_ayar": [
+      0,
+      2,
+      6,
+      3
+     ],
+     "stok_serbest_ambar": [
+      0,
+      2,
+      6,
+      3
+     ],
+     "dortlu": [
+      0,
+      2,
+      5,
+      4
+     ]
+    },
+    "oneri": "dortlu"
+   }
+  },
+  {
+   "ad": "Karsi-Tek-Degisiklik: bütün senaryolar paket kodu olmadan yeniden hesaplandı, kaynak, konum, stok, test ve görev kaydı tutarlı",
+   "gecti": true,
+   "gozlem": {
+    "senaryo": 42,
+    "hareket": 470,
+    "is_": 466,
+    "stok": 483,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Karsi-Tek-Degisiklik: öneri ham aksayan görev sayılarından yeniden kuruldu",
+   "gecti": true,
+   "gozlem": {
+    "puan": {
+     "mevcut": [
+      1,
+      2,
+      9,
+      0
+     ],
+     "stok": [
+      1,
+      2,
+      9,
+      1
+     ],
+     "serbest": [
+      1,
+      2,
+      9,
+      1
+     ],
+     "manevra": [
+      1,
+      2,
+      9,
+      2
+     ],
+     "istek": [
+      1,
+      2,
+      10,
+      1
+     ],
+     "ambar": [
+      1,
+      2,
+      9,
+      1
+     ]
+    },
+    "oneri": null
+   }
+  },
+  {
+   "ad": "Kanit/Ayni-Dakika: bütün senaryolar paket kodu olmadan yeniden hesaplandı, kaynak, konum, stok, test ve görev kaydı tutarlı",
+   "gecti": true,
+   "gozlem": {
+    "senaryo": 1,
+    "hareket": 2,
+    "is_": 2,
+    "stok": 1,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Kanit/Ayni-Dakika: öneri ham aksayan görev sayılarından yeniden kuruldu",
+   "gecti": true,
+   "gozlem": {
+    "puan": {
+     "mevcut": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "oneri": null
+   }
+  },
+  {
+   "ad": "Erken uyarı Ornek: bayt bayt yeniden üretildi, sentetik ve onaysız",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "deney": "7f7d0853cdde9fd5",
+    "hata": ""
+   }
+  },
+  {
+   "ad": "Erken uyarı Karsi-Sinyalsiz: bayt bayt yeniden üretildi, sentetik ve onaysız",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "deney": "b1407a5f9d0e696d",
+    "hata": ""
+   }
+  },
+  {
+   "ad": "Erken uyarı Karsi-Seyrek: bayt bayt yeniden üretildi, sentetik ve onaysız",
+   "gecti": true,
+   "gozlem": {
+    "cikis": 0,
+    "deney": "74cf5f56c790797c",
+    "hata": ""
+   }
+  },
+  {
+   "ad": "Beceri 0.6.8-dev ile aynı: her dosyada yalnız sürüm kimliği farklı",
+   "gecti": true,
+   "gozlem": {
+    "dosya": 152,
+    "degisen": 18,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Kilit listesi pakette olan her dosyayı doğru özetle taşıyor, öteki alanları adayla aynı",
+   "gecti": true,
+   "gozlem": {
+    "kilitli": 151
+   }
+  },
+  {
+   "ad": "Altı örnek kaydın kararı ve bütün sayıları adaydakiyle aynı, yalnız paket kimliği farklı",
+   "gecti": true,
+   "gozlem": {
+    "66e3f37071bee26f": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ],
+    "b8e4990e1f6e19b0": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ],
+    "349bbb0ca10d2a04": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ],
+    "7f7d0853cdde9fd5": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ],
+    "b1407a5f9d0e696d": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ],
+    "74cf5f56c790797c": [
+     "deney",
+     "kod_sha256",
+     "paket"
+    ]
+   }
+  },
+  {
+   "ad": "0.6.8-dev, 0.6.7-dev, 0.6.6 ve öteki bütün ürün klasörleri başlangıçtaki baytlarda",
+   "gecti": true,
+   "gozlem": {
+    "klasor": 21,
+    "farkli": []
+   }
+  },
+  {
+   "ad": "Bu iş sırasında öteki sürüm klasörlerine yazılmadı",
+   "gecti": true,
+   "gozlem": {
+    "sonradan": []
+   }
+  },
+  {
+   "ad": "0.6.6 ve 0.6.7-dev becerilerinden dosya silinmedi",
+   "gecti": true,
+   "gozlem": {
+    "eklenen": [
+     "assets/akis-sahne.js",
+     "assets/akis.html",
+     "examples/saha-akis.json",
+     "references/saha-akis.md",
+     "scripts/akis.py",
+     "scripts/akis_denetim.py",
+     "scripts/akis_karar.py",
+     "scripts/akis_report.py",
+     "tests/akis_vaka.py",
+     "tests/test_akis.py",
+     "tests/test_akis_dakika.py",
+     "tests/test_akis_report.py",
+     "tests/test_akis_sinir.py"
+    ],
+    "degisen": [
+     "SKILL.md",
+     "references/erken-uyari.md",
+     "references/kesinti.md",
+     "references/lock.json",
+     "references/p3.csv",
+     "references/rams.md",
+     "references/rota.md",
+     "references/saha.md",
+     "references/yatirim.md",
+     "scripts/erken_report.py",
+     "scripts/lab.py",
+     "scripts/rams_report.py",
+     "scripts/rota_report.py",
+     "scripts/yatirim_report.py",
+     "tests/test_erken_report.py",
+     "tests/test_rams_report.py",
+     "tests/test_yatirim_report.py"
+    ]
+   }
+  },
+  {
+   "ad": "p3.csv: 53 anahtar, durum ve kabul koşulları aynı, eski kanıt metni korunup yalnız sonuna ekleme yapıldı",
+   "gecti": true,
+   "gozlem": {
+    "eklenen": [
+     "SSP-315",
+     "SSP-317",
+     "SSP-321",
+     "SSP-322",
+     "SSP-323",
+     "SSP-324",
+     "SSP-325",
+     "SSP-326",
+     "SSP-329",
+     "SSP-330"
+    ],
+    "durum": {
+     "Sentetik": 18,
+     "Kısmi": 31,
+     "Açık": 4
+    }
+   }
+  },
+  {
+   "ad": "0.6.6'dan beri yalnız SSP-211'in durumu değişti: Açık'tan Kısmi'ye",
+   "gecti": true,
+   "gozlem": {
+    "anahtar": 53
+   }
+  },
+  {
+   "ad": "Paket kilidi",
+   "gecti": true,
+   "gozlem": {
+    "surum": "0.6.8",
+    "eslesen": 151,
+    "gozlem": "Yerel kilit doğrulandı. Yayın imzası değildir."
+   }
+  },
+  {
+   "ad": "Kişisel yol, kimlik veya e-posta yok",
+   "gecti": true,
+   "gozlem": {
+    "taranan": 181,
+    "bulunan": []
+   }
+  },
+  {
+   "ad": "Sürüm notu incelemenin adını, sonucunu ve kapsam dışını yazıyor",
+   "gecti": true,
+   "gozlem": {
+    "satir": 1
+   }
+  },
+  {
+   "ad": "Araç adı veya dahili çalışma notu yok",
+   "gecti": true,
+   "gozlem": {
+    "bulunan": {},
+    "istisna": "0.6.7-dev'de bulunan satırlar ve sürüm notundaki inceleme satırı"
+   }
+  },
+  {
+   "ad": "HTML dosyalarında dış adres yok",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Teslim kökü yalın",
+   "gecti": true,
+   "gozlem": [
+    "BASLA.md",
+    "Erken-Uyari",
+    "Kanit",
+    "Karsi-Tek-Degisiklik",
+    "Ornek",
+    "SURUM.md",
+    "simulation-studio-pro",
+    "simulation-studio-pro.zip"
+   ]
+  },
+  {
+   "ad": "Belgelerdeki yerel bağlantılar açılıyor",
+   "gecti": true,
+   "gozlem": {
+    "kirik": []
+   }
+  },
+  {
+   "ad": "Belgelerdeki sayılar, kimlikler ve ZIP özeti kayıtlarla aynı",
+   "gecti": true,
+   "gozlem": {
+    "bakilan": 32,
+    "eksik": []
+   }
+  },
+  {
+   "ad": "BASLA.md'deki kalan P3 tablosu 53 anahtarın her birini bir kez taşıyor",
+   "gecti": true,
+   "gozlem": {
+    "satir": 53,
+    "eksik": [],
+    "fazla": []
+   }
+  }
+ ]
+}

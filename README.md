@@ -1,10 +1,30 @@
 # Simulation Studio Pro
 
-**0.6.6 · Filo büyürken yatırım takvimi** · Türkçe isteklerle görev, kuyruk ve yatırım senaryolarını yerel olarak karşılaştıran bir agent skill ve Python araç takımı.
+**0.6.8 · Ortak saatte saha akışı ve erken uyarı** · Türkçe isteklerle görev, kuyruk ve yatırım senaryolarını yerel olarak karşılaştıran bir agent skill ve Python araç takımı.
 
-[Yeni 3B karşılaştırmayı aç](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/Yetkili-Test-C/kayit/yatirim.html) · [Bütün yeni örnekler](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/) · [Skill paketini indir](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.6/simulation-studio-pro.zip) · [Başlangıç](./docs/yatirim/BASLA.md) · [Sürüm notları](./docs/yatirim/SURUM.md) · [Skill](./simulation-studio-pro/SKILL.md)
+[3B sahayı aç](https://obzeybek-web.github.io/simulation-studio-pro/saha-akis/) · [Erken uyarıyı aç](https://obzeybek-web.github.io/simulation-studio-pro/erken-uyari/) · [Skill paketini indir](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.8/simulation-studio-pro.zip) · [Başlangıç](./docs/saha-akis/BASLA.md) · [Sürüm notları](./docs/saha-akis/SURUM.md) · [Skill](./simulation-studio-pro/SKILL.md)
+
+## Öğle yük treni neden lokomotifsiz kalıyor?
+
+Döner köprü, manevra ekibi, ambar, kritik parça ve son test aynı günde birbirini bekletiyor. Sentetik örnekte dört görevden biri aksıyor. Lokomotif 13:41'de hazır oluyor, ihtiyaç 11:15'te. **Kritik parça stokunu bir artırmak tek başına yetmiyor**, çünkü sıra test hattına ve serbest bırakma yetkilisine kayıyor. Stok ile erken serbest bırakma birlikte yetiyor.
+
+| Temel koşul | Mevcut düzen | Öneri, dört değişiklik |
+|---|---|---|
+| Aksayan görev | 1 | 0 |
+| Plandaki araçların toplam gecikmesi | 167 dk | 0 dk |
+| Hazır olana kadar beklemenin toplamı | 662 dk | 265 dk |
+
+[3B sahada](https://obzeybek-web.github.io/simulation-studio-pro/saha-akis/) **İlk fark** düğmesine basın. İki düzenin 05:31'de ayrıldığı an yan yana görünür. **Başlat** ikisini aynı saatte yürütür. Görev adına basınca gecikmenin neden zinciri açılır. Öneri de her koşulda yetmez: test kalırsa, köprü bir saat kapanırsa veya ambar geç açılırsa en az bir görev aksar. [Tek değişiklik yeter mi?](https://obzeybek-web.github.io/simulation-studio-pro/saha-akis/Karsi-Tek-Degisiklik/saha-akis.html) sayfası bu yüzden öneri vermez.
+
+## Önümüzdeki hafta hangi araca inceleme ayırmalı?
+
+[Erken uyarı deneyi](https://obzeybek-web.github.io/simulation-studio-pro/erken-uyari/) sentetik filoda bir risk modelini basit sıra kuralıyla kıyaslar. Kilitli 76 haftada model 153 arızanın 83'ünü, basit kural 60'ını listeye aldı. Buna rağmen yalnız bir araca yer önerir ve kalan dört yeri boş bırakır. Kayıtlar arızayı haber vermiyorsa [öneri çıkmaz](https://obzeybek-web.github.io/simulation-studio-pro/erken-uyari/Karsi-Sinyalsiz/erken-uyari.html). Bu sonuç arızanın önlendiğini göstermez. [Ayrıntı](./docs/erken-uyari/BASLA.md).
+
+İnternetsiz kullanım için [3B sahayı](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.8/saha-akis.html) veya [erken uyarıyı](https://github.com/obzeybek-web/simulation-studio-pro/releases/download/v0.6.8/erken-uyari.html) tek HTML dosyası olarak indirin. Bütün veriler sentetiktir. Saha, emniyet ve yatırım onayı verilmez.
 
 ## Filo büyürken neyi, hangi yıl sipariş etmeli?
+
+Bu deney 0.6.6 ile geldi ve hesabı değişmedi. [Bütün yatırım örnekleri](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/), [başlangıç](./docs/yatirim/BASLA.md) ve [0.6.6 sürüm notları](./docs/yatirim/SURUM.md) yerinde duruyor.
 
 Sentetik filo beş yılda 10 lokomotiften 13 lokomotife çıkıyor. Model şu takvimi öne çıkarıyor: ekipler bugün yeniden dağıtılır, ikinci atölye yeri 2. yılda, ikinci torna 4. yılda sipariş edilir. **Karar açık.** Atölyeyi 3. yılda sipariş eden plan 1,6 milyon TL ucuz çıktı, ama %97 hizmet eşiğini sağladığı kesin değil.
 
@@ -50,7 +70,7 @@ python -B -X utf8 scripts/lab.py dene --ornek ay --cikti ocak1
 python -B -X utf8 scripts/lab.py dogrula --kayit ocak1
 ```
 
-İlk komut 129 dosyanın özetini kontrol eder. İkinci komut 90 dakikalık bir hedef, ekip ekleme isteği ve kapsamlı deney yasağı içeren bir taslak üretir. Son iki komut ayrı bir örnek çalıştırır ve sonucunu doğrular. Karşılaştırmayı `ocak1/rapor.html` dosyasından açın. Yeni bir koşu için boş bir çıktı yolu seçin.
+İlk komut 151 dosyanın özetini kontrol eder. İkinci komut 90 dakikalık bir hedef, ekip ekleme isteği ve kapsamlı deney yasağı içeren bir taslak üretir. Son iki komut ayrı bir örnek çalıştırır ve sonucunu doğrular. Karşılaştırmayı `ocak1/rapor.html` dosyasından açın. Yeni bir koşu için boş bir çıktı yolu seçin.
 
 ## Kararın hangi koşulda değiştiğini görün
 
@@ -65,20 +85,22 @@ Aşağıdaki önceki 0.5.1 sürümüne ait iki sentetik örnekte yalnızca reel 
 
 - Örnekler sentetiktir. Gerçek bir işletme kararı için girişleri ve modeli bağımsız olarak doğrulayın.
 - Türkçe yorumlama sınırlı kalıpları destekler. Süreleri ayraçsız tam dakika yazın. CSV ve `--kesim` için `1.000` reddedilir. `1 500 dakika` incelemeye ayrılır. `1 bin 500 dakika` artık hem önizlemede hem eski yönlendiricide incelemeye ayrılır. Süre ve hedef boş kalır. `1500 dakika` yazın. Saat on için `10:00` kullanın, `10.00` on dakika okunur.
-- İkinci fiziksel cihaz ve farklı tarayıcı motoru (T09b) ile beş yeni kullanıcı (T11b) bilerek açık bırakıldı. Yetkili saha ve gerçek maliyet doğrulaması (T13b), saklı bağımsız T03 ve T05, gerçek mikrofon ve P3'ün genel saha, uzman ve emniyet kabulü de açık.
+- İkinci fiziksel cihaz ve farklı tarayıcı motoru (T09b) ile beş yeni kullanıcı (T11b) bilerek açık bırakıldı. Performans kabulü (T10), yetkili saha ve gerçek maliyet doğrulaması (T13b), saklı bağımsız T03 ve T05, gerçek mikrofon ve P3'ün genel saha, uzman ve emniyet kabulü de açık.
 - Temel komutlar standart Python kütüphanesini kullanır. [Ek bağımlılıkların sürümleri](./simulation-studio-pro/references/lock.json) ve [belge üretimi koşulları](./simulation-studio-pro/references/publish.md) ayrı belirtilmiştir. Testleri `python -B -X utf8 -m unittest discover -s tests -v` ile çalıştırın. Ek paketler eksikse ilgili testler atlanır.
-- [391 hedef](./simulation-studio-pro/references/scope.csv), [143 P2 bağlantısı](./simulation-studio-pro/references/status.csv) ve [53 P3 kaydı](./simulation-studio-pro/references/p3.csv) geliştirme kapsamını gösterir. 0.6.6 testleri [sürüm notlarında](./docs/yatirim/SURUM.md#test-özeti), 0.6.1 kabul düzeyleri [o sürümün test defterinde](./KABUL.md) açıklanmıştır.
+- [391 hedef](./simulation-studio-pro/references/scope.csv), [143 P2 bağlantısı](./simulation-studio-pro/references/status.csv) ve [53 P3 kaydı](./simulation-studio-pro/references/p3.csv) geliştirme kapsamını gösterir. 0.6.8 testleri ve bağımsız incelemenin kapsamı [sürüm notlarında](./docs/saha-akis/SURUM.md#test-özeti), 0.6.6 testleri [o sürümün notlarında](./docs/yatirim/SURUM.md#test-özeti), 0.6.1 kabul düzeyleri [o sürümün test defterinde](./KABUL.md) açıklanmıştır.
 
 ## Paket bütünlüğü
 
 `simulation-studio-pro.zip` SHA-256
 
 ```text
-99d32e3be71a3d4e38f41b26647e21f13b31203a57f53df9b8f1fbd5c92f6837
+324bfc417b58fd3406b0bea9b636e3edf7a1c1c1f27bc08cfe8d54faafacc24b
 ```
 
-Depo, doğrulanmış 0.6.6 skill dizinini ve [ZIP paketini](./simulation-studio-pro.zip) aynı baytlarla içerir. GitHub Pages, `docs/index.html` içindeki önceki tek dosyalık demoyu ve `docs/yatirim/` içindeki 0.6.6 örneklerini sunar. `docs/index.html` ve `Deney/karsilastirma.html` birebir aynıdır. Önceki paketler [sürümler sayfasındadır](https://github.com/obzeybek-web/simulation-studio-pro/releases). [Three.js lisans bildirimi](./simulation-studio-pro/assets/LICENSE-three.txt) bu bileşene aittir. Proje geneli için ayrıca lisans belirtilmemiştir.
+Depo, doğrulanmış 0.6.8 skill dizinini ve [ZIP paketini](./simulation-studio-pro.zip) aynı baytlarla içerir. GitHub Pages, `docs/saha-akis/` ve `docs/erken-uyari/` içindeki 0.6.8 örneklerini, `docs/yatirim/` içindeki 0.6.6 örneklerini ve `docs/index.html` içindeki önceki tek dosyalık demoyu sunar. `docs/index.html` ve `Deney/karsilastirma.html` birebir aynıdır. Önceki paketler [sürümler sayfasındadır](https://github.com/obzeybek-web/simulation-studio-pro/releases). [Three.js lisans bildirimi](./simulation-studio-pro/assets/LICENSE-three.txt) bu bileşene aittir. Proje geneli için ayrıca lisans belirtilmemiştir.
 
 ## English summary
 
-Simulation Studio Pro 0.6.6 adds a five-year investment calendar for a growing synthetic fleet. [Example C](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/Yetkili-Test-C/kayit/yatirim.html) tries all 50 plans and tests three of them on 200 unseen futures. [Example B](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/Ornek-B/kayit/yatirim.html) is a quick search over 12 plans. Both favour the same schedule, but a cheaper plan sits on the 97% service limit, so the decision stays open. Each example includes two 3D views, a management summary, a feasibility report and an editable slide deck. The earlier [0.6.0 maintenance track demo](https://obzeybek-web.github.io/simulation-studio-pro/) remains available and uses a separate model. The project combines a Turkish-language agent skill with local Python 3.12 simulations and offline pages. Field, expert, safety, second-device and new-user validation remain open. This is not an investment approval.
+Simulation Studio Pro 0.6.8 adds two offline synthetic experiments. The [3D yard flow](https://obzeybek-web.github.io/simulation-studio-pro/saha-akis/) puts the turntable, shunting, parts store, critical spare part and final release on one clock. One more spare part alone does not save the missed mission, one more part with earlier release does. The [early warning trial](https://obzeybek-web.github.io/simulation-studio-pro/erken-uyari/) compares a risk model with a simple ordering rule and names no vehicle when the evidence is weak. The independent review noted in this release covers only the last correction round of the yard flow, not the whole package.
+
+Version 0.6.6 added a five-year investment calendar for a growing synthetic fleet. [Example C](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/Yetkili-Test-C/kayit/yatirim.html) tries all 50 plans and tests three of them on 200 unseen futures. [Example B](https://obzeybek-web.github.io/simulation-studio-pro/yatirim/Ornek-B/kayit/yatirim.html) is a quick search over 12 plans. Both favour the same schedule, but a cheaper plan sits on the 97% service limit, so the decision stays open. Each example includes two 3D views, a management summary, a feasibility report and an editable slide deck. The earlier [0.6.0 maintenance track demo](https://obzeybek-web.github.io/simulation-studio-pro/) remains available and uses a separate model. The project combines a Turkish-language agent skill with local Python 3.12 simulations and offline pages. Field, expert, safety, second-device and new-user validation remain open. This is not a site, safety or investment approval.

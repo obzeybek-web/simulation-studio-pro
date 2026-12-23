@@ -1,0 +1,37 @@
+{
+ "aciklama": "Sözleşmeden geçen kesitlerde hesap durmamalı, her önerinin dayanağı kayıtta bulunmalı. Dayanak koşulları motordan ayrı kuruldu.",
+ "kod": {
+  "erken.py": "52593b22da61819a",
+  "erken_report.py": "ed19a23a07fa297e"
+ },
+ "kesit": 600,
+ "reddedilen": {
+  "Ayar dönemi olgunlaşma payından sonra en az dört hafta içermeli.": 15,
+  "Kontrol ufku ana ufuktan farklı olmalı.": 56
+ },
+ "dusen": [],
+ "durum": {
+  "sinyalsiz": 71,
+  "yetersiz": 323,
+  "sigmaz": 87,
+  "belirsiz": 19,
+  "esit": 24,
+  "model": 5
+ },
+ "oneri_yok_nedeni": {
+  "sira": 153,
+  "veri": 271,
+  "yer": 87,
+  "None": 5,
+  "puan": 12,
+  "esik": 1
+ },
+ "arsiv": {
+  "tam": 227,
+  "kismi": 206,
+  "yok": 96
+ },
+ "kontrol_ufku_yetersiz": 59,
+ "oneri_cikan_kesit": 15,
+ "dayanaksiz": []
+}

@@ -1,0 +1,361 @@
+{
+ "chrome": "159.0.8154.113",
+ "sha256": {
+  "Ornek/erken-uyari.html": "e32ed36f0ba4bf58ce990b1a7389b3f9caf92f46b103bdd4520f47c3b7d3f954",
+  "Karsi-Sinyalsiz/erken-uyari.html": "28441b86f414006e1f71122177c7e1a474dffe7faabef289515a3d605e73bf65",
+  "Karsi-Seyrek/erken-uyari.html": "db8a5a60f06912268c9ccf64ac49c024e634491ee333d61271b84d5b1ae99983"
+ },
+ "olcum": {
+  "Karsi-Seyrek": {
+   "hafta_secimi_p95_ms": 4.1,
+   "en_uzun_acilis_ms": 569
+  },
+  "Karsi-Sinyalsiz": {
+   "hafta_secimi_p95_ms": 7.4,
+   "en_uzun_acilis_ms": 685
+  },
+  "Ornek": {
+   "hafta_secimi_p95_ms": 6.2,
+   "en_uzun_acilis_ms": 743
+  }
+ },
+ "gecen": 30,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "ad": "Karsi-Seyrek · Adsız denetim yok, başlık düzeyi atlamıyor",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Karsi-Seyrek · Bütün haftalarda tablo kayıtla aynı, karar anı ile sonradan öğrenilen ayrı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 79,
+    "arizali_hafta_kutusu": 11,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Karsi-Seyrek · Dokuz genişlikte taşma, kesik veya çakışan yazı ve küçük dokunma hedefi yok",
+   "gecti": true,
+   "gozlem": {
+    "320": 0,
+    "360": 0,
+    "390": 0,
+    "600": 0,
+    "761": 0,
+    "900": 0,
+    "1041": 0,
+    "1366": 0,
+    "1920": 0
+   }
+  },
+  {
+   "ad": "Karsi-Seyrek · Her kapasitede öneri, saat, boş yer, bilinmeyen, aralık ve vardiya kayıtla aynı, eşik yalnız kararı belirliyorsa görünür",
+   "gecti": true,
+   "gozlem": {
+    "kapasite": [
+     [
+      3,
+      "yetersiz"
+     ],
+     [
+      5,
+      "yetersiz"
+     ],
+     [
+      8,
+      "yetersiz"
+     ],
+     [
+      12,
+      "yetersiz"
+     ]
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "Karsi-Seyrek · Klavyeyle hafta, kapasite ve araç seçiliyor, kayıt kimliklerine iniliyor",
+   "gecti": true,
+   "gozlem": {
+    "deger": [
+     "6 Nisan 2026",
+     "40"
+    ],
+    "arac": "A32 · Elektrikli",
+    "kap": "3",
+    "ileri": "41"
+   }
+  },
+  {
+   "ad": "Karsi-Seyrek · Metin kontrastı en az 4,5, açık tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 371,
+    "enaz": 5.67,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Karsi-Seyrek · Metin kontrastı en az 4,5, koyu tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 371,
+    "enaz": 6.91,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Karsi-Seyrek · Sayfaya gömülü kayıt JSON dosyasıyla aynı",
+   "gecti": true,
+   "gozlem": "74cf5f56c790797c"
+  },
+  {
+   "ad": "Karsi-Seyrek · Telefonda dokunma: kapasite ve araç ayrıntısı",
+   "gecti": true,
+   "gozlem": [
+    "3",
+    0,
+    "5",
+    0,
+    0,
+    "A03 · Dizel",
+    true
+   ]
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Adsız denetim yok, başlık düzeyi atlamıyor",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Bütün haftalarda tablo kayıtla aynı, karar anı ile sonradan öğrenilen ayrı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 79,
+    "arizali_hafta_kutusu": 71,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Dokuz genişlikte taşma, kesik veya çakışan yazı ve küçük dokunma hedefi yok",
+   "gecti": true,
+   "gozlem": {
+    "320": 0,
+    "360": 0,
+    "390": 0,
+    "600": 0,
+    "761": 0,
+    "900": 0,
+    "1041": 0,
+    "1366": 0,
+    "1920": 0
+   }
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Her kapasitede öneri, saat, boş yer, bilinmeyen, aralık ve vardiya kayıtla aynı, eşik yalnız kararı belirliyorsa görünür",
+   "gecti": true,
+   "gozlem": {
+    "kapasite": [
+     [
+      3,
+      "sinyalsiz"
+     ],
+     [
+      5,
+      "sinyalsiz"
+     ],
+     [
+      8,
+      "sinyalsiz"
+     ],
+     [
+      12,
+      "sigmaz"
+     ]
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Klavyeyle hafta, kapasite ve araç seçiliyor, kayıt kimliklerine iniliyor",
+   "gecti": true,
+   "gozlem": {
+    "deger": [
+     "6 Nisan 2026",
+     "40"
+    ],
+    "arac": "A34 · Çift modlu",
+    "kap": "3",
+    "ileri": "41"
+   }
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Metin kontrastı en az 4,5, açık tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 570,
+    "enaz": 5.67,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Metin kontrastı en az 4,5, koyu tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 570,
+    "enaz": 6.33,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Sayfaya gömülü kayıt JSON dosyasıyla aynı",
+   "gecti": true,
+   "gozlem": "b1407a5f9d0e696d"
+  },
+  {
+   "ad": "Karsi-Sinyalsiz · Telefonda dokunma: kapasite ve araç ayrıntısı",
+   "gecti": true,
+   "gozlem": [
+    "3",
+    0,
+    "5",
+    0,
+    0,
+    "A08 · Dizel",
+    true
+   ]
+  },
+  {
+   "ad": "Ornek · Adsız denetim yok, başlık düzeyi atlamıyor",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Ornek · Bütün haftalarda tablo kayıtla aynı, karar anı ile sonradan öğrenilen ayrı",
+   "gecti": true,
+   "gozlem": {
+    "hafta": 79,
+    "arizali_hafta_kutusu": 65,
+    "fark": []
+   }
+  },
+  {
+   "ad": "Ornek · Dokuz genişlikte taşma, kesik veya çakışan yazı ve küçük dokunma hedefi yok",
+   "gecti": true,
+   "gozlem": {
+    "320": 0,
+    "360": 0,
+    "390": 0,
+    "600": 0,
+    "761": 0,
+    "900": 0,
+    "1041": 0,
+    "1366": 0,
+    "1920": 0
+   }
+  },
+  {
+   "ad": "Ornek · Her kapasitede öneri, saat, boş yer, bilinmeyen, aralık ve vardiya kayıtla aynı, eşik yalnız kararı belirliyorsa görünür",
+   "gecti": true,
+   "gozlem": {
+    "kapasite": [
+     [
+      3,
+      "belirsiz"
+     ],
+     [
+      5,
+      "model"
+     ],
+     [
+      8,
+      "model"
+     ],
+     [
+      12,
+      "sigmaz"
+     ]
+    ],
+    "fark": []
+   }
+  },
+  {
+   "ad": "Ornek · Klavyeyle hafta, kapasite ve araç seçiliyor, kayıt kimliklerine iniliyor",
+   "gecti": true,
+   "gozlem": {
+    "deger": [
+     "6 Nisan 2026",
+     "40"
+    ],
+    "arac": "A11 · Dizel",
+    "kap": "3",
+    "ileri": "41"
+   }
+  },
+  {
+   "ad": "Ornek · Metin kontrastı en az 4,5, açık tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 565,
+    "enaz": 5.67,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Ornek · Metin kontrastı en az 4,5, koyu tema",
+   "gecti": true,
+   "gozlem": {
+    "sayi": 565,
+    "enaz": 6.33,
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Ornek · Sayfaya gömülü kayıt JSON dosyasıyla aynı",
+   "gecti": true,
+   "gozlem": "7f7d0853cdde9fd5"
+  },
+  {
+   "ad": "Ornek · Telefonda dokunma: kapasite ve araç ayrıntısı",
+   "gecti": true,
+   "gozlem": [
+    "3",
+    0,
+    "5",
+    1,
+    0,
+    "A06 · Dizel",
+    true
+   ]
+  },
+  {
+   "ad": "Uç durum ve karşı örnek sayfaları: öneri, vardiya, eşik ve arşiv eksiği kayıtla aynı, boş değer, taşma ve çalışan yabancı metin yok",
+   "gecti": true,
+   "gozlem": {
+    "sayfa": 29,
+    "durumlar": [
+     "yetersiz",
+     "sigmaz",
+     "belirsiz",
+     "model",
+     "esit",
+     "kural"
+    ],
+    "kotu": []
+   }
+  },
+  {
+   "ad": "Dış istek 0",
+   "gecti": true,
+   "gozlem": []
+  },
+  {
+   "ad": "Betik hatası, uyarı ve iletişim kutusu 0",
+   "gecti": true,
+   "gozlem": []
+  }
+ ]
+}

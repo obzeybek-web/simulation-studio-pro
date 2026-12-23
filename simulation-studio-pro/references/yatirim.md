@@ -1,6 +1,6 @@
 # Filo büyürken yatırım takvimi
 
-0.6.6, modeller `filo-1.1` ve `filo-yatirim-1.2`. Yalnız yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın.
+0.6.6 ile eklenen, 0.6.8 paketinde hesabı değişmeyen modeller `filo-1.1` ve `filo-yatirim-1.2`. Yalnız yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py yatirim-butce
@@ -35,7 +35,7 @@ Kendi sentetik girdinizi aynı seçeneklerle verin. Dosya en çok 32 KiB olur ve
 
 **C'yi yalnız komut satırındaki iki seçenek birlikte başlatır.** Girdi dosyasındaki bir alan, kayıt, süre aşımı veya B'nin belirsiz çıkması C'yi açamaz. Asistan, kullanıcı açıkça istemeden bu iki seçeneği yazmaz ve önce `yatirim-butce --mod C` ile bütçeyi gösterir. B ve C ayrı klasöre yazılır, biri ötekini değiştirmez.
 
-**0.6.5-dev'den geçiş.** O sürümde `yatirim KLASÖR` 50 planın tamamını tarıyordu. Aynı kapsam artık C ile alınır. Plan kümesi 12 veya daha azsa (küçük örnekte 10) B de kümenin tamamını sayar ve kayıt bunu `tam_sayim` ile yazar. Kayıt şeması `filo-yatirim-sonuc-3` oldu. 0.6.5-dev kayıtları bu sürümle doğrulanmaz ve belgeye çevrilmez. 0.6.6-dev kayıtları da bu sürümle doğrulanmaz, her kayıt kendi sürümüyle doğrulanır. Girdi şeması ve klasör adı verilmeyen `yatirim` değişmedi.
+**0.6.5-dev'den geçiş.** O sürümde `yatirim KLASÖR` 50 planın tamamını tarıyordu. Aynı kapsam artık C ile alınır. Plan kümesi 12 veya daha azsa (küçük örnekte 10) B de kümenin tamamını sayar ve kayıt bunu `tam_sayim` ile yazar. Kayıt şeması `filo-yatirim-sonuc-3` oldu. 0.6.5-dev kayıtları bu sürümle doğrulanmaz ve belgeye çevrilmez. 0.6.6-dev ve 0.6.6 kayıtları da bu sürümle doğrulanmaz, her kayıt kendi sürümüyle doğrulanır. Girdi şeması ve klasör adı verilmeyen `yatirim` değişmedi.
 
 ### B hangi 12 planı seçer?
 

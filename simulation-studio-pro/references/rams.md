@@ -1,6 +1,6 @@
 # Aylık arıza, onarım ve aksama riski
 
-0.6.4-dev ile eklenen, 0.6.6 paketinde hesabı değişmeyen model `rams-1.1`. Yalnız yerel ve sentetik P3 deneyi. Aynı günün büyüyen filoyla beş yıla yayılmış ve yatırım kararına bağlanmış hâli için [yatırım deneyini](yatirim.md) kullanın. Python 3.12 ile bu paketin skill dizininde çalıştırın.
+0.6.4-dev ile eklenen, 0.6.8 paketinde hesabı değişmeyen model `rams-1.1`. Yalnız yerel ve sentetik P3 deneyi. Aynı günün büyüyen filoyla beş yıla yayılmış ve yatırım kararına bağlanmış hâli için [yatırım deneyini](yatirim.md) kullanın. Python 3.12 ile bu paketin skill dizininde çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py rams rams1

@@ -10,7 +10,7 @@ from rams import SURUM, deney
 from site_plan import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAKET = "0.6.6"
+PAKET = "0.6.8"
 KOD = ("assets/rams.html", "scripts/aralik.py", "scripts/gecmis.py", "scripts/rams.py", "scripts/rams_report.py", "scripts/rota.py")
 
 

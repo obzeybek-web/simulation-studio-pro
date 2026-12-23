@@ -1,0 +1,80 @@
+{
+ "toplam": 571,
+ "gecen": 566,
+ "kalan": 0,
+ "atlanan": 5,
+ "sure_sn": 216,
+ "parca": 233,
+ "surec": 16,
+ "kesfedilenlerin_tamami_kostu": true,
+ "moduller": {
+  "test_acceptance": 9,
+  "test_akis": 36,
+  "test_akis_dakika": 26,
+  "test_akis_report": 9,
+  "test_akis_sinir": 23,
+  "test_calendar": 8,
+  "test_catalog": 5,
+  "test_design": 6,
+  "test_engine": 8,
+  "test_erken": 36,
+  "test_erken_report": 10,
+  "test_filo": 40,
+  "test_forecast": 8,
+  "test_gecmis": 32,
+  "test_harden": 7,
+  "test_horizon": 10,
+  "test_ifade": 7,
+  "test_kesinlik": 23,
+  "test_kip": 22,
+  "test_lab": 4,
+  "test_month": 5,
+  "test_notation": 5,
+  "test_onbellek": 12,
+  "test_optimize": 6,
+  "test_outage": 5,
+  "test_outage_report": 2,
+  "test_plots": 2,
+  "test_publish": 2,
+  "test_rams": 48,
+  "test_rams_report": 6,
+  "test_reliability": 8,
+  "test_rota": 29,
+  "test_rota_report": 6,
+  "test_sectors": 3,
+  "test_site": 5,
+  "test_solvers": 3,
+  "test_studio": 10,
+  "test_tani": 10,
+  "test_turkce": 8,
+  "test_yatirim": 33,
+  "test_yatirim_belge": 11,
+  "test_yatirim_ek": 8,
+  "test_yatirim_report": 10,
+  "test_yayin_girdi": 5
+ },
+ "kosarken_dosya_degismedi": true,
+ "atlama_nedenleri": [
+  {
+   "test": "TestPublish.test_geri_oku",
+   "neden": "İsteğe bağlı yayın paketi eksik · docx"
+  },
+  {
+   "test": "Solvers.test_cpsat",
+   "neden": "İsteğe bağlı ortools eksik"
+  },
+  {
+   "test": "Solvers.test_highs",
+   "neden": "İsteğe bağlı highspy eksik"
+  },
+  {
+   "test": "YayinGirdi.test_esitlik_ve_kesirli_oran",
+   "neden": "No module named 'docx'"
+  },
+  {
+   "test": "YayinGirdi.test_ikinci_yil",
+   "neden": "No module named 'docx'"
+  }
+ ],
+ "beceri": "a7c0ca165b1f9f22233ef3fcfbdc049b6f26fea69a4ada0cd525992bc750da48"
+}

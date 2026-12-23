@@ -1,0 +1,80 @@
+{
+ "aciklama": "Her tohum ayrı bir sentetik gün kurar. Olay izi denetimi motorun karar işlevlerini kullanmaz. Her beşinci günde sonradan öğrenilen bilgiler değiştirilip önceki kararlar karşılaştırıldı.",
+ "sayim": {
+  "aksayan": 4158,
+  "ambar": 8557,
+  "bekleme:ambar": 500,
+  "bekleme:birlikte": 23,
+  "bekleme:ekip": 1894,
+  "bekleme:hat": 2513,
+  "bekleme:kopru": 2828,
+  "bekleme:manevra": 2886,
+  "bekleme:parca": 2319,
+  "bekleme:test": 2385,
+  "bekleme:yer": 1876,
+  "bloke": 387,
+  "donuste_yer_bekleyen_arac": 223,
+  "gorev": 6302,
+  "gun": 3000,
+  "hareket": 11547,
+  "ihtiyac_dakikasi": 6121,
+  "ikmal": 2804,
+  "is_": 13050,
+  "kalan_test": 2310,
+  "kilitli_gun": 337,
+  "sizinti_denemesi": 3418,
+  "yedek": 1240
+ },
+ "ihlal": [],
+ "sizan": [],
+ "tam_arama_farki": [],
+ "duzeltme_oncesi": {
+  "sonucu_degisen_gun": 0,
+  "eski_denetimin_reddettigi_gun": 0,
+  "ret_kodlari": {},
+  "aksama_satirindan_sonra_kalkis_veya_giris_yazan_gun": 35,
+  "fazladan_aksayan_gorev": 0,
+  "ilk_degisen_gunler": []
+ },
+ "ayni_dakika": {
+  "sayim": {
+   "aksayan": 11103,
+   "bekleme:hat": 906,
+   "bekleme:kopru": 5863,
+   "bekleme:manevra": 5863,
+   "bekleme:test": 5730,
+   "bekleme:yer": 5157,
+   "donuste_yer_bekleyen_arac": 8828,
+   "gorev": 39182,
+   "gun": 6000,
+   "hareket": 39378,
+   "ihtiyac_dakikasi": 24462,
+   "is_": 41564,
+   "kalan_test": 4673,
+   "kilitli_gun": 906,
+   "sizinti_denemesi": 7892,
+   "yedek": 11898,
+   "zincirle_karsilanan_gorev": 2562,
+   "zincirli_dakika": 2472
+  },
+  "ihlal": [],
+  "sizan": [],
+  "tam_arama_farki": [],
+  "duzeltme_oncesi": {
+   "sonucu_degisen_gun": 2102,
+   "eski_denetimin_reddettigi_gun": 1489,
+   "ret_kodlari": {
+    "bos_yedek": 1489
+   },
+   "aksama_satirindan_sonra_kalkis_veya_giris_yazan_gun": 3435,
+   "fazladan_aksayan_gorev": 2070,
+   "ilk_degisen_gunler": [
+    0,
+    2,
+    6,
+    9,
+    13
+   ]
+  }
+ }
+}

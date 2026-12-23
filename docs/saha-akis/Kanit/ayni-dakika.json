@@ -1,0 +1,265 @@
+{
+ "aciklama": "İncelemede bulunan hatanın en kısa örneği. Aynı girdi düzeltmeden önceki ve sonraki kodla koştu. Olay satırı: dakika, tür, olay, lokomotif, ayrıntı. 460, saat 07:40.",
+ "gun": [
+  "Hazır hattında tek yer var.",
+  "L1 göreve gider, 450'de döner. Yeri L2 tuttuğu için dışarıda bekler.",
+  "460'ta G1 (plan L2, hazırlık 0) ve G2 (plan L1, hazırlık 10) birlikte başlar.",
+  "Beklenen: L2 kalkar, L1 boşalan yere girer ve G2'yi alır. Aksayan görev olmamalı."
+ ],
+ "girdi_dosyasi": "Kanit/ayni-dakika-girdi.json",
+ "sayfa": "Kanit/Ayni-Dakika/saha-akis.html",
+ "once": {
+  "gorevler": {
+   "G9": [
+    "plan",
+    "L1"
+   ],
+   "G1": [
+    "plan",
+    "L2"
+   ],
+   "G2": [
+    "acik",
+    null
+   ]
+  },
+  "aksayan": [
+   "G2"
+  ],
+  "olaylar_460": [
+   [
+    460,
+    4,
+    "gorev_plan",
+    "L2",
+    "G1",
+    "L2"
+   ],
+   [
+    460,
+    4,
+    "gorev_acik",
+    null,
+    "G2",
+    "L1"
+   ],
+   [
+    460,
+    1,
+    "kalkti",
+    "L2",
+    "G1"
+   ],
+   [
+    460,
+    3,
+    "girdi",
+    "L1",
+    "cikis"
+   ]
+  ],
+  "denetim": [
+   "bos_yedek"
+  ],
+  "deney": "ValueError: Senaryo olay izi denetiminden geçmedi.",
+  "kod": {
+   "akis.py": "2113bfb335c21f98",
+   "akis_denetim.py": "dd09dd55574f7360",
+   "akis_karar.py": "4f149ca15004af83"
+  }
+ },
+ "sonra": {
+  "gorevler": {
+   "G9": [
+    "plan",
+    "L1"
+   ],
+   "G1": [
+    "plan",
+    "L2"
+   ],
+   "G2": [
+    "plan",
+    "L1"
+   ]
+  },
+  "aksayan": [],
+  "olaylar_460": [
+   [
+    460,
+    4,
+    "gorev_plan",
+    "L2",
+    "G1",
+    "L2"
+   ],
+   [
+    460,
+    1,
+    "kalkti",
+    "L2",
+    "G1"
+   ],
+   [
+    460,
+    3,
+    "girdi",
+    "L1",
+    "cikis"
+   ],
+   [
+    460,
+    4,
+    "gorev_plan",
+    "L1",
+    "G2",
+    "L1"
+   ]
+  ],
+  "denetim": [],
+  "deney": "kayıt üretildi",
+  "kod": {
+   "akis.py": "48be566f6a640e98",
+   "akis_denetim.py": "cae23b3ded07eb5f",
+   "akis_karar.py": "3c6cf095b2b185c5"
+  }
+ },
+ "yeni_testler_eski_kodda": {
+  "aciklama": "Yeni test dosyası düzeltmeden önceki kodla koştu. Kalanlar beklenen: hatayı veya eksik denetimi yakalıyorlar.",
+  "toplam": 26,
+  "eski_kodda_kalan": 24,
+  "eski_kodda_gecen": [
+   "AyriHesap.test_genel_gunlerde_de_ayni",
+   "ElleCozum.test_bekleyen_arac_cikis_manevrasindan_once_girer"
+  ],
+  "kalanlar": {
+   "AyriHesap.test_dort_es_gorev_tek_yer_sonlu_ve_kaynak_bir_kez": [
+    "+ [] : 0"
+   ],
+   "AyriHesap.test_es_saatli_gunlerde_tam_arama_ile_ayni_1": [
+    "+ [] : 0"
+   ],
+   "AyriHesap.test_es_saatli_gunlerde_tam_arama_ile_ayni_2": [
+    "+ [] : 502"
+   ],
+   "AyriHesap.test_es_saatli_gunlerde_tam_arama_ile_ayni_3": [
+    "+ [] : 1002"
+   ],
+   "BeklemeKapsami.test_arac_basina_ve_sahada_gecen_sureyle_ayni_temel": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "BeklemeKapsami.test_her_gunde_bekleme_sahada_gecen_sureyi_asmaz": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "BozukMotor.test_ilk_uyani_alan_atama": [
+    "AttributeError: <class 'akis.Kosu'> does not have the attribute 'esle'"
+   ],
+   "BozukMotor.test_ters_giris_sirasi": [
+    "AssertionError: 0 not greater than 20"
+   ],
+   "BozukMotor.test_yer_bekleyeni_gormeyen_atama": [
+    "AttributeError: type object 'Kosu' has no attribute 'esle'. Did you mean: 'isle'?"
+   ],
+   "ElleCozum.test_bosalan_yere_donen_arac_ayni_dakikada_gorev_alir": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "ElleCozum.test_donus_ayni_dakikada_ve_bir_dakika_sonra": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "ElleCozum.test_gunun_son_dakikasi": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "ElleCozum.test_hazirlikli_kalkis_yer_acmaz": [
+    "AssertionError: 'saha dışında bekliyor' not found in 'Hazır hatlarında değil.'"
+   ],
+   "ElleCozum.test_iki_adimli_zincir": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "ElleCozum.test_tek_uygun_arac_erken_harcanmaz": [
+    "+ ({'G1': 'L1', 'G2': 'L2', 'G9': 'L1'}, [], ['G1', 'G2'])"
+   ],
+   "ElleCozum.test_uymayan_arac_gorev_almaz_ve_aksama_bir_kez_yazilir": [
+    "+   ('gorev_acik', None, 'G2')])"
+   ],
+   "ParcaVeEkip.test_ayni_hatta_yurume_bahanesi_yakalanir": [
+    "+ ['haksiz_bekleme']"
+   ],
+   "ParcaVeEkip.test_gerekmeyen_ayirma": [
+    "AssertionError: 'fazla_ayirma' not found in []"
+   ],
+   "ParcaVeEkip.test_iki_parcali_aracta_sira_parca_basina_denetlenir": [
+    "AssertionError: 'parca_sirasi' not found in []"
+   ],
+   "Tahrif.test_haksiz_aksama_iki_kez_yazilamaz": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "Tahrif.test_olay_sirasi_ve_izi": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "Tahrif.test_yerler_ve_bekleme": [
+    "AssertionError: ['bos_yedek']"
+   ],
+   "Tarama.test_her_dakika_denetlenir": [
+    "AssertionError: ValueError not raised"
+   ],
+   "Tarama.test_metin_tekduze_varsaymaz": [
+    "AttributeError: module 'akis_karar' has no attribute 'tarama_metni'"
+   ]
+  }
+ },
+ "rastgele": {
+  "genel": {
+   "gun": 3000,
+   "ihlal": 0,
+   "sizan": 0,
+   "tam_arama_farki": 0,
+   "zincirli_dakika": 0,
+   "duzeltme_oncesi": {
+    "sonucu_degisen_gun": 0,
+    "eski_denetimin_reddettigi_gun": 0,
+    "ret_kodlari": {},
+    "aksama_satirindan_sonra_kalkis_veya_giris_yazan_gun": 35,
+    "fazladan_aksayan_gorev": 0,
+    "ilk_degisen_gunler": []
+   }
+  },
+  "sikisik": {
+   "gun": 6000,
+   "ihlal": 0,
+   "sizan": 0,
+   "tam_arama_farki": 0,
+   "zincirli_dakika": 2472,
+   "duzeltme_oncesi": {
+    "sonucu_degisen_gun": 2102,
+    "eski_denetimin_reddettigi_gun": 1489,
+    "ret_kodlari": {
+     "bos_yedek": 1489
+    },
+    "aksama_satirindan_sonra_kalkis_veya_giris_yazan_gun": 3435,
+    "fazladan_aksayan_gorev": 2070,
+    "ilk_degisen_gunler": [
+     0,
+     2,
+     6,
+     9,
+     13
+    ]
+   }
+  }
+ },
+ "kod_yerleri": {
+  "zincirin oynatılması": "simulation-studio-pro/scripts/akis.py:640",
+  "eşleme seçimi": "simulation-studio-pro/scripts/akis.py:667",
+  "zincir sınaması": "simulation-studio-pro/scripts/akis.py:728",
+  "denetim, yer değişimi": "simulation-studio-pro/scripts/akis_denetim.py:231",
+  "denetim, olay sırası": "simulation-studio-pro/scripts/akis_denetim.py:360",
+  "denetim, parça başına sıra": "simulation-studio-pro/scripts/akis_denetim.py:200",
+  "denetim, araç beklemesi": "simulation-studio-pro/scripts/akis_denetim.py:311",
+  "denetim, yürüme": "simulation-studio-pro/scripts/akis_denetim.py:447",
+  "tarama denetimi": "simulation-studio-pro/scripts/akis_karar.py:239",
+  "tarama metni": "simulation-studio-pro/scripts/akis_karar.py:247",
+  "elle çözüm": "simulation-studio-pro/tests/test_akis_dakika.py:125",
+  "ayrı tam arama": "simulation-studio-pro/tests/test_akis_dakika.py:68",
+  "bozuk motor": "simulation-studio-pro/tests/test_akis_dakika.py:228"
+ }
+}

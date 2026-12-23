@@ -1,0 +1,195 @@
+{
+ "aciklama": "Yalnız ölçüm, performans kabulü değildir. Aynı sayfa iki genişlikte beşer kez oynatıldı. p95 koşudan koşuya değişir, önceki ölçümlerde 116,7 ve 233,3 ms de görüldü. uzun: 40 ms'yi aşan kareler, [kare süresi, o karede sayfa betiğinin süresi] ms.",
+ "kare_p95_en_iyi_ms": 16.8,
+ "kare_p95_en_kotu_ms": 33.4,
+ "gozlem": {
+  "uzun_kare": 18,
+  "toplam_kare": 1800,
+  "uzun_karelerde_betik_en_cok_ms": 6.8,
+  "betigi_surenin_yarisini_asan": 0
+ },
+ "kosul": "başsız Chrome, tek sayfa, 5 lokomotif, iki görünüm",
+ "satir": [
+  {
+   "genislik": 1366,
+   "kare_p50": 16.7,
+   "kare_p95": 33.3,
+   "kare_en_uzun": 266.8,
+   "kare_betigi_p95": 4.3,
+   "secim_betigi_p95": 28,
+   "uzun": [
+    [
+     116.8,
+     3.3
+    ],
+    [
+     83.3,
+     2.1
+    ],
+    [
+     50,
+     2.8
+    ],
+    [
+     166.7,
+     6.8
+    ],
+    [
+     100,
+     4
+    ],
+    [
+     266.8,
+     3.6
+    ]
+   ]
+  },
+  {
+   "genislik": 1920,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 16.8,
+   "kare_betigi_p95": 3.3,
+   "secim_betigi_p95": 25.5,
+   "uzun": []
+  },
+  {
+   "genislik": 1366,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 16.9,
+   "kare_betigi_p95": 2.9,
+   "secim_betigi_p95": 23.4,
+   "uzun": []
+  },
+  {
+   "genislik": 1920,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 16.8,
+   "kare_betigi_p95": 2.7,
+   "secim_betigi_p95": 24.5,
+   "uzun": []
+  },
+  {
+   "genislik": 1366,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 50,
+   "kare_betigi_p95": 2.8,
+   "secim_betigi_p95": 35.5,
+   "uzun": [
+    [
+     50,
+     2.3
+    ]
+   ]
+  },
+  {
+   "genislik": 1920,
+   "kare_p50": 16.7,
+   "kare_p95": 33.4,
+   "kare_en_uzun": 133.5,
+   "kare_betigi_p95": 3,
+   "secim_betigi_p95": 124.8,
+   "uzun": [
+    [
+     50,
+     1.7
+    ],
+    [
+     133.5,
+     2.1
+    ],
+    [
+     50.1,
+     1.6
+    ],
+    [
+     50.2,
+     1.8
+    ],
+    [
+     66.7,
+     1.7
+    ],
+    [
+     83.3,
+     1.5
+    ]
+   ]
+  },
+  {
+   "genislik": 1366,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 16.9,
+   "kare_betigi_p95": 3.2,
+   "secim_betigi_p95": 14.9,
+   "uzun": []
+  },
+  {
+   "genislik": 1920,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 50.1,
+   "kare_betigi_p95": 2.9,
+   "secim_betigi_p95": 23.9,
+   "uzun": [
+    [
+     50.1,
+     2.8
+    ]
+   ]
+  },
+  {
+   "genislik": 1366,
+   "kare_p50": 16.7,
+   "kare_p95": 16.8,
+   "kare_en_uzun": 16.9,
+   "kare_betigi_p95": 2.7,
+   "secim_betigi_p95": 16.9,
+   "uzun": []
+  },
+  {
+   "genislik": 1920,
+   "kare_p50": 16.7,
+   "kare_p95": 33.4,
+   "kare_en_uzun": 316.6,
+   "kare_betigi_p95": 2.6,
+   "secim_betigi_p95": 46.9,
+   "uzun": [
+    [
+     100,
+     2.3
+    ],
+    [
+     316.6,
+     2.5
+    ],
+    [
+     50.1,
+     1.6
+    ],
+    [
+     50,
+     3
+    ]
+   ]
+  }
+ ],
+ "kare_p95_en_kotu": 33.4,
+ "kare_p95_en_iyi": 16.8,
+ "sayfa_olcumu": {
+  "en_uzun_acilis_ms": 2011,
+  "kare_p95_ms": 36.2,
+  "saat_secimi_p95_ms": 9.8,
+  "duzen_secimi_p95_ms": 45.5,
+  "yeni_yerlesim_en_uzun_ms": 963,
+  "cizici": "donanım",
+  "arac": 5,
+  "olay": 116,
+  "html_bayt": 2134597,
+  "es_zamanli_yuk": false
+ }
+}

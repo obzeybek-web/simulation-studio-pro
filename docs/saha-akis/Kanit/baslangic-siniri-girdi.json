@@ -1,0 +1,233 @@
+{
+ "sema": "saha-akis-1",
+ "kaynak": "sentetik",
+ "birim": "dk",
+ "ufuk": [
+  "06:00",
+  "18:00"
+ ],
+ "ozellikler": {
+  "yolcu": "Yolcu",
+  "yuk": "Yük"
+ },
+ "islemler": {
+  "onarim": "Onarım",
+  "ayar": "Ayar"
+ },
+ "saha": {
+  "giris": {
+   "ad": "Giriş",
+   "aci": 180,
+   "yer": 2
+  },
+  "cikis": {
+   "ad": "Hazır",
+   "aci": 0,
+   "yer": 4
+  },
+  "ekip_gecis": 0,
+  "azami_test": 2,
+  "test_sure": 20,
+  "serbest_sure": 10
+ },
+ "ambar": {
+  "gorevliler": [
+   {
+    "id": "A1",
+    "ad": "Görevli",
+    "acik": [
+     [
+      "06:00",
+      "18:00"
+     ]
+    ]
+   }
+  ],
+  "toplama": 10,
+  "teslim": 5,
+  "kabul": 5,
+  "istek": "hatta"
+ },
+ "kopruler": [
+  {
+   "id": "K1",
+   "ad": "Köprü",
+   "aci": 270,
+   "derece_dk": 45,
+   "gecis": 1,
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  }
+ ],
+ "manevra_ekipleri": [
+  {
+   "id": "M1",
+   "ad": "Ekip",
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  }
+ ],
+ "manevra_araclari": [
+  {
+   "id": "V1",
+   "ad": "Araç",
+   "aci": 270,
+   "baglama": 1,
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  }
+ ],
+ "hatlar": [
+  {
+   "id": "H1",
+   "ad": "Onarım",
+   "aci": 90,
+   "islem": [
+    "onarim",
+    "ayar"
+   ],
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  },
+  {
+   "id": "H3",
+   "ad": "Test",
+   "aci": 315,
+   "islem": [
+    "test"
+   ],
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  }
+ ],
+ "ekipler": [
+  {
+   "id": "E1",
+   "ad": "Onarım",
+   "yetki": [
+    "onarim",
+    "ayar"
+   ],
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  },
+  {
+   "id": "T1",
+   "ad": "Test",
+   "yetki": [
+    "test"
+   ],
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  },
+  {
+   "id": "S1",
+   "ad": "Serbest",
+   "yetki": [
+    "serbest"
+   ],
+   "acik": [
+    [
+     "06:00",
+     "18:00"
+    ]
+   ]
+  }
+ ],
+ "parcalar": [
+  {
+   "id": "P1",
+   "ad": "Valf",
+   "stok": 1,
+   "ikmal": []
+  }
+ ],
+ "lokomotifler": [
+  {
+   "id": "L1",
+   "ad": "L1",
+   "ozellik": [
+    "yolcu"
+   ],
+   "gelis": "hazir",
+   "isler": [],
+   "test": [],
+   "yeniden": null
+  },
+  {
+   "id": "L9",
+   "ad": "L9",
+   "ozellik": [
+    "yolcu"
+   ],
+   "gelis": "06:00",
+   "isler": [],
+   "test": [
+    "gecti"
+   ],
+   "yeniden": [
+    "ayar",
+    15
+   ]
+  }
+ ],
+ "gorevler": [
+  {
+   "id": "G1",
+   "ad": "G1",
+   "kalkis": "06:00",
+   "donus": "07:00",
+   "hazirlik": 0,
+   "gerek": [
+    "yolcu"
+   ],
+   "plan": "L1"
+  }
+ ],
+ "kosullar": [
+  {
+   "id": "temel",
+   "ad": "Temel",
+   "degisim": []
+  }
+ ],
+ "duzenler": [
+  {
+   "id": "mevcut",
+   "ad": "Mevcut",
+   "degisim": []
+  }
+ ],
+ "tarama": {
+  "lokomotif": "L9",
+  "ust": 5
+ }
+}

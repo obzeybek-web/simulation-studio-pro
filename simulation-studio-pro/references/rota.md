@@ -1,6 +1,6 @@
 # Görev rotası, vardiya ve yetkili ekip
 
-0.6.3-dev ile eklenen, 0.6.6 paketinde hesabı değişmeyen yerel ve sentetik P3 deneyi. Aynı günün arıza ve süre belirsizliğiyle bir aya yayılmış hâli için [aylık risk deneyini](rams.md) kullanın. Python 3.12 ile bu paketin skill dizininde çalıştırın.
+0.6.3-dev ile eklenen, 0.6.8 paketinde hesabı değişmeyen yerel ve sentetik P3 deneyi. Aynı günün arıza ve süre belirsizliğiyle bir aya yayılmış hâli için [aylık risk deneyini](rams.md) kullanın. Python 3.12 ile bu paketin skill dizininde çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py rota rota1

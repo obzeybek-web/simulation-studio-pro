@@ -83,7 +83,7 @@ def tani(hata, args, surum):
     """Güvenli tanı kaydı. args'tan yalnız bilinen komut adı ve seçenek adları alınır, değerleri alınmaz."""
     ad, yardim = next(((ad, yardim) for tur, ad, yardim in SINIF if isinstance(hata, tur)), ("DIGER", "Beklenmeyen hata."))
     zincir = konumlar(hata)
-    kaynak = (ROOT / "lab.py").read_text(encoding="utf-8") + "".join((ROOT / x).read_text(encoding="utf-8") for x in ("comparison.py", "yatirim_report.py"))
+    kaynak = (ROOT / "lab.py").read_text(encoding="utf-8") + "".join((ROOT / x).read_text(encoding="utf-8") for x in ("comparison.py", "erken_report.py", "yatirim_report.py"))
     bilinen = lambda x: f'"{x}"' in kaynak or f"'{x}'" in kaynak
     return dict(islem=ISLEM, kod=f"SSP-{_asama[0].upper()}-{ad}", asama=_asama[0], sinif=type(hata).__name__ if type(hata).__module__ in (
         "builtins", "concurrent.futures.process", "json.decoder", "horizon") else "diğer", neden=sabit_ileti(hata, zincir) or yardim,
