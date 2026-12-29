@@ -4,8 +4,8 @@ from pathlib import Path
 
 KOK = Path(__file__).resolve().parent
 DOSYALAR = {
-    "operations.py": "e21e80375b089a814e3d7b5a4f4afda4adf06b4fc944b4afb758c7d2ef7b32d2",
-    "reader.py": "1dde2b15734fa2c8713c54f010dacb598831c38ac51e57bd02fd7d06507c0cb1",
+    "operations.py": "b41ca6c9c110b44a4bb6f5aee1504b2f603b22e2add85f0de81e5476d80075ad",
+    "reader.py": "ea5a0b46074fdfe8c525643b6432894505f4486186b5bb581ea0910c1b9a18ae",
 }
 KIMLIK = {"kimlik": "operations.queue", "surum": "0.3.0", "sema": "queue-1", "birim": "dk"}
 ESIK = 0

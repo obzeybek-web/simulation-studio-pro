@@ -13,7 +13,7 @@ let cpuRaster;
 window.makeScene=function(canvas,model,scenario,onPick,onCamera){
  const T=window.THREE,rail=model.kind==='rail',depot=model.kind==='depot',n=model.resources.length,dense=n>6,tiny=n>28;
  const simple=tiny&&(cpuRaster??=softwareRenderer());
- const renderer=new T.WebGLRenderer({canvas,antialias:!simple,powerPreference:'low-power'}),scene=new T.Scene(),camera=new T.OrthographicCamera(-20,20,10,-10,.1,1600);
+ const renderer=window.SSP3B.cizici({canvas,antialias:!simple,powerPreference:'low-power'}),scene=new T.Scene(),camera=new T.OrthographicCamera(-20,20,10,-10,.1,1600);
  const controls=new T.OrbitControls(camera,canvas),vec=(...v)=>new T.Vector3(...v);
  controls.minZoom=.63; controls.maxZoom=Math.max(5,Math.sqrt(n)*1.45);
  controls.minPolarAngle=.003; controls.maxPolarAngle=Math.PI*.49;
@@ -69,14 +69,16 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
    ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
  });
  const plane=new T.PlaneGeometry(),shade=new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false});
+ const pickGeo=new T.BoxGeometry(),pickMat=new T.MeshBasicMaterial({visible:false});
  function shadow(x,y,z,w,d){part(plane,x,y,z,w,d,1,white,-Math.PI/2)}
  function batch(geo,list){
-   const mesh=new T.InstancedMesh(geo,geo===plane?shade:mat,list.length);
-   mesh.frustumCulled=false;mesh.receiveShadow=mesh.castShadow=geo!==plane&&!dense;
+   const solid=geo!==plane&&geo!==pickGeo;
+   const mesh=new T.InstancedMesh(geo,geo===plane?shade:geo===pickGeo?pickMat:mat,list.length);
+   mesh.frustumCulled=false;mesh.receiveShadow=mesh.castShadow=solid&&!dense;
    mesh.userData.list=list;
    list.forEach((p,i)=>{
      p.mesh=mesh;p.i=i;mesh.setMatrixAt(i,p.m);
-     if(geo!==plane)mesh.setColorAt(i,tint.setHex(p.c===null?colors[0]:p.c));
+     if(solid)mesh.setColorAt(i,tint.setHex(p.c===null?colors[0]:p.c));
    });
    if(geo!==plane)pickables.push(mesh);scene.add(mesh);batches.push(mesh);
  }
@@ -148,40 +150,9 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
      if(!dense)for(let i=-16;i<=16;i+=2)b(i,.08,z,1.25,.025,.103,white);
    }
  }
- const shape=new T.Shape();
- shape.moveTo(-5,0);shape.lineTo(5,0);shape.lineTo(5,.83);shape.lineTo(4.47,1.94);shape.lineTo(-4.47,1.94);shape.lineTo(-5,.83);shape.closePath();
- const body=new T.ExtrudeGeometry(shape,{depth:2.04,bevelSegments:2,bevelSize:.085,bevelThickness:.085});
- body.translate(0,0,-1.02);
- function train(){
-   shadow(0,.286,0,13.23,3.99);b(0,.76,0,9.94,.43,2.07,ink);
-   part(body,0,1,0,1,1,1,null);b(0,3.02,0,8.86,.15,2.14,white);b(0,.58,0,3.7,.47,1.79,steel);
-   for(const s of [-1,1]){
-     b(0,1.54,s*1.113,9.98,.279,.026,white);b(0,1.27,s*1.115,9.98,.068,.026,yellow);
-     b(0,2.37,s*1.113,5.66,.8,.024,ink);
-     for(let i=-2;i<=2;i++)b(i*1.1,2.37,s*1.14,.91,.6,.032,0x38596c);
-     b(4.86*s,2.39,0,.076,.96,1.97,glass,0,0,s*.443);
-     b(4.91*s,2.38,0,.047,.98,.072,pale,0,0,s*.443);
-     b(5.098*s,1.54,0,.075,.295,2.08,white);b(5.06*s,.86,0,.16,.36,2.05,steel);b(5.29*s,.74,0,.48,.24,.51,ink);
-     for(const j of [-1,1]){
-       b(s*3.89,2.38,1.122*j,1.13,.86,.052,glass);
-       b(s*3.11,2.03,1.119*j,.08,1.76,.05,pale);b(s*3.53,2.48,1.155*j,.061,.64,.035,steel);
-       b(s*5.14,1.57,.721*j,.071,.194,.375,0xffefb7);b(s*5.16,.92,.741*j,.113,.23,.39,ink);
-       b(s*3.09,.69,j*1.019,2.52,.43,.18,steel);
-       for(let k=0;k<3;k++){
-         rod(s*(2.31+k*.798),.59,j*.95,.667,.259,.667,0x1c2a35,Math.PI/2);
-         rod(s*(2.31+k*.798),.59,j*1.095,.307,.073,.307,0x8094a1,Math.PI/2);
-       }
-     }
-   }
-   b(-.21,3.19,0,3.22,.22,1.54,steel);
-   for(let i=0;i<12;i++)b(-1.6+.255*i,3.31,0,.091,.048,1.39,pale);
-   for(const j of [-1,1]){
-     b(2.9,3.16,j*.54,1.9,.14,.16,ink);
-     beam([3.51,3.22,.49*j],[2.33,3.65,.49*j],.086,ink);
-     beam([2.33,3.65,.49*j],[3.37,4.02,.49*j],.074,0xb6432e);
-   }
-   b(3.37,4.04,0,.15,.081,1.55,ink);b(-3.32,3.17,0,1.46,.18,1.51,0xb6c6cf);
- }
+ const locos=rail&&!tiny?window.SSP3B.kopyala('lokomotif',n,{golge:!dense}):null;
+ if(locos){locos.adet(n);scene.add(locos.grup);}
+ function train(){shadow(0,.286,0,13.23,3.99);part(pickGeo,0,1.65,0,11,2.75,2.1,ink);}
 
  function other(){
    shadow(0,.09,0,13,4);
@@ -221,12 +192,16 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
  useScenario(scenario);
  model.resources.forEach((r,i)=>{
    const z=gap*Math.floor(i/cols)-Z,x=dense?(i%cols-(cols-1)/2)*17+1:Math.max(-4,Math.min(4,z*.46));
-   owner={id:r.id,x,z,parts:[],events:events.get(r.id),ready:(scenario.ready?.[r.id]??r.ready)+(r.transfer||0),transfer:r.transfer||0};
+   owner={id:r.id,i,x,z,parts:[],events:events.get(r.id),ready:(scenario.ready?.[r.id]??r.ready)+(r.transfer||0),transfer:r.transfer||0};
    states.push(owner);
    if(tiny){
      b(0,1.32,0,9,2.37,2.2,null);b(0,2.58,0,8.68,.19,2.26,pale);
      b(0,1.81,0,8.43,.7,2.24,ink);b(0,.61,0,9.21,.52,2.23,steel);
    }else if(rail)train();else other();
+   if(locos){
+     obj.position.set(x,.2785,z);obj.rotation.set(0,0,0);obj.scale.set(.69,.69,.69);obj.updateMatrix();
+     locos.yer(i,obj.matrix);locos.renk(i,tint.setHex(colors[0]));
+   }
    if(!dense){
      for(const s of [-1,1])b(0,.13,s*1.51,9.94,.073,.105,null);
    }
@@ -268,6 +243,10 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
      for(const p of st.parts){
        p.mesh.setMatrixAt(p.i,placed.multiplyMatrices(offset,p.m));
        if(colorChanged&&p.c===null)p.mesh.setColorAt(p.i,tint.setHex(colors[index]));
+     }
+     if(locos){
+       placed.makeScale(.69,.69,.69).setPosition(st.x+dx,.2785,st.z);
+       locos.yer(st.i,placed);if(colorChanged)locos.renk(st.i,tint.setHex(colors[index]));
      }
      st.sprite.position.set(st.x+dx-(depot?7.91:7.02),1.83,st.z);
    }
@@ -335,8 +314,8 @@ window.makeScene=function(canvas,model,scenario,onPick,onCamera){
  function dispose(){
    if(dead)return;dead=true;observer.disconnect();controls.removeEventListener('change',sync);controls.dispose();
    canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);
-   batches.forEach(m=>m.dispose());sprites.forEach(s=>s.material.dispose());
-   [mat,shade,cube,cyl,tree,body,plane,...textures].forEach(a=>a.dispose());
+   locos?.bitir();batches.forEach(m=>m.dispose());sprites.forEach(s=>s.material.dispose());
+   [mat,shade,cube,cyl,tree,pickGeo,pickMat,plane,...textures].forEach(a=>a.dispose());
    sun.shadow.dispose();renderer.dispose();
  }
  return {draw,useScenario,preset,getCamera,setCamera,stats,dispose};

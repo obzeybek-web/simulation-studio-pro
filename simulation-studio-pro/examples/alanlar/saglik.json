@@ -1,0 +1,91 @@
+{
+ "sema":"alan-1",
+ "ad":"saglik",
+ "baslik":"Poliklinik",
+ "aciklama":"Hekim sayısının bekleme süresine etkisini, kadro maliyetini ve beklemekten vazgeçen hastaların oranını inceleyin. Sayılar uydurmadır. Bu örnekler klinik karar vermek için kullanılmamalıdır.",
+ "sablonlar":[
+  {
+   "ad":"hekim-sayisi","baslik":"Bekleme hedefi için bir hekim daha gerekir mi?",
+   "parametreler":[
+    {"ad":"hekim","soz":"Mevcut hekim sayısı","tur":"tam","alt":1,"ust":4,"varsayilan":2},
+    {"ad":"aralik","soz":"Hasta gelişleri arasındaki ortalama süre (dk)","tur":"ondalik","alt":5,"ust":12,"varsayilan":6.5},
+    {"ad":"muayene","soz":"Ortalama muayene süresi (dk)","tur":"ondalik","alt":8,"ust":18,"varsayilan":12},
+    {"ad":"hedef","soz":"Ortalama bekleme süresinin üst sınırı (dk)","tur":"tam","alt":5,"ust":20,"varsayilan":10}],
+   "taslak":{
+    "sema":"taslak-1",
+    "soru":"Polikliniğe 240 dakika boyunca hasta geliyor. Gelişler arasında ortalama {aralik} dakika geçiyor. Muayene ortalama {muayene} dakika sürüyor. Poliklinikte {hekim} hekim çalışıyor. Bir hekim daha görevlendirmeyi düşünüyoruz. Ortalama bekleme süresi {hedef} dakikayı aşmasın. Bu hedefi sağlayan en küçük ekip hangisi?",
+    "model":{"sema":"model-1",
+     "kaynaklar":[{"ad":"Hekim","adet":2,"vardiya":null}],
+     "asamalar":[{"ad":"Muayene","kaynaklar":["Hekim"],"sinir":null}],
+     "turler":[{"ad":"Hasta","gelis":{"dagilim":"ustel","ortalama":6.5},"ilk":null,"sure":[{"dagilim":"ustel","ortalama":12}],"oncelik":1,"sabir":null}],
+     "isler":null,"kural":"sira","esitlik":"satir","tasma":true,"ufuk":240,"isinma":0,"tekrar":100,"tohum":1,
+     "karar":{"alan":"adet","kaynak":"Hekim","secenekler":[2,3]},
+     "olculer":[{"ad":"bekleme_ort","tur":null,"kaynak":null,"esik":null}],
+     "amac":{"yon":"kucult","olcu":{"ad":"kaynak_adedi","tur":null,"kaynak":"Hekim","esik":null}},
+     "kisitlar":[{"olcu":{"ad":"bekleme_ort","tur":null,"kaynak":null,"esik":null},"sinir":"en_cok","deger":10}]},
+    "dayanak":[
+     {"alan":"/ufuk","soz":"Polikliniğe 240 dakika","sira":1,"hesap":"240"},
+     {"alan":"/turler/0/gelis/ortalama","soz":"Gelişler arasında ortalama {aralik} dakika","sira":1,"hesap":"{aralik}"},
+     {"alan":"/turler/0/sure/0/ortalama","soz":"Muayene ortalama {muayene} dakika","sira":1,"hesap":"{muayene}"},
+     {"alan":"/kaynaklar/0/adet","soz":"Poliklinikte {hekim} hekim","sira":1,"hesap":"{hekim}"},
+     {"alan":"/karar/secenekler/0","soz":"Poliklinikte {hekim} hekim çalışıyor","sira":1,"hesap":"{hekim}"},
+     {"alan":"/karar/secenekler/1","soz":"Poliklinikte {hekim} hekim çalışıyor. Bir hekim daha","sira":1,"hesap":"{hekim}+1"},
+     {"alan":"/kisitlar/0/deger","soz":"Ortalama bekleme süresi {hedef} dakikayı aşmasın","sira":1,"hesap":"{hedef}"}],
+    "kullanilmayan":[],"varsayim":[],"eksik":[]}},
+  {
+   "ad":"en-ucuz-kadro","baslik":"Kayıt ve muayene için en ucuz kadro hangisi?",
+   "parametreler":[
+    {"ad":"aralik","soz":"Hasta gelişleri arasındaki ortalama süre (dk)","tur":"ondalik","alt":5,"ust":10,"varsayilan":6},
+    {"ad":"kayit","soz":"Ortalama kayıt süresi (dk)","tur":"ondalik","alt":2,"ust":5,"varsayilan":3.5},
+    {"ad":"muayene","soz":"Ortalama muayene süresi (dk)","tur":"ondalik","alt":8,"ust":14,"varsayilan":11}],
+   "taslak":{
+    "sema":"arama-1",
+    "soru":"Polikliniğe 240 dakika boyunca hasta geliyor. Gelişler arasında ortalama {aralik} dakika geçiyor. Her hasta önce kayıt yaptırıyor, sonra muayene oluyor. Kayıt ortalama {kayit} dakika, muayene ortalama {muayene} dakika sürüyor. Kayıtta en az 1, en çok 2 görevli çalışabilir. Muayenede en az 2, en çok 3 hekim çalışabilir. Bu süre için kayıt görevlisi başına 600 TL, hekim başına 1500 TL ödüyoruz. Başka gider yok. Hasta başına toplam bekleme süresi ortalama 10 dakikayı aşmasın. Bu hedefi sağlayan en ucuz kadro hangisi?",
+    "model":{"sema":"model-1",
+     "kaynaklar":[{"ad":"Kayıt görevlisi","adet":1,"vardiya":null},{"ad":"Hekim","adet":2,"vardiya":null}],
+     "asamalar":[{"ad":"Kayıt","kaynaklar":["Kayıt görevlisi"],"sinir":null},{"ad":"Muayene","kaynaklar":["Hekim"],"sinir":null}],
+     "turler":[{"ad":"Hasta","gelis":{"dagilim":"ustel","ortalama":6},"ilk":null,"sure":[{"dagilim":"ustel","ortalama":3.5},{"dagilim":"ustel","ortalama":11}],"oncelik":1,"sabir":null}],
+     "isler":null,"kural":"sira","esitlik":"satir","tasma":true,"ufuk":240,"isinma":0,"tekrar":100,"tohum":1,
+     "karar":null,"olculer":[{"ad":"bekleme_ort","tur":null,"kaynak":null,"esik":null}],"amac":null,"kisitlar":[]},
+    "arama":{"mod":"en_ucuz","para":"TL","kararlar":[{"tur":"adet","kaynak":"Kayıt görevlisi","alt":1,"ust":2,"maliyet":600},{"tur":"adet","kaynak":"Hekim","alt":2,"ust":3,"maliyet":1500}],
+     "sabit_maliyet":0,"hedefler":[{"olcu":{"ad":"bekleme_ort","tur":null,"kaynak":null,"esik":null},"sinir":"en_cok","deger":10}],"yon":null,"pareto":null,"duyarlilik":[],"bilgi":null},
+    "dayanak":[
+     {"alan":"/ufuk","soz":"Polikliniğe 240 dakika","sira":1,"hesap":"240"},
+     {"alan":"/turler/0/gelis/ortalama","soz":"Gelişler arasında ortalama {aralik} dakika","sira":1,"hesap":"{aralik}"},
+     {"alan":"/turler/0/sure/0/ortalama","soz":"Kayıt ortalama {kayit} dakika","sira":1,"hesap":"{kayit}"},
+     {"alan":"/turler/0/sure/1/ortalama","soz":"muayene ortalama {muayene} dakika","sira":1,"hesap":"{muayene}"},
+     {"alan":"/kaynaklar/0/adet","soz":"Kayıtta en az 1","sira":1,"hesap":"1"},
+     {"alan":"/kaynaklar/1/adet","soz":"Muayenede en az 2","sira":1,"hesap":"2"},
+     {"alan":"/arama/kararlar/0/alt","soz":"en az 1","sira":1,"hesap":"1"},
+     {"alan":"/arama/kararlar/0/ust","soz":"en çok 2 görevli","sira":1,"hesap":"2"},
+     {"alan":"/arama/kararlar/1/alt","soz":"en az 2","sira":1,"hesap":"2"},
+     {"alan":"/arama/kararlar/1/ust","soz":"en çok 3 hekim","sira":1,"hesap":"3"},
+     {"alan":"/arama/kararlar/0/maliyet","soz":"kayıt görevlisi başına 600 TL","sira":1,"hesap":"600"},
+     {"alan":"/arama/kararlar/1/maliyet","soz":"hekim başına 1500 TL","sira":1,"hesap":"1500"},
+     {"alan":"/arama/hedefler/0/deger","soz":"Hasta başına toplam bekleme süresi ortalama 10 dakikayı aşmasın","sira":1,"hesap":"10"}],
+    "kullanilmayan":[],"varsayim":[],"eksik":[]}},
+  {
+   "ad":"beklemekten-vazgecenler","baslik":"Hastaların ne kadarı beklemekten vazgeçiyor?",
+   "parametreler":[
+    {"ad":"hekim","soz":"Hekim sayısı","tur":"tam","alt":1,"ust":4,"varsayilan":2},
+    {"ad":"aralik","soz":"Hasta gelişleri arasındaki ortalama süre (dk)","tur":"ondalik","alt":4,"ust":10,"varsayilan":5.5},
+    {"ad":"muayene","soz":"Ortalama muayene süresi (dk)","tur":"ondalik","alt":8,"ust":18,"varsayilan":12},
+    {"ad":"sabir","soz":"Hastanın beklemeye razı olduğu süre (dk)","tur":"tam","alt":5,"ust":45,"varsayilan":20}],
+   "taslak":{
+    "sema":"taslak-1",
+    "soru":"Polikliniğe 240 dakika boyunca hasta geliyor. Gelişler arasında ortalama {aralik} dakika geçiyor. Poliklinikte {hekim} hekim çalışıyor. Muayene ortalama {muayene} dakika sürüyor. Hastalar {sabir} dakika içinde sıra gelmezse ayrılıyor. Gelen hastaların ne kadarı beklemekten vazgeçiyor? Sırada ortalama kaç hasta bekliyor?",
+    "model":{"sema":"model-1",
+     "kaynaklar":[{"ad":"Hekim","adet":2,"vardiya":null}],
+     "asamalar":[{"ad":"Muayene","kaynaklar":["Hekim"],"sinir":null}],
+     "turler":[{"ad":"Hasta","gelis":{"dagilim":"ustel","ortalama":5.5},"ilk":null,"sure":[{"dagilim":"ustel","ortalama":12}],"oncelik":1,"sabir":{"dagilim":"sabit","deger":20}}],
+     "isler":null,"kural":"sira","esitlik":"satir","tasma":true,"ufuk":240,"isinma":0,"tekrar":100,"tohum":1,
+     "karar":null,"olculer":[{"ad":"terk_pay","tur":null,"kaynak":null,"esik":null},{"ad":"kuyruk_ort","tur":null,"kaynak":null,"esik":null}],"amac":null,"kisitlar":[]},
+    "dayanak":[
+     {"alan":"/ufuk","soz":"Polikliniğe 240 dakika","sira":1,"hesap":"240"},
+     {"alan":"/turler/0/gelis/ortalama","soz":"Gelişler arasında ortalama {aralik} dakika","sira":1,"hesap":"{aralik}"},
+     {"alan":"/kaynaklar/0/adet","soz":"Poliklinikte {hekim} hekim","sira":1,"hesap":"{hekim}"},
+     {"alan":"/turler/0/sure/0/ortalama","soz":"Muayene ortalama {muayene} dakika","sira":1,"hesap":"{muayene}"},
+     {"alan":"/turler/0/sabir/deger","soz":"Hastalar {sabir} dakika içinde sıra gelmezse ayrılıyor","sira":1,"hesap":"{sabir}"}],
+    "kullanilmayan":[],"varsayim":[],"eksik":[]}}
+ ]
+}

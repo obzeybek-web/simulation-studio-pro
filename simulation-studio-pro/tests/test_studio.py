@@ -12,7 +12,8 @@ from unittest.mock import patch
 from xml.sax.saxutils import escape
 
 D = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(D/"scripts"))
+sys.path[:0]=[str(D/"scripts"),str(D/"tests")]
+import firsat_vaka as v
 import studio
 import reader
 import engine
@@ -92,7 +93,7 @@ class TestStudio(unittest.TestCase):
         self.assertEqual(res["run"],data["run"])
         with self.assertRaises(ValueError):
             studio.main(cmd)
-        (dest/"rapor.html").write_bytes(b"changed")
+        (dest/"rapor.yerel.html").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError,"Bütünlük"):
             studio.check_saved(dest)
 
@@ -106,12 +107,13 @@ class TestStudio(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"İZİN"):
             studio.main(cmd)
         with self.assertRaisesRegex(ValueError,"onay"):
-            studio.main(cmd+["--yerel-izin","--mod","C"])
+            v.ham(cmd+["--yerel-izin","--mod","C"])
         self.assertFalse(dest.exists())
-        studio.main(cmd+["--yerel-izin"])
+        v.ham(cmd+["--yerel-izin"])
         d=studio.check_saved(dest)
         self.assertEqual(d["mode"],"B")
-        self.assertNotIn(raw["title"],(dest/"rapor.html").read_text("utf8"))
+        for name in ("rapor.yerel.html","paylasim.html"):
+            self.assertNotIn(raw["title"],(dest/name).read_text("utf8"))
         alt=self.temp/"derin"
         studio.main(["dene","--mod","C","--kapsamli-onay","--cikti",str(alt)])
         c=studio.check_saved(alt)
@@ -138,7 +140,7 @@ class TestStudio(unittest.TestCase):
         path=self.temp/"depo.json"
         path.write_text(json.dumps(raw),encoding="utf8")
         out=self.temp/"expensive"
-        studio.main(["dene","--dosya",str(path),"--yerel-izin","--cikti",str(out)])
+        v.ham(["dene","--dosya",str(path),"--yerel-izin","--cikti",str(out)])
         d=studio.check_saved(out)
         self.assertIn(d["stats"]["recommendation"],["+".join(s["reserved"]) for s in d["scenarios"]])
         self.assertEqual(d["scenarios"][1]["reserved"],["A"])
@@ -160,14 +162,14 @@ class TestStudio(unittest.TestCase):
     def test_feedback(self):
         dest=self.temp/"case"
         studio.main(["dene","--ornek","depot","--cikti",str(dest)])
-        orig=studio.digest(dest/"karar.json")
+        orig=studio.digest(dest/"karar.yerel.json")
         cmd=["izle","--kayit",str(dest),"--not","Test","--durum"]
         with self.assertRaises(ValueError):
             studio.main(cmd+["gözlem"])
         for state in ("seçildi","kısmi","gözlem"):
             studio.main(cmd+[state])
-        self.assertEqual(orig,studio.digest(dest/"karar.json"))
-        self.assertEqual(len(list((dest/"izleme").glob("*.json"))),3)
+        self.assertEqual(orig,studio.digest(dest/"karar.yerel.json"))
+        self.assertEqual(len(list((dest/"izleme.yerel").glob("*.json"))),3)
 
     def test_100k_no_external_call(self):
         with patch("socket.socket.connect", side_effect=AssertionError("ağ")) as net, \

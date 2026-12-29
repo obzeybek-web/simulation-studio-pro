@@ -3,11 +3,12 @@ import sys
 import json
 import tempfile
 import unittest
-import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+import firsat_vaka as v
+import ic
 import lab
 import reader
 import routing
@@ -18,10 +19,6 @@ MIXED = ("1 bin 500", "1 BİN 500", "1bin 500", "bin 500", "bir milyon 500",
 
 
 class TimeNotation(unittest.TestCase):
-    def cli(self, *args):
-        return subprocess.run([sys.executable, "-B", "-X", "utf8",
-                               ROOT/"scripts"/"lab.py", *args], capture_output=True)
-
     def test_table(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp)/"süre.csv"
@@ -32,13 +29,13 @@ class TimeNotation(unittest.TestCase):
                     source.write_text("tür;kimlik;zaman;son;süre;uygun;geçiş;bilgi\n"
                                       "kaynak;A;5;5;;;0;0\n"
                                       f"görev;G;10;;{duration};A;;0\n", encoding="utf8")
-                    r = self.cli("kesfet", "--dosya", source, "--yerel-izin",
-                                 "--baslangic", "2027-01-01T00:00+03:00", "--kesim", cutoff)
-                    self.assertEqual(r.returncode, 0 if ok else 2, r.stderr)
+                    r = ic.calistir(["kesfet", "--dosya", source, "--yerel-izin",
+                                     "--baslangic", "2027-01-01T00:00+03:00", "--kesim", cutoff], sor=v.oneri)
+                    self.assertEqual(r.kod, 0 if ok else 2, r.hata)
                     if not ok:
-                        self.assertFalse(r.stdout)
+                        self.assertFalse(r.ekran or r.hata_kodu.startswith("SSP-ONAY"))
                     else:
-                        self.assertEqual(json.loads(r.stdout)["profile"]["tasks"], 1)
+                        self.assertEqual(json.loads(r.ekran)["profile"]["tasks"], 1)
 
     def test_grouped_text(self):
         for value in ("1 . 500", "1 , 500", "1\u200b500", "1’500", "1. 500", "1 500", "1\u00a0500", "1\u202f500", "1 000 500", "1\t500", "1.000", "1,000", *MIXED):

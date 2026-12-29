@@ -6,7 +6,12 @@ import sys
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.6.8"
+VERSION = "0.12.3-dev"
+ATOLYE = ("atolye-form", "atolye", "atolye-sina", "karne")
+ATOLYE_SECENEK = ("--ay", "--karne", "--uygulanan", "--cikti", "--kayit", "--ornek")
+KUTUPHANE = ("kutuphane", "kutuphane-kur", "kutuphane-sakla")
+KAPSAM = ("firsat", "model", "model-denetle", "canli", "eniyi", "eniyi-denetle", "pano", *KUTUPHANE, *ATOLYE, "kesfet", "dene", "yuk", "butce", "kuyruk", "form", "dogrula", "izle")  # Çıktısı kapıdan geçen komutlar. Yalnız ic.calistir ile koşar.
+YEREL = "--yalniz-yerel"
 
 
 def read(path):
@@ -89,18 +94,44 @@ def verify():
 
 
 
-def task(args):
-    """Normalize the supported flags without modifying the historical engine."""
+def yerel_istendi(args):
+    """Yalnız yerel seçeneği herhangi bir yerde, yanlış yazılmış olsa bile var mı. Varsa ekrana en çok hata kodu çıkar."""
+    return any(re.fullmatch(r"[-–—]+yaln[ıi]z[-_]?yerel\S*", x.replace("I", "ı").replace("İ", "i").lower()) for x in args)
+
+
+def onay_secenegi_yok(args):
+    import onay
+    import studio
+    if any(x.startswith("--onay") or x.partition("=")[0] in studio.KALKAN for x in args):
+        raise onay.OnayHatasi("SSP-ONAY-SECENEK")
+
+
+def studio_secenekleri(args):
+    """studio.py girişinin ve form'un seçenekleri. Aşağıdaki lab denetimleri (amaç, süre yazımı, tek seçenek) burada hiç olmadı. Yalnız kaldırılan onay seçeneklerine ve dosya yoluna bakılır."""
     import studio
     from comparison import local_path
-    items = []
-    singles = {"--kesim","--saniye","--mod","--amac","--yerel-izin","--kapsamli-onay","--dosya"}
+    onay_secenegi_yok(args)
+    if args[:1] == ["form"]:
+        require(args[1:] in ([], [YEREL]), "FORM · Yalnız --yalniz-yerel seçeneği kullanılabilir.")
+        args = studio.guided(len(args) > 1)
+    dosya = studio.ayristirici().parse_args(args).file
+    if dosya:
+        local_path(dosya)
+    return args
+
+
+def gorev_secenekleri(args):
+    """Normalize the supported flags without modifying the historical engine. Döner: studio seçenekleri ve ayrıştırılan amaç."""
+    from comparison import local_path
+    onay_secenegi_yok(args)
+    items, parsed = [], None
+    singles = {"--kesim","--saniye","--mod","--amac","--yerel-izin","--kapsamli-onay","--dosya",YEREL}
     seen = {}
     # argparse accepts long option abbreviations. Refuse these at the new boundary.
     names = set(("--dosya --ornek --yerel-izin --amac --baslangic --kesim --alan --aralik "
                  "--hazir --mod --kapsamli-onay --kaynak --erken --esik --tekrar --saniye "
                  "--tohum --cikti --kayit --durum --not --adet --parca --nokta --isci "
-                 "--izgara --ortak-gecikme --butce --teyit-payi --kayip --bilgi-bedeli --help").split())
+                 "--izgara --ortak-gecikme --butce --teyit-payi --kayip --bilgi-bedeli --help --yalniz-yerel").split())
     for token in args:
         if token.startswith("--"):
             name,sep,value = token.partition("=")
@@ -167,10 +198,14 @@ def task(args):
     if "--dosya" in seen:
         # Removing a default time option can move the file flag.
         local_path(items[items.index("--dosya")+1])
-    result = studio.main(items)
-    if goal and args[0] in ("yonlendir","kesfet"):
-        holder, key = (result, "intent") if args[0]=="yonlendir" else (result["profile"],"parsed")
-        if args[0]=="kesfet":
+    return items, parsed
+
+
+def niyet_ekle(komut, result, parsed):
+    """Ayrıştırılan amacı ham sonuca yazar."""
+    if komut in ("yonlendir","kesfet"):
+        holder, key = (result, "intent") if komut=="yonlendir" else (result["profile"],"parsed")
+        if komut=="kesfet":
             holder["no_add"]=parsed["yeni_kaynak_yasak"]
         holder["taslak"] = parsed
         holder[key].update(no_add=parsed["yeni_kaynak_yasak"],target=parsed["hedef"],
@@ -179,10 +214,24 @@ def task(args):
     return result
 
 
-def main(args):
+def task(args):
+    import studio
+    if args[0] == "form":
+        return studio.main(studio_secenekleri(args))
+    items, parsed = gorev_secenekleri(args)
+    result = studio.main(items)
+    return niyet_ekle(args[0], result, parsed) if parsed else result
+
+
+def izinler_tam(args):
     for name in args[1:]:
         if name.startswith('--') and any(k.startswith(name) and k!=name for k in ('--yerel-izin','--kapsamli-onay')):
             raise ValueError("İzinler kısaltılamaz.")
+
+
+def main(args):
+    """Ham sonuç. Kullanıcı dosyası isteyen kapsam komutları burada başlamaz, onay ic.calistir'den alınır."""
+    izinler_tam(args)
     if len(args)==1 and args[0]=="kontrol":
         return verify()
     if len(args)==2 and args[0]=="yorumla":
@@ -192,7 +241,25 @@ def main(args):
     if len(args)>=2 and args[0]=="panel":
         return build(Path(args[1]),args[2:])
     if not args:
-        return {"surum":VERSION,"komutlar":["saha-akis akis1","saha-akis-dogrula akis1","erken-uyari uyari1","erken-uyari-dogrula uyari1","yatirim yatirim1","yatirim-dogrula yatirim1","yatirim-butce","yatirim-belge KAYIT belge1","rams rams1","rams-dogrula rams1","rota rota1","rota-dogrula rota1","kaynak kesinti1","kaynak-dogrula kesinti1","saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+        return {"surum":VERSION,"komutlar":["firsat --dosya TABLO.csv --yerel-izin","firsat --ornek","model-denetle --dosya TASLAK.json --yerel-izin","model --dosya TASLAK.json --yerel-izin","model --ornek","atolye-form --cikti FORM.xlsx","atolye --dosya FORM.xlsx --yerel-izin --ay YYYY-AA --kesim YYYY-AA-GG","atolye --ornek","atolye-sina --dosya FORM.xlsx --yerel-izin","atolye-sina --ornek","karne --kayit KLASÖR --dosya FORM.xlsx --yerel-izin","saha-akis akis1","saha-akis-dogrula akis1","erken-uyari uyari1","erken-uyari-dogrula uyari1","yatirim yatirim1","yatirim-dogrula yatirim1","yatirim-butce","yatirim-belge KAYIT belge1","rams rams1","rams-dogrula rams1","rota rota1","rota-dogrula rota1","kaynak kesinti1","kaynak-dogrula kesinti1","saha deney1","saha-dogrula deney1","panel yeni.html","kiyas --dosya girdi.json --yerel-izin","coz cp-sat","coz highs","yorumla METİN","sor rail METİN","kontrol","yatirim","katalog","optimizasyon","tahmin","alan","yayin","dene","kuyruk","kesfet"]}
+    if args[0] in ("firsat", "model", "model-denetle"):
+        import firsat, model
+        return firsat.run(args[1:]) if args[0]=="firsat" else model.run(args)
+    if args[0] in KUTUPHANE:
+        import kutuphane
+        return kutuphane.run(args)
+    if args[0] == "pano":
+        import pano
+        return pano.run(args)
+    if args[0] == "canli":
+        import canli
+        return canli.run(args)
+    if args[0] in ("eniyi", "eniyi-denetle"):
+        import eniyi
+        return eniyi.run(args)
+    if args[0] in ATOLYE:
+        import atolye_komut
+        return atolye_komut.run(args)
     if args[0] in ("saha-akis", "saha-akis-dogrula"):
         from akis_report import run
         return run(args[1:], verify=args[0]=="saha-akis-dogrula")
@@ -245,33 +312,42 @@ def main(args):
     if args[0]=="yayin":
         import publish
         return publish.calistir(args[1:])
-    if args[0] in ("kesfet","dene","yuk","dogrula","izle","kuyruk","yonlendir","butce"):
+    if args[0] in ("kesfet","dene","yuk","dogrula","izle","kuyruk","yonlendir","butce","form"):
         return task(args)
     raise ValueError("Geçersiz istek. Komut listesi için lab.py çalıştırın.")
 
 
-def calistir(args):
-    """Komutu yürütür, çıkış kodunu döner. Kodlar eskisiyle aynıdır: 0 tamam, 1 eksik paket veya sınıflanmamış hata, 2 durdurulan işlem."""
-    import tani
-    # Yönlendirilen çıktının kodlaması bir harfi yazamazsa iş bittikten sonra hata verilmez, harf JSON kaçışıyla yazılır.
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(errors="ssp-json")
-    kayit = None
+def yazdir(sonuc):
+    """İç bölümün sonucunu ekrana yazan tek yer. Satır sonu her sistemde aynıdır."""
+    for akis, metin, hata in ((sys.stdout, sonuc.ekran, "ssp-json"), (sys.stderr, sonuc.hata, "backslashreplace")):
+        if metin:
+            if hasattr(akis, "reconfigure"):
+                akis.reconfigure(errors=hata, newline="\n")
+            akis.write(metin)
+            akis.flush()
+    return sonuc.kod
+
+
+def calistir(args, icten=False):
+    """Komutu yürütür, çıkış kodunu döner. icten: studio.py girişi, komut ne olursa olsun iç bölümden geçer ve lab seçenek denetimi koşmaz. Kodlar eskisiyle aynıdır: 0 tamam, 1 eksik paket veya sınıflanmamış hata, 2 durdurulan işlem."""
+    yerel, kayit = yerel_istendi(args), None
     try:
+        import tani
+        komut = args[2:3] if args[:1]==[tani.SECENEK] else args[:1]
+        # Yönlendirilen çıktının kodlaması bir harfi yazamazsa iş bittikten sonra hata verilmez, harf JSON kaçışıyla yazılır.
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(errors="ssp-json")
+        if icten or yerel or komut and komut[0] in KAPSAM:
+            import ic
+            return yazdir(ic.calistir(args, studio=icten))
         args, kayit = tani.ayir(args)
         print(json.dumps(main(args), ensure_ascii=False, allow_nan=False,indent=2))
         return 0
-    except KeyboardInterrupt:
-        print("İşlem kullanıcı tarafından durduruldu.",file=sys.stderr)
-        return 130
-    except Exception as error:
-        eski = isinstance(error, tani.ESKI)
-        t = tani.tani(error, args, VERSION)
-        ilk = ("İsteğe bağlı paket eksik. Belge ve çözücü bağımlılıkları için references/yenilikler.md dosyasını denetleyin."
-               if isinstance(error, ImportError) else "İşlem durdu. "+("Girdi, paket veya çıktı adını doğrulayın." if type(error)!=ValueError else
-               "Komutun birimlerini, yetkiyi, dosya türünü ve alanları doğrulayın."))
-        print(ilk+"\n"+tani.metin(t, None if kayit is None else tani.yaz(t, kayit)),file=sys.stderr)
-        return 2 if eski else 1
+    except (Exception, KeyboardInterrupt) as error:
+        import tani  # Ctrl+C yukarıdaki içe aktarma sırasında da gelebilir.
+        kod, metin, _ = tani.rapor(error, args, VERSION, kayit, yerel)
+        sys.stderr.write(metin)
+        return kod
 
 
 if __name__=="__main__":

@@ -1,0 +1,107 @@
+{
+ "sema": "arama-1",
+ "soru": "Bakım atölyesine 480 dakika boyunca Poisson sürecine göre iş geliyor. Ortalama geliş aralığı 10 dakika. Her iş önce ustada söküm ve onarımdan, sonra peronda son kontrolden geçiyor. İşlem süreleri bağımsız ve üstel dağılımlı. Söküm ve onarım ortalama 16 dakika, son kontrol ortalama 8 dakika sürüyor. Tüm işlerin önceliği 1 olsun ve işler geliş sırasıyla alınsın. Usta sayısı 2 ile 4, peron sayısı 1 ile 3 arasında değişebilir. Bu dönem için usta başına 900 TL, peron başına 600 TL ödüyoruz. Sabit gider 0 TL. İş başına toplam bekleme ortalama 8 dakikayı aşmasın. Bu hedefi en düşük maliyetle kaç usta ve kaç peronla tuttururuz? Maliyet ve ortalama bekleme için Pareto sınırını da göster. Usta başına maliyet %20, ortalama geliş aralığı %10 azalırsa veya artarsa öneri nasıl değişir? Her değişikliği ayrı dene. Ortalama geliş aralığı eşit olasılıkla 8, 10 veya 12 dakika olabiliyorsa bunu önceden bilmek ne kadar kazandırır? Bu hesapta ortalama beklemenin her dakikası için 200 TL ceza uygula. Isınma süresi 0 dakika, rastgele sayı tohumu 1 olsun. Her planı başlangıçta 30 kez dene.",
+ "model": {
+  "sema": "model-1",
+  "kaynaklar": [
+   {"ad": "Usta", "adet": 2, "vardiya": null},
+   {"ad": "Peron", "adet": 1, "vardiya": null}
+  ],
+  "asamalar": [
+   {"ad": "Söküm ve onarım", "kaynaklar": ["Usta"], "sinir": null},
+   {"ad": "Son kontrol", "kaynaklar": ["Peron"], "sinir": null}
+  ],
+  "turler": [
+   {
+    "ad": "Bakım",
+    "gelis": {"dagilim": "ustel", "ortalama": 10},
+    "ilk": null,
+    "sure": [
+     {"dagilim": "ustel", "ortalama": 16},
+     {"dagilim": "ustel", "ortalama": 8}
+    ],
+    "oncelik": 1,
+    "sabir": null
+   }
+  ],
+  "isler": null,
+  "kural": "sira",
+  "esitlik": "satir",
+  "tasma": true,
+  "ufuk": 480,
+  "isinma": 0,
+  "tekrar": 30,
+  "tohum": 1,
+  "karar": null,
+  "olculer": [
+   {"ad": "bekleme_ort", "tur": null, "kaynak": null, "esik": null},
+   {"ad": "doluluk", "tur": null, "kaynak": "Usta", "esik": null},
+   {"ad": "doluluk", "tur": null, "kaynak": "Peron", "esik": null}
+  ],
+  "amac": null,
+  "kisitlar": []
+ },
+ "arama": {
+  "mod": "en_ucuz",
+  "para": "TL",
+  "kararlar": [
+   {"tur": "adet", "kaynak": "Usta", "alt": 2, "ust": 4, "maliyet": 900},
+   {"tur": "adet", "kaynak": "Peron", "alt": 1, "ust": 3, "maliyet": 600}
+  ],
+  "sabit_maliyet": 0,
+  "hedefler": [
+   {
+    "olcu": {"ad": "bekleme_ort", "tur": null, "kaynak": null, "esik": null},
+    "sinir": "en_cok",
+    "deger": 8
+   }
+  ],
+  "yon": null,
+  "pareto": {
+   "yon": "kucult",
+   "olcu": {"ad": "bekleme_ort", "tur": null, "kaynak": null, "esik": null}
+  },
+  "duyarlilik": [
+   {"yol": "/arama/kararlar/0/maliyet", "yuzde": 20},
+   {"yol": "/turler/0/gelis/ortalama", "yuzde": 10}
+  ],
+  "bilgi": {
+   "yol": "/turler/0/gelis/ortalama",
+   "degerler": [8, 10, 12],
+   "olasilik": null,
+   "ceza": {
+    "olcu": {"ad": "bekleme_ort", "tur": null, "kaynak": null, "esik": null},
+    "birim": 200
+   }
+  }
+ },
+ "dayanak": [
+  {"alan": "/ufuk", "soz": "480 dakika boyunca", "sira": 1, "hesap": "480"},
+  {"alan": "/turler/0/gelis/ortalama", "soz": "Ortalama geliş aralığı 10 dakika", "sira": 1, "hesap": "10"},
+  {"alan": "/turler/0/sure/0/ortalama", "soz": "Söküm ve onarım ortalama 16 dakika", "sira": 1, "hesap": "16"},
+  {"alan": "/turler/0/sure/1/ortalama", "soz": "son kontrol ortalama 8 dakika", "sira": 1, "hesap": "8"},
+  {"alan": "/turler/0/oncelik", "soz": "önceliği 1", "sira": 1, "hesap": "1"},
+  {"alan": "/kaynaklar/0/adet", "soz": "Usta sayısı 2 ile 4", "sira": 1, "hesap": "2"},
+  {"alan": "/kaynaklar/1/adet", "soz": "peron sayısı 1 ile 3", "sira": 1, "hesap": "1"},
+  {"alan": "/arama/kararlar/0/alt", "soz": "Usta sayısı 2 ile 4", "sira": 1, "hesap": "2"},
+  {"alan": "/arama/kararlar/0/ust", "soz": "Usta sayısı 2 ile 4", "sira": 1, "hesap": "4"},
+  {"alan": "/arama/kararlar/1/alt", "soz": "peron sayısı 1 ile 3", "sira": 1, "hesap": "1"},
+  {"alan": "/arama/kararlar/1/ust", "soz": "peron sayısı 1 ile 3", "sira": 1, "hesap": "3"},
+  {"alan": "/arama/kararlar/0/maliyet", "soz": "usta başına 900 TL", "sira": 1, "hesap": "900"},
+  {"alan": "/arama/kararlar/1/maliyet", "soz": "peron başına 600 TL", "sira": 1, "hesap": "600"},
+  {"alan": "/arama/sabit_maliyet", "soz": "Sabit gider 0 TL", "sira": 1, "hesap": "0"},
+  {"alan": "/arama/hedefler/0/deger", "soz": "toplam bekleme ortalama 8 dakikayı aşmasın", "sira": 1, "hesap": "8"},
+  {"alan": "/arama/duyarlilik/0/yuzde", "soz": "Usta başına maliyet %20", "sira": 1, "hesap": "20"},
+  {"alan": "/arama/duyarlilik/1/yuzde", "soz": "ortalama geliş aralığı %10", "sira": 1, "hesap": "10"},
+  {"alan": "/arama/bilgi/degerler/0", "soz": "eşit olasılıkla 8, 10 veya 12 dakika", "sira": 1, "hesap": "8"},
+  {"alan": "/arama/bilgi/degerler/1", "soz": "eşit olasılıkla 8, 10 veya 12 dakika", "sira": 1, "hesap": "10"},
+  {"alan": "/arama/bilgi/degerler/2", "soz": "eşit olasılıkla 8, 10 veya 12 dakika", "sira": 1, "hesap": "12"},
+  {"alan": "/arama/bilgi/ceza/birim", "soz": "200 TL ceza", "sira": 1, "hesap": "200"},
+  {"alan": "/isinma", "soz": "Isınma süresi 0 dakika", "sira": 1, "hesap": "0"},
+  {"alan": "/tohum", "soz": "rastgele sayı tohumu 1", "sira": 1, "hesap": "1"},
+  {"alan": "/tekrar", "soz": "başlangıçta 30 kez dene", "sira": 1, "hesap": "30"}
+ ],
+ "kullanilmayan": [],
+ "varsayim": [],
+ "eksik": []
+}

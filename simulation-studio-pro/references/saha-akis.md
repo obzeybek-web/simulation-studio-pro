@@ -1,6 +1,6 @@
 # Döner köprü, manevra, ambar, kritik parça ve serbest bırakma aynı saatte
 
-0.6.8 ile eklenen yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın.
+0.6.8 ile eklenen yerel ve sentetik P3 deneyi. 0.6.9-dev yalnız 3B görünümü genişletti, 0.12.3-dev hesabı değiştirmedi; araç, köprü ve görevli gövdelerini ortak modellere bağladı ve ilk ekranı kısalttı. Python 3.12 ile bu paketin skill dizininde çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py saha-akis akis1
@@ -61,6 +61,21 @@ Yazmadan önce ayrı bir olay izi denetimi yer, açı, süre, vardiya, yetki, y�
 | `kapida` | Ufuk sonunda kabul edilmemiş ikmal |
 
 `saha-akis.json` girdiyi, girdi ve kod özetlerini, bütün senaryoları ve deney kimliğini taşır. HTML aynı kaydı gösterir. 3B yerleşim ve ara pozlar temsilidir, durumlar kayıttandır.
+
+### Kamera, ışık ve hava
+
+| Seçim | Seçenekler |
+|---|---|
+| Kamera | Genel bakış, birinci şahıs, üçüncü şahıs. İki sahne aynı saati ve aynı bağıl pozu kullanır |
+| Kimin yerinden | Köprü başındaki sabit gözlemci, lokomotif kabini veya çalışan. Listede bütün düzenlerin çalışanları vardır. Seçilen kişi o düzende yoksa ya da o saatte sahada değilse genel bakış kalır ve bu yazılır |
+| Işık | Saate göre gece ve gündüz veya sabit gündüz. Sabit gündüz ve açık hava 0.6.8 görüntüsünün aynısıdır |
+| Hava | Açık, yağmur, sis, gün içinde değişen örnek |
+
+Hepsi yalnız görüntüdür. Hiçbir süreyi, olayı veya kararı değiştirmez ve `saha-akis.json` dosyasına yazılmaz. Her kare yalnız saatten hesaplanır, geri sarınca aynı görüntü çıkar. Saat durunca yağmur da durur.
+
+Çevre ışığı bu sayfada hesaplanan doğrusal bir göktür, fotoğraf veya ölçüm değildir. Beyazın çok üstüne çıkan değerler yalnız gündüz açık havada, güneşin çevresinde bulunur. Gece ve yağmurda gök bu anlamda yüksek aralıklı değildir. Gün doğumu 06.00 ve gün batımı 18.00 varsayımdır.
+
+Saatli ışıkta, yağmurda ve şahıs kameralarında aynı yüzeyli parçalar tek seferde çizilir ve sönük ışık hesaplanmaz. Bu yalnız ekran kartının yükünü azaltır, ayrıntı ve çözünürlük düşürülmez. Akıcılık yine bilgisayara ve o andaki yüke bağlıdır.
 
 ## Örnekte sonuç hangi koşulda değişir?
 

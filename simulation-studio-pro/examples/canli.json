@@ -1,0 +1,239 @@
+{
+ "sema": "taslak-1",
+ "soru": "Bakım atölyesinde kabul peronu 1 hattır, onarım 2 hatlı onarım holünde ya da 1 hatlı ek holde yapılır. Lokomotif ortalama 90 dakikada bir, vagon ortalama 120 dakikada bir gelir. Kabul lokomotifte ortalama 20 dakika, vagonda ortalama 15 dakika sürer. Onarım lokomotifte ortalama 100 dakika, vagonda ortalama 80 dakika sürer. Ek hol 1440 dakikalık her günün 480. dakikasından 1200. dakikasına kadar açıktır. Hatlar 5 gün izlensin. Onarım holü 1, 2 ya da 3 hat olsa ortalama bekleme ne kadar olur, 240 dakikadan çok bekleyenlerin payı ne olur? Ortalama bekleme en az olsun.",
+ "model": {
+  "sema": "model-1",
+  "kaynaklar": [
+   {
+    "ad": "Kabul peronu",
+    "adet": 1,
+    "vardiya": null
+   },
+   {
+    "ad": "Onarım holü",
+    "adet": 2,
+    "vardiya": null
+   },
+   {
+    "ad": "Ek hol",
+    "adet": 1,
+    "vardiya": {
+     "dongu": 1440,
+     "acik": [
+      [
+       480,
+       1200
+      ]
+     ]
+    }
+   }
+  ],
+  "asamalar": [
+   {
+    "ad": "Kabul",
+    "kaynaklar": [
+     "Kabul peronu"
+    ],
+    "sinir": null
+   },
+   {
+    "ad": "Onarım",
+    "kaynaklar": [
+     "Onarım holü",
+     "Ek hol"
+    ],
+    "sinir": null
+   }
+  ],
+  "turler": [
+   {
+    "ad": "Lokomotif",
+    "gelis": {
+     "dagilim": "ustel",
+     "ortalama": 90
+    },
+    "ilk": null,
+    "sure": [
+     {
+      "dagilim": "ustel",
+      "ortalama": 20
+     },
+     {
+      "dagilim": "ustel",
+      "ortalama": 100
+     }
+    ],
+    "oncelik": 1,
+    "sabir": null
+   },
+   {
+    "ad": "Vagon",
+    "gelis": {
+     "dagilim": "ustel",
+     "ortalama": 120
+    },
+    "ilk": null,
+    "sure": [
+     {
+      "dagilim": "ustel",
+      "ortalama": 15
+     },
+     {
+      "dagilim": "ustel",
+      "ortalama": 80
+     }
+    ],
+    "oncelik": 1,
+    "sabir": null
+   }
+  ],
+  "isler": null,
+  "kural": "sira",
+  "esitlik": "satir",
+  "tasma": true,
+  "ufuk": 7200,
+  "isinma": 0,
+  "tekrar": 100,
+  "tohum": 1,
+  "karar": {
+   "alan": "adet",
+   "kaynak": "Onarım holü",
+   "secenekler": [
+    1,
+    2,
+    3
+   ]
+  },
+  "olculer": [
+   {
+    "ad": "bekleme_ort",
+    "tur": null,
+    "kaynak": null,
+    "esik": null
+   },
+   {
+    "ad": "asan_pay",
+    "tur": null,
+    "kaynak": null,
+    "esik": 240
+   }
+  ],
+  "amac": {
+   "yon": "kucult",
+   "olcu": {
+    "ad": "bekleme_ort",
+    "tur": null,
+    "kaynak": null,
+    "esik": null
+   }
+  },
+  "kisitlar": []
+ },
+ "dayanak": [
+  {
+   "alan": "/kaynaklar/0/adet",
+   "soz": "kabul peronu 1 hattır",
+   "sira": 1,
+   "hesap": "1"
+  },
+  {
+   "alan": "/kaynaklar/1/adet",
+   "soz": "2 hatlı onarım holünde",
+   "sira": 1,
+   "hesap": "2"
+  },
+  {
+   "alan": "/kaynaklar/2/adet",
+   "soz": "1 hatlı ek holde",
+   "sira": 1,
+   "hesap": "1"
+  },
+  {
+   "alan": "/kaynaklar/2/vardiya/dongu",
+   "soz": "1440 dakikalık",
+   "sira": 1,
+   "hesap": "1440"
+  },
+  {
+   "alan": "/kaynaklar/2/vardiya/acik/0/0",
+   "soz": "480. dakikasından",
+   "sira": 1,
+   "hesap": "480"
+  },
+  {
+   "alan": "/kaynaklar/2/vardiya/acik/0/1",
+   "soz": "1200. dakikasına",
+   "sira": 1,
+   "hesap": "1200"
+  },
+  {
+   "alan": "/turler/0/gelis/ortalama",
+   "soz": "ortalama 90 dakikada",
+   "sira": 1,
+   "hesap": "90"
+  },
+  {
+   "alan": "/turler/1/gelis/ortalama",
+   "soz": "ortalama 120 dakikada",
+   "sira": 1,
+   "hesap": "120"
+  },
+  {
+   "alan": "/turler/0/sure/0/ortalama",
+   "soz": "ortalama 20 dakika",
+   "sira": 1,
+   "hesap": "20"
+  },
+  {
+   "alan": "/turler/1/sure/0/ortalama",
+   "soz": "ortalama 15 dakika",
+   "sira": 1,
+   "hesap": "15"
+  },
+  {
+   "alan": "/turler/0/sure/1/ortalama",
+   "soz": "ortalama 100 dakika",
+   "sira": 1,
+   "hesap": "100"
+  },
+  {
+   "alan": "/turler/1/sure/1/ortalama",
+   "soz": "ortalama 80 dakika",
+   "sira": 1,
+   "hesap": "80"
+  },
+  {
+   "alan": "/ufuk",
+   "soz": "5 gün",
+   "sira": 1,
+   "hesap": "5*24*60"
+  },
+  {
+   "alan": "/karar/secenekler/0",
+   "soz": "1, 2 ya da 3 hat",
+   "sira": 1,
+   "hesap": "1"
+  },
+  {
+   "alan": "/karar/secenekler/1",
+   "soz": "1, 2 ya da 3 hat",
+   "sira": 1,
+   "hesap": "2"
+  },
+  {
+   "alan": "/karar/secenekler/2",
+   "soz": "1, 2 ya da 3 hat",
+   "sira": 1,
+   "hesap": "3"
+  },
+  {
+   "alan": "/olculer/1/esik",
+   "soz": "240 dakikadan çok",
+   "sira": 1,
+   "hesap": "240"
+  }
+ ],
+ "kullanilmayan": [],
+ "varsayim": [],
+ "eksik": []
+}

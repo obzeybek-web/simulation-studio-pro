@@ -1,6 +1,6 @@
 # Filo büyürken yatırım takvimi
 
-0.6.6 ile eklenen, 0.6.8 paketinde hesabı değişmeyen modeller `filo-1.1` ve `filo-yatirim-1.2`. Yalnız yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın.
+0.6.6 ile eklenen, 0.12.3-dev paketinde hesabı değişmeyen modeller `filo-1.1` ve `filo-yatirim-1.2`. Yalnız yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın.
 
 ```powershell
 python -B -X utf8 scripts/lab.py yatirim-butce

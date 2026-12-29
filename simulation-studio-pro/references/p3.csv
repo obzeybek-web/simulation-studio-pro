@@ -36,13 +36,13 @@ SSP-335;Yatırım sorusu;Y3;Sentetik;study.py, site_plan.py, site.html, test_sit
 SSP-337;Beş yıllık yatırım ve karşılaştırma;Y3;Sentetik;study.py, site_plan.py, site.html, test_site.py. yatirim.py, yatirim_report.py, yatirim.html, test_yatirim.py, eşlenmiş geleceklerde kıyas. kip.py + test_kip.py, taze geleceklerde ek tekrar;Yetkili gerçek girdi, gerçekleşen hizmet ve doğrulanmış maliyet
 SSP-61;Fotogerçekçi modelleme;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
 SSP-63;Gerçekçi metal, beton, cam ve diğer yüzeyler;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
-SSP-65;HDRI çevresel aydınlatma;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-65;HDRI çevresel aydınlatma;V3;Kısmi;akis-sahne.js, saatten hesaplanan 256'lık doğrusal RGBA16F gök küpü ve ondan süzülen çevre haritası, ışık ve yansımada kullanılır. 1'in çok üstündeki değerler yalnız gündüz açık gökte, güneşin çevresindedir (öğlen en çok 65, gün doğumunda 24). Gece açık gökte en çok 0,11 ve yağmurlu öğlede 1,4'tür. Baştaki 100 hedefi sağlanmadı. Fotoğraf veya ölçüm kaynaklı HDRI değildir, desteksiz aygıtta düz ışık;Ölçülmüş HDRI ve kalibre ışık, bağımsız görsel ve cihaz sınaması
 SSP-66;Yansıma, kırılma ve atmosfer efektleri;V3;Kısmi;yard.js temsili malzeme, çevre rengi ve gölge;Ölçülü malzeme ve kalibre ışık, kırılma, profesyonel renk ve referans karşılaştırması
-SSP-67;Gece-gündüz döngüsü;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
-SSP-68;Hava koşulları;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-67;Gece-gündüz döngüsü;V3;Kısmi;akis-sahne.js, akis.html. Güneş yönü, gökyüzü, gölge ve lambalar olay saatine bağlı, basamaksız geçer, geri sarınca aynı görüntü çıkar. Temsili 40° enlem ve ekinoks günü;Gerçek tarih, konum ve aydınlatma ölçüsü, bağımsız görsel ve cihaz sınaması
+SSP-68;Hava koşulları;V3;Kısmi;akis-sahne.js, akis.html. Açık, yağmur, sis ve gün içinde değişen örnek, yalnız görüntü ve saatten hesaplanır. Süre, görüş veya fren etkisi hesaplanmaz;Hava verisi ve işe etkisinin doğrulanması, bağımsız görsel ve cihaz sınaması
 SSP-81;Sinematik kamera;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
 SSP-82;Drone kamerası;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
-SSP-83;Birinci ve üçüncü şahıs görünümü;V3;Açık;Teslim kanıtı yok;Bağımsız görsel ve cihaz sınaması
+SSP-83;Birinci ve üçüncü şahıs görünümü;V3;Kısmi;akis-sahne.js, akis.html. İki sahnede aynı saat ve aynı bağıl pozla gözlemci, lokomotif ve bütün düzenlerin çalışanları için birinci ve üçüncü şahıs, tek basışla varsayılana dönüş. Serbest yürüme yok;Ölçülü yerleşim ve göz yüksekliği, bağımsız görsel ve cihaz sınaması
 SSP-87;Otomatik kamera hareketleri;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
 SSP-88;Akıllı sahne geçişleri;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.
 SSP-89;Otomatik animasyon senaryosu oluşturma;V3;Kısmi;yard.js, blender_site.py, capture_site.js;Yıl kesitlerinde hareketli kamera var. Gerçek drone ve uyarlamalı kurgu yok.

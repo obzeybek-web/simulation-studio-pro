@@ -33,7 +33,7 @@ el('terms').textContent='Yıllık izin verilen açık '+fmt(site.sinir)+' iş. O
 let sec=6.2,topView=false,paused=true,frame=0,stamp=0,lastKey='',views=[];
 function createAsset(canvas){
  const T=window.THREE, scene=new T.Scene(),camera=new T.OrthographicCamera(-60,60,32,-32,.1,500);
- const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+ const renderer=window.SSP3B.cizici({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setClearColor(0xd6e1e2);
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
  const sun=new T.DirectionalLight(0xfff1d6,2.35);
@@ -50,6 +50,8 @@ function createAsset(canvas){
  const env=new T.DataTexture(sky,64,32);env.mapping=T.EquirectangularReflectionMapping;
  env.colorSpace=T.SRGBColorSpace;env.needsUpdate=true;scene.environment=env;scene.environmentIntensity=.42;
  const groups=[new T.Group(),new T.Group(),new T.Group()];groups.forEach(g=>scene.add(g));
+ const locos=[4,1,1].map((n,p)=>{const k=window.SSP3B.kopyala('lokomotif',n,{golge:true});k.adet(n);groups[p].add(k.grup);return k});
+ const locoIdx=[0,0,0],locoMat=new T.Matrix4();
  const boxGeo=new T.BoxGeometry(1,1,1), wheelGeo=new T.CylinderGeometry(.5,.5,1,16);
  const batches=new Map(),materials=new Map();let phase=0;
  function part(color,x,y,z,l,h,w,tyre=false,metal=0.14){
@@ -84,28 +86,9 @@ function createAsset(canvas){
   for(let a=-1;a<=1;a+=2)for(let x=-39;x<-17;x+=2){
    part(0x577484,x,3.35,z+a*3.35,1.52,1.1,.1,false,.48);
   }
-  function loco(cx,base){
-   const coat=base?c:0xb55029,roof=0x637783;
-   part(0x263944,cx,1.28,z,17,.42,3);part(coat,cx,2.5,z,16.5,2.18,2.92);
-   part(yellow,cx,1.95,z,16.58,.31,3);
-   part(roof,cx,3.75,z,13,.32,2.8);
-   for(const s of [-1,1]){
-    part(coat,cx+s*6.89,3.55,z,2.76,1.46,2.96);
-    part(glass,cx+s*6.97,3.64,z,2.26,.88,3,false,.42);
-    part(glass,cx+s*8.29,3.56,z,.1,.94,2.67,false,.42);
-    part(white,cx+s*8.36,3.58,z,.08,1,.12);part(white,cx+s*6.93,4.39,z,2.98,.26,3);
-    part(0x263439,cx+s*5,.9,z,4.42,.64,2.43);
-    for(const dz of [-1,1]){
-     for(const off of [-1.5,0,1.5])part(iron,cx+s*5+off,.8,z+dz*.78,1,1,.38,true,.45);
-     part(0xffe1aa,cx+s*8.32,2.35,z+dz,.21,.38,.36);
-     part(0x273a44,cx+s*8.34,1.3,z+dz,.32,.24,.43);
-     for(let k=0;k<8;k++)part(0x244052,cx+s*(1.5+k*.39),3,z+dz*1.48,.23,.86,.065);
-    }
-    part(0x344953,cx+s*2.94,3.99,z,3.1,.22,1.9);
-    for(let k=0;k<5;k++)part(0x8094a0,cx+s*(1.8+k*.56),4.14,z,.22,.1,1.72);
-   }
-  }
-  loco([5,0,9,-3,5,5][j],j!==2);
+  const li=locoIdx[phase]++;
+  locos[phase].yer(li,locoMat.makeTranslation([5,0,9,-3,5,5][j],.32,z));
+  locos[phase].renk(li,j!==2?c:0xb55029);
   for(const x of [-12,26]){
    part(0x586670,x,.37,z+2.6,2.4,.7,.92);part(yellow,x,.81,z+2.6,2.45,.2,.97);
   }
@@ -134,7 +117,7 @@ function createAsset(canvas){
   camera.lookAt(0,1,0);camera.updateProjectionMatrix();renderer.render(scene,camera);
  }
  return {render,stats:()=>({stage:prior,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles}),
-  dispose(){scene.traverse(o=>{if(o.isInstancedMesh)o.dispose()});materials.forEach(m=>m.dispose());boxGeo.dispose();wheelGeo.dispose();env.dispose();sun.shadow.dispose();renderer.dispose()}};
+  dispose(){locos.forEach(k=>k.bitir());scene.traverse(o=>{if(o.isInstancedMesh)o.dispose()});materials.forEach(m=>m.dispose());boxGeo.dispose();wheelGeo.dispose();env.dispose();sun.shadow.dispose();renderer.dispose()}};
 }
 function update(t){
  sec=Math.max(0,Math.min(10,t));

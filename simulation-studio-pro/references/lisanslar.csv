@@ -1,0 +1,27 @@
+ad;surum;lisans;nerede;zorunlu
+SimPy;4.1.2;MIT;assets/LICENSE-simpy.txt. Gömülü: scripts/simpy. Sürüm ve lisans ayrıca pypi.org/pypi/simpy/4.1.2 kaydı, license ve classifiers;evet
+Three.js;r187;MIT;assets/LICENSE-three.txt. Gömülü: assets/three.min.js (OrbitControls ile), başındaki SPDX satırı da MIT der. Sürüm: dosyadaki REVISION;evet
+reportlab;4.4.9;BSD;İçe aktarma: reportlab, scripts/publish.py ve tests. Lisans: pypi.org/pypi/reportlab/4.4.9 kaydı, license ve classifiers. BSD türünün madde sayısı kayıtta yazmaz;hayır
+python-docx;1.2.0;MIT;İçe aktarma: docx, scripts/publish.py ve tests. Lisans: pypi.org/pypi/python-docx/1.2.0 kaydı, license ve classifiers;hayır
+python-pptx;1.0.2;MIT;İçe aktarma: pptx, scripts/publish.py ve tests. Lisans: pypi.org/pypi/python-pptx/1.0.2 kaydı, license ve classifiers;hayır
+XlsxWriter;3.2.9;BSD-2-Clause;İçe aktarma: xlsxwriter, scripts/publish.py ve tests. python-pptx bağımlılığı (requires_dist). Lisans: pypi.org/pypi/XlsxWriter/3.2.9 kaydı, license ve classifiers;hayır
+Pillow;13.0.0;MIT-CMU;İçe aktarma: PIL, scripts/publish.py. reportlab ve python-pptx bağımlılığı (requires_dist). Lisans: pypi.org/pypi/Pillow/13.0.0 kaydı, license_expression;hayır
+openpyxl;3.1.5;MIT;İçe aktarma: openpyxl, yalnız tests. Lisans: kurulu paketin openpyxl-3.1.5.dist-info/METADATA ve LICENCE.rst dosyası;hayır
+et_xmlfile;2.0.0;MIT;openpyxl bağımlılığı (openpyxl METADATA, Requires-Dist). Lisans: kurulu paketin et_xmlfile-2.0.0.dist-info/METADATA ve LICENCE.rst dosyası. Python kitaplığından alınan bölüm için LICENCE.python;hayır
+pypdf;6.21.4;BSD-3-Clause;İçe aktarma: pypdf, yalnız tests. Lisans: pypi.org/pypi/pypdf/6.21.4 kaydı, license_expression;hayır
+ortools;9.15.6755;Apache-2.0;İçe aktarma: ortools.sat.python, scripts/solvers.py. Lisans: pypi.org/pypi/ortools/9.15.6755 kaydı, license ve classifiers;hayır
+highspy;1.16.1;MIT;İçe aktarma: highspy, scripts/solvers.py. Lisans: pypi.org/pypi/highspy/1.16.1 kaydı, license_expression;hayır
+charset-normalizer;3.5.1;MIT;reportlab bağımlılığı (requires_dist). Lisans: pypi.org/pypi/charset-normalizer/3.5.1 kaydı, license;hayır
+lxml;6.2.1;BSD-3-Clause;python-docx ve python-pptx bağımlılığı (requires_dist, >=3.1.0). Lisans: pypi.org/pypi/lxml/6.2.1 kaydı, license;hayır
+typing_extensions;4.16.0;PSF-2.0;python-docx, python-pptx ve ortools bağımlılığı (requires_dist), pypdf için yalnız Python < 3.11. Lisans: kurulu paketin typing_extensions-4.16.0.dist-info/METADATA dosyası, License-Expression;hayır
+numpy;2.5.3;BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0;ortools, highspy ve pandas bağımlılığı (requires_dist). Lisans: kurulu paketin numpy-2.5.3.dist-info/METADATA dosyası, License-Expression;hayır
+pandas;3.0.6;BSD-3-Clause;ortools bağımlılığı (requires_dist, >=2.0.0). Lisans: kurulu paketin pandas-3.0.6.dist-info/METADATA ve LICENSE dosyası;hayır
+python-dateutil;2.9.0.post0;Apache-2.0 / BSD (ikili);pandas bağımlılığı (pandas METADATA, Requires-Dist). Lisans: kurulu paketin python_dateutil-2.9.0.post0.dist-info/METADATA ve LICENSE dosyası;hayır
+six;1.17.0;MIT;python-dateutil bağımlılığı (python-dateutil METADATA, Requires-Dist). Lisans: kurulu paketin six-1.17.0.dist-info/METADATA dosyası;hayır
+tzdata;2026.4;Apache-2.0;pandas bağımlılığı, Windows (pandas METADATA, Requires-Dist). Lisans: kurulu paketin tzdata-2026.4.dist-info/METADATA dosyası;hayır
+absl-py;2.5.1;Apache-2.0;ortools bağımlılığı (requires_dist, >=2.0.0). Lisans: pypi.org/pypi/absl-py/2.5.1 kaydı, license_expression ve classifiers;hayır
+immutabledict;4.3.1;MIT;ortools bağımlılığı (requires_dist, >=3.0.0). Lisans: pypi.org/pypi/immutabledict/4.3.1 kaydı, license_expression;hayır
+protobuf;6.33.5;BSD-3-Clause;ortools bağımlılığı (requires_dist, >=6.33.1, <6.34). Lisans: pypi.org/pypi/protobuf/6.33.5 kaydı, license;hayır
+Blender;5.3.1;GPL-3.0-or-later;Dış araç, paketle dağıtılmaz. İçe aktarma: bpy, bmesh, mathutils, scripts/blender_site.py ve scripts/encode_site.py. Lisans: kurulu programın license/license.md ve copyright.txt dosyası;hayır
+playwright-core;1.66.0;Apache-2.0;Yalnız yapım: scripts/capture_site.js. Lisans: registry.npmjs.org/playwright-core/1.66.0 kaydı, license;hayır
+esbuild;0.25.12;MIT;Yalnız yapım: assets/three.min.js paketlenirken. Lisans: registry.npmjs.org/esbuild/0.25.12 kaydı, license;hayır

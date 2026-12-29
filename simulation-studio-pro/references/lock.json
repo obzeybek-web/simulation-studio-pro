@@ -1,9 +1,10 @@
 {
-  "version": "0.6.8",
+  "version": "0.12.3-dev",
   "format": "local-1",
   "runtime": [
     "CPython 3.12.10 · standard library · PSF-2.0 · external",
-    "Three.js r187 · bundled classic IIFE with OrbitControls · MIT · assets/LICENSE-three.txt"
+    "Three.js r187 · bundled classic IIFE with OrbitControls · MIT · assets/LICENSE-three.txt",
+    "SimPy 4.1.2 · bundled unmodified in scripts/simpy · MIT · assets/LICENSE-simpy.txt"
   ],
   "build_only": [
     "esbuild 0.25.12",
@@ -12,11 +13,15 @@
   "files": [
     {
       "file": "SKILL.md",
-      "sha256": "71d71c88250a8a6101fc427404eb5d8a60f87b40f83e80f538a7d4e8742af105"
+      "sha256": "85cd1bf9d1947293db44546794fead81faa65af31f0af10f89f2f501a6c57bb8"
     },
     {
       "file": "agents/openai.yaml",
-      "sha256": "122db69a67f85aa7c5d28a12f1b5140a8e5ef7f695668747d33cc1973fb314b3"
+      "sha256": "1ab69e314f85388da89686a2f09d3f2fb5f15fda1606f6878b0078be978c5df5"
+    },
+    {
+      "file": "assets/LICENSE-simpy.txt",
+      "sha256": "5f09a7bdf08f239271b15df1cbe2ba7f62649f8b497988274626f48638b84802"
     },
     {
       "file": "assets/LICENSE-three.txt",
@@ -24,11 +29,27 @@
     },
     {
       "file": "assets/akis-sahne.js",
-      "sha256": "db6cc856b464954fc076722fc53a6caba97baa5feb84f5bab609fb603730b184"
+      "sha256": "84d14186d895ac8000b57756b929ae3b6fdd7c8b068ff50a8913491442188d05"
     },
     {
       "file": "assets/akis.html",
-      "sha256": "46471a058909c3252c0f0a28497626b0116b98a59d433c9a44a6f2f9c0f824db"
+      "sha256": "7c0e69e90dbb4f75bf8f3ebead5c24fc2e70e9831aede0d56d4b806ddcc16632"
+    },
+    {
+      "file": "assets/canli-sahne.js",
+      "sha256": "d829367f2db8c657017c2213af6aca8cce1fa7b65071a0d4377c9d1d83f4d867"
+    },
+    {
+      "file": "assets/canli.html",
+      "sha256": "4b0118f277998f263132cdb3237bcf7ac73dcd6d8fc34bd691f383ff7716e3ba"
+    },
+    {
+      "file": "assets/canli.js",
+      "sha256": "29bda0a40be8b8bb9f6f17ba9437f5c0c28469a3d885aaccfa729c021542c3a1"
+    },
+    {
+      "file": "assets/cekirdek.js",
+      "sha256": "8bef3f8c851b9f2765fa9f938d80858071fb5cda280c0ce1e3a62fecb7551735"
     },
     {
       "file": "assets/erken.html",
@@ -36,7 +57,7 @@
     },
     {
       "file": "assets/filo.js",
-      "sha256": "2e1e930b6a535431df35ac7bf407153d7a85ad74f143a744ead9dc3d8b2198db"
+      "sha256": "d0ca2f8b65ba4b16355f03d25b7ba955b7085b5b730b68cd42fce6a1c6a5bcc9"
     },
     {
       "file": "assets/lab.html",
@@ -45,6 +66,14 @@
     {
       "file": "assets/lab.js",
       "sha256": "c0515d89c9bb56f5edee4c8d61ebbc90955a963ae33b963e4ebaaad88294d19a"
+    },
+    {
+      "file": "assets/modeller.glb",
+      "sha256": "04966cbddd87ec8d493fc0142a28d44bb1591b0aab42ddc43e6c0782a3fcb714"
+    },
+    {
+      "file": "assets/motor.js",
+      "sha256": "40c544d6fb02a3069b705e0b5f45171475d5b0ae2b4d6af69d144bfe7057ae17"
     },
     {
       "file": "assets/outage.html",
@@ -60,7 +89,7 @@
     },
     {
       "file": "assets/report.html",
-      "sha256": "412bb41c5c1f08c2a2bb2e7c7f3c28c1aee6830fa64cbe2e119c30c10a8ef375"
+      "sha256": "3383e62bc64016f47dfe416d0a262c7edf3330dba3ceb686bdf9eb2a8f84677e"
     },
     {
       "file": "assets/rota.html",
@@ -68,7 +97,7 @@
     },
     {
       "file": "assets/scene.js",
-      "sha256": "e5a6ab9bbb0633cc98b467c9cd7893cfb5e7b0b59a7f3cf190a3c5147a97f056"
+      "sha256": "8af469a621b9d688f046c20ef704c44c7da3150624ad89d861b41280ce515194"
     },
     {
       "file": "assets/site.html",
@@ -76,23 +105,43 @@
     },
     {
       "file": "assets/three.min.js",
-      "sha256": "83eb523def0bc560940f8988f911b04bb57b077514f56b55862789a9bb05c920"
+      "sha256": "1955af278252375e977169285fe06cd8cd6655bf826e04f723418c1a596e5c82"
     },
     {
       "file": "assets/yard.js",
-      "sha256": "40d7d7bc8b84c3dfb8677984df245b08289a09165702311a18cd2485d15f4cc3"
+      "sha256": "eec09e945f8fe2e34153a75a46f944e9c350b380a186bc622c7385d7c9b4c67f"
     },
     {
       "file": "assets/yatirim.html",
       "sha256": "604a3bf893f1f3a900cdc597883f7e0cdeae8eaa1a2e4a7f0223713c3917272a"
     },
     {
+      "file": "examples/alanlar/bakim.json",
+      "sha256": "6c34e488ff1bb6fd916a72e40c504741dbe0e2ee88e555d84c5caa915936b863"
+    },
+    {
+      "file": "examples/alanlar/cagri.json",
+      "sha256": "05ae62893dd8a84511fc79c008c14472a42641d5994cca03324f99f57081fb2a"
+    },
+    {
+      "file": "examples/alanlar/saglik.json",
+      "sha256": "daa95797083db4b5935db102b6377077d999be70ec1c5cc238d8fb3212138047"
+    },
+    {
       "file": "examples/archive.json",
       "sha256": "fa2a467d339a4202c023bd28526b92e0daa01daff92a8bb5f5ba9a765080abaf"
     },
     {
+      "file": "examples/atolye.xlsx",
+      "sha256": "3b14b9ebdfe9d9f4eef648a58dd27669c99a188e5b5b9519ee2e31784bc4c789"
+    },
+    {
       "file": "examples/ay.json",
       "sha256": "300f3422a985db79bf4d78698099a0ccc60a59390e0b3d1b87d721d875c5436a"
+    },
+    {
+      "file": "examples/canli.json",
+      "sha256": "3c66125288dce6c80168c2e2c06005a7013682ed2b3eb740238ff95a7287e4b4"
     },
     {
       "file": "examples/depot.json",
@@ -103,8 +152,20 @@
       "sha256": "42554621bf24cf9d086eaae72c5e649e947c27de589c06cc3556458181a4fb2f"
     },
     {
+      "file": "examples/eniyi.json",
+      "sha256": "4a9bd68560a63881364aa21bbd518d73bccf445b6d348bbf5fd93d667184b7a2"
+    },
+    {
       "file": "examples/erken-uyari.json",
       "sha256": "ea7a984a22adacfbac2288f2255ee4360def62d003eb21687c6d1b05172bc205"
+    },
+    {
+      "file": "examples/firsat-servis.csv",
+      "sha256": "6fb0e25102f48e873e136bc4e38443a5f0a2190790955d28f5c6dce973ee494b"
+    },
+    {
+      "file": "examples/firsat-stok.csv",
+      "sha256": "4d0cb884f465c96e01d239e0a3ae7e4f5934fec9aa55e145bcea7a99e6f5436d"
     },
     {
       "file": "examples/five.json",
@@ -113,6 +174,10 @@
     {
       "file": "examples/five20.json",
       "sha256": "3d2b458b16eb05e53ab220c9dffea582fc799f7fdcfea7ce4d69ecb5a97dd7a7"
+    },
+    {
+      "file": "examples/model.json",
+      "sha256": "0030a32ac3af5e7f337ecf59b13013a4fafb725c25f06c9eefb59a9ec51d7dbd"
     },
     {
       "file": "examples/optimize.json",
@@ -163,12 +228,28 @@
       "sha256": "c2a59ff50e66cc64b345c160432160e926698c7503ba10820fb8f16f2e19ca73"
     },
     {
+      "file": "references/atolye.md",
+      "sha256": "a1f937e7e286f40374bec7fdce123d2f08df8673b92411ea8ddba743ae2ffd00"
+    },
+    {
+      "file": "references/canli.md",
+      "sha256": "fb2520e1149f0dd6f6393fccaed09413a4eebce6f7c044a5be0c7c4fe8d6b88b"
+    },
+    {
+      "file": "references/eniyi.md",
+      "sha256": "915a7fe3843fe7a0c6dc451368e3d637317446f6ca17f40308d6bc46ffa0ab46"
+    },
+    {
       "file": "references/erken-uyari.md",
-      "sha256": "eb491e1da3f09083f0c2aa79c25c79a3f408946d8eac082696e1881eb348e410"
+      "sha256": "e6bb7bf3edb331a9b299972e52344013257631ae31841b084f7a8e30b62e95d2"
     },
     {
       "file": "references/evidence.csv",
       "sha256": "a41604d4ca6dce2f67caae818d19be3f138fc744d6b2d1ea13e324ca55b9a192"
+    },
+    {
+      "file": "references/firsat.md",
+      "sha256": "13a4e2f678938484aef6b8f411f266e178dde05d8e9d61fac967df067a5bd752"
     },
     {
       "file": "references/forecast.md",
@@ -176,15 +257,27 @@
     },
     {
       "file": "references/guide.md",
-      "sha256": "69a752c9b6e5d45a30bbfeff7673fbf779dd7966693ae06f256a61deff6b005c"
+      "sha256": "fe2c0edb62880b8470e32cf8e9b71ff5d7f184b7b5fd55fabbdd26b3bb2b0a44"
     },
     {
       "file": "references/kesinti.md",
-      "sha256": "021384a3f0bd859f2c6575f2f1aa5d8643fe5f538e491d8530fd5d4542eaf490"
+      "sha256": "0a1fc7f23cfb9950ca2e88fbbfc4edf132c605c01abb01cbd20e632e3ebe73b3"
+    },
+    {
+      "file": "references/kutuphane.md",
+      "sha256": "ff3dc53dae7beeeddf541eb4740fce484ba14fb9835067c0eb12812ac99a6546"
     },
     {
       "file": "references/lab.md",
       "sha256": "58ba4a6486702587ae3cdc678604ec0bf9986134db5f074d6c96354c0e7ec956"
+    },
+    {
+      "file": "references/lisanslar.csv",
+      "sha256": "55d5a50263fe363a10d3fc152355335f0a7b97bfa2430a0a8fcb2f7813cfc7c1"
+    },
+    {
+      "file": "references/model.md",
+      "sha256": "46f8435fbb52e47042698aa7e4fc2089fc0da2782be81318e92f01a6a15fad71"
     },
     {
       "file": "references/optimize.md",
@@ -196,7 +289,11 @@
     },
     {
       "file": "references/p3.csv",
-      "sha256": "abd7adc7cd8b0720bba11727443ff239064a12e73fbb38fbeb664fab2e456edd"
+      "sha256": "d8065fe03e88776547d7cd24a617659a494c53abbbda641c0402ea8a00bcf521"
+    },
+    {
+      "file": "references/pano.md",
+      "sha256": "27f0898696a6eeb1fcc81473ec4d0d8e31e43381ab9de25d217208ef5960df6e"
     },
     {
       "file": "references/plots.md",
@@ -208,19 +305,19 @@
     },
     {
       "file": "references/rams.md",
-      "sha256": "4b6fb732262be6eeb958e4f18aa50229574ef75e5cf28d554cef82de15cd0742"
+      "sha256": "24ff951b11283c451dc5f854d7938074b4adecc33918f2102ab857768338bf99"
     },
     {
       "file": "references/rota.md",
-      "sha256": "30d6a5f83dd792aabdae9774a766bee22a498afc832366979d3dc6622400a4ed"
+      "sha256": "0cc15c7fa249067e4d104852c04062f69825557a5142bf9feef6e2dc655ea9d0"
     },
     {
       "file": "references/saha-akis.md",
-      "sha256": "b75e09fd96d2b14f8ea947161dedf6357cb6c00ac471bc92f4077ea527887687"
+      "sha256": "b474bb4fe9caeac4f71794a07a4c5989e2ba3f65c1727f82214c6acae75d7560"
     },
     {
       "file": "references/saha.md",
-      "sha256": "43f277b2b47d89a79e3892b69c9d08daad5f56692cef1b6c2683ede8ab0cdcfd"
+      "sha256": "eadabe4d8ad008819cb4405cef4f2ea41791edfd71d6a529f890fc88db96a7c0"
     },
     {
       "file": "references/scope.csv",
@@ -232,11 +329,11 @@
     },
     {
       "file": "references/status.csv",
-      "sha256": "223650e8d0441ec816225bff3a6f83e151bbb367a725f32b23fb20fcc697c6d6"
+      "sha256": "1b4d4f8af3ee704de97567bdb655bdf24810af333a4e2ca9ec51ca3a76b72d41"
     },
     {
       "file": "references/yatirim.md",
-      "sha256": "3b56e06375a542ce9b45c30e58e6cedb77c03302057875625a326ceb9306786d"
+      "sha256": "8a6720a0343333689a06db414c0bdab4036817991e1362b2bedec0b0f77ca686"
     },
     {
       "file": "references/yenilikler.md",
@@ -256,15 +353,47 @@
     },
     {
       "file": "scripts/akis_report.py",
-      "sha256": "72ddfb637b3b4fa182cd3d0a71a36b0bcaca3380ef0f7d6b99b20968054a76bf"
+      "sha256": "b5738973b338449260c31eaf58e5a0abc5f278376e9fa6e75dfe6bbf1469bdd1"
+    },
+    {
+      "file": "scripts/alan_paketi.py",
+      "sha256": "f86753b22f5a0d508db77705b4798e5b36613ab9afe9bfc3e309a1755e8a4e08"
     },
     {
       "file": "scripts/aralik.py",
       "sha256": "d7aae0316e11c160de52ef016356135fce245bc01ed87102401bc96c7aa4198a"
     },
     {
+      "file": "scripts/arama.py",
+      "sha256": "7bf09b4b37a496e78422071f996b7ddd5515cf508758229761f2df3a8def2328"
+    },
+    {
+      "file": "scripts/atolye.py",
+      "sha256": "a5bfd62e0677bbb2959078a26c3f94cb356c61e5680d7ab448c48c906ab04088"
+    },
+    {
+      "file": "scripts/atolye_form.py",
+      "sha256": "ac584f122441cd16833826c66a23aa947bc09eeda62f1e0a4febfe168ae3269c"
+    },
+    {
+      "file": "scripts/atolye_komut.py",
+      "sha256": "704607adbd1384cd997f0d290636fa6effe785e102bb785a1ae649376ff9e52c"
+    },
+    {
+      "file": "scripts/atolye_sina.py",
+      "sha256": "7a23c54aa9ffbe457d693147be6489e5eec912c8c821a8529b81744243b0b435"
+    },
+    {
+      "file": "scripts/blender_modeller.py",
+      "sha256": "73b2911c2667f519ab4a715b3a81480e2c3830f27d8bae909e262a3b175b36f1"
+    },
+    {
       "file": "scripts/blender_site.py",
       "sha256": "36abf5b2329c8f880b46806328d16f62046f39b3da2f3db35f13a6235e3084a8"
+    },
+    {
+      "file": "scripts/canli.py",
+      "sha256": "174c0b7e08a86b1b82d3f5376575305cb83d962cf58839080322cf56678e939b"
     },
     {
       "file": "scripts/capture_site.js",
@@ -272,7 +401,7 @@
     },
     {
       "file": "scripts/catalog.py",
-      "sha256": "c368650290c907ef9439d398f29b79bd147cd97f0dc677cfaf46e8ecf2ea3b2b"
+      "sha256": "45d2afefea952c56417e4bba85c5786b51acfba732a161e8d85441cf3e80491b"
     },
     {
       "file": "scripts/cizim.py",
@@ -283,12 +412,28 @@
       "sha256": "3fa75d8c216653448afe96ea9fdde434c7a14a06743e7f39feba5264fa609f28"
     },
     {
+      "file": "scripts/dil.py",
+      "sha256": "8c5390b3f0b0e1d9a28a9070ad783892638f9c17bc4fa8f0c175f5437c6a842f"
+    },
+    {
       "file": "scripts/encode_site.py",
       "sha256": "cf7a9b32729b1f5525477967b9d2738622dbfdf3c781970c91b67ee045ba15d8"
     },
     {
       "file": "scripts/engine.py",
       "sha256": "158c7491b0c8180b704d2b8403193b4db427ca5c02ab3d60d5b34172700ccefc"
+    },
+    {
+      "file": "scripts/eniyi.py",
+      "sha256": "76615d4394ffe4467431b87372d8298a7abbb5a9d99e27992d96ffae0036669d"
+    },
+    {
+      "file": "scripts/eniyi_hesap.py",
+      "sha256": "9f7e3f7c546b543a913b66dc6761dfb5c80456334eea8bf4005c149f56f9dea9"
+    },
+    {
+      "file": "scripts/eniyi_sayfa.py",
+      "sha256": "af7a1e6f869daad49829ab92d1db9e64d838aa0c6601339762ac62b4fdcb39bf"
     },
     {
       "file": "scripts/erken.py",
@@ -300,11 +445,23 @@
     },
     {
       "file": "scripts/erken_report.py",
-      "sha256": "5badd51d5227e25163b240146031f1fa8f58c8a93317979fb873b1d0a9f9b837"
+      "sha256": "e27a103d4587d4e54906bdb38819aaf1d3801feba71ac1fca688d17d55dde8e8"
     },
     {
       "file": "scripts/filo.py",
       "sha256": "7c2f33152444dacbc1ef988bbeb3f3fb018f408bb29838d6315dc1e4630788cb"
+    },
+    {
+      "file": "scripts/firsat.py",
+      "sha256": "c35f16ed99b86392a8832de9071abe399303588736eb3a4427a3d33e32f6f783"
+    },
+    {
+      "file": "scripts/firsat_aile.py",
+      "sha256": "81f3e6cc6651bad88f6d1df8e2c492b2b9bbddb921b23952c818ddeca9d71c3d"
+    },
+    {
+      "file": "scripts/firsat_deney.py",
+      "sha256": "481c7a8df260b18a689eae2e8910c806d46783a32910b68e6e4ba3d817540e8a"
     },
     {
       "file": "scripts/forecast.py",
@@ -315,20 +472,52 @@
       "sha256": "5a2dcddf6bfbd728cb9ed14868b074088f6d57e36f088d9c27e37dfa3ad32c17"
     },
     {
+      "file": "scripts/hizli.py",
+      "sha256": "974eefa0b994df019142f0375f624f079190b5487691d3d15ce04dce69f57ae4"
+    },
+    {
       "file": "scripts/horizon.py",
       "sha256": "7563d5465d63bf54849328422132911a2c7b56edc803b8ecb8340f84ff8bddf6"
+    },
+    {
+      "file": "scripts/ic.py",
+      "sha256": "5306c7ec1f923bad4b528cd1fb63e330a2f506fe96f6f5f6d31ca3495128c1a7"
+    },
+    {
+      "file": "scripts/kapi.py",
+      "sha256": "0b07d4c509afe7d0ac4dde3e49e1728e2acde7749e6e8ea72b60c943e5cd6ff7"
+    },
+    {
+      "file": "scripts/karne.py",
+      "sha256": "318cba2b5986ab7ced04d1d7eb13ecc6dec90920b27c78b54fa15dfd92735f46"
     },
     {
       "file": "scripts/kip.py",
       "sha256": "9b323f32bb682c49494f77506dd9f4f19ea2cc74ff9a33705368a486f84f67fb"
     },
     {
+      "file": "scripts/kutuphane.py",
+      "sha256": "2c54ef8a1a18880e3932dd868cb0004be823567ff595443761719c245b460d07"
+    },
+    {
       "file": "scripts/lab.py",
-      "sha256": "1ae354af95986838ff5c1c0b7555fef3c901c980931ff63f86e964621ce4635b"
+      "sha256": "a85c73e703b9a1ffccff774dd1d54e0d997470ead8875be812857c307213dcdd"
+    },
+    {
+      "file": "scripts/model.py",
+      "sha256": "06fc2f1af7cc92dfd6948919601dd0da79c9ba2eb55c4cba244ce0d7c8c492c7"
+    },
+    {
+      "file": "scripts/motor.py",
+      "sha256": "9d0889728fe6f540a9f4f7f569904b7af5c7f7e888a3ae775582a015b05b12e6"
     },
     {
       "file": "scripts/olcer.py",
       "sha256": "a5b8adcce1b926cc8f3e1c04cd74771dac2cd154d6321cfa5efa4b3ed5d51d25"
+    },
+    {
+      "file": "scripts/onay.py",
+      "sha256": "b82ed7300354fafcd3de0c29e5d37ef0be15d3c047ea391b4eb82ce74efd305b"
     },
     {
       "file": "scripts/onbellek.py",
@@ -336,7 +525,7 @@
     },
     {
       "file": "scripts/operations.py",
-      "sha256": "e21e80375b089a814e3d7b5a4f4afda4adf06b4fc944b4afb758c7d2ef7b32d2"
+      "sha256": "b41ca6c9c110b44a4bb6f5aee1504b2f603b22e2add85f0de81e5476d80075ad"
     },
     {
       "file": "scripts/optimize.py",
@@ -351,8 +540,28 @@
       "sha256": "308b8bf3e242750a98e5eb677c772c6bcd6250b7e48acad06a75c4d33a5526cf"
     },
     {
+      "file": "scripts/paket_3b.py",
+      "sha256": "27e36d0acad580c3f3b8e98246acc62471fe636f745fe74a999e5370ba41fd13"
+    },
+    {
+      "file": "scripts/pano.py",
+      "sha256": "828129ad5d4c78e1cb322897a639fe6f919dee2ca32d62793bc7af5149456a52"
+    },
+    {
+      "file": "scripts/pano_sayfa.py",
+      "sha256": "d4e6cfad7596a06ec065dabeeb6e9b773e4ef89b4435b67e837efafeefb9a665"
+    },
+    {
+      "file": "scripts/pencere.py",
+      "sha256": "f31be179b2d3a2978583f4b156b9607bbb9a9ed1a19725af3218b7189fc3dd94"
+    },
+    {
       "file": "scripts/plots.py",
       "sha256": "f826bddc1c457a2c8a7d9c7e01d50aa6b5a8b5ebc8703166cc40784dec3d4c6b"
+    },
+    {
+      "file": "scripts/profil.py",
+      "sha256": "2569d6a0ed4727eec437fba43e755a4bf74dfbe19d112d4650e088bd5ac83caf"
     },
     {
       "file": "scripts/publish.py",
@@ -364,11 +573,11 @@
     },
     {
       "file": "scripts/rams_report.py",
-      "sha256": "acce96d950d1871bc87010604427bb6dc653f0de4429f859aff612e27aff0f6e"
+      "sha256": "921f4e4de455499baa423532bb020dccf9358f50a125abf238f71a7aea6a30d9"
     },
     {
       "file": "scripts/reader.py",
-      "sha256": "1dde2b15734fa2c8713c54f010dacb598831c38ac51e57bd02fd7d06507c0cb1"
+      "sha256": "ea5a0b46074fdfe8c525643b6432894505f4486186b5bb581ea0910c1b9a18ae"
     },
     {
       "file": "scripts/reliability.py",
@@ -380,7 +589,7 @@
     },
     {
       "file": "scripts/rota_report.py",
-      "sha256": "775e64ff7fbab6261e253b6ca42b652bbe05580d3648029257779b755221a5de"
+      "sha256": "ea2c4741b46a08ab03414dfa6b77ef2c98450d15d6c335fa286402ff5aa4b629"
     },
     {
       "file": "scripts/routing.py",
@@ -389,6 +598,54 @@
     {
       "file": "scripts/sectors.py",
       "sha256": "5c0c9183ed91bcd2d61ca055572284f7871920a347d49404982943728709eb22"
+    },
+    {
+      "file": "scripts/simpy/__init__.py",
+      "sha256": "5bb6b329ccef90656f4362133a7d8346e19b2c46016cc0ff0a6b6f4f60ff3aa2"
+    },
+    {
+      "file": "scripts/simpy/core.py",
+      "sha256": "05abddf46dca568598006fd42727f9b4913b47a8afb59359f999878a28fbf437"
+    },
+    {
+      "file": "scripts/simpy/events.py",
+      "sha256": "b58a8ee5df683cfd0cfc0afa0a5e3e78db16cad0ca01694b693cc6914002b570"
+    },
+    {
+      "file": "scripts/simpy/exceptions.py",
+      "sha256": "819033bb90da5e9eeae43c7d936c80d45c02111bfce3bdead2239811bc19ebf9"
+    },
+    {
+      "file": "scripts/simpy/py.typed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "scripts/simpy/resources/__init__.py",
+      "sha256": "85376d218f852a766427d1074379aa79b76bbbfa746d496f8bdff6621c254255"
+    },
+    {
+      "file": "scripts/simpy/resources/base.py",
+      "sha256": "915e6b66e26e573fdd7740a876eeae224284e09ad43d5bece67eec78092c22b0"
+    },
+    {
+      "file": "scripts/simpy/resources/container.py",
+      "sha256": "989417edbd3abd102f3d9946fb5b544cb8dc5d8120df6968f1b42245961c6876"
+    },
+    {
+      "file": "scripts/simpy/resources/resource.py",
+      "sha256": "780bcd474925ac74ea3e01c680a05f21c7232c43b9a973e1c6550e5d20d41a4f"
+    },
+    {
+      "file": "scripts/simpy/resources/store.py",
+      "sha256": "0f7b3f4eab715b365091215c1c664d21e08b3b7cf9f38ac97ecd404d0fbff481"
+    },
+    {
+      "file": "scripts/simpy/rt.py",
+      "sha256": "01fea11ae217d74ed51583394d4b0ca7f57382150cbfa81e5487b523ec17f227"
+    },
+    {
+      "file": "scripts/simpy/util.py",
+      "sha256": "d21b8d20a1343c39882354ca353369a7a51082f10ad8cd78fc63874022390dbc"
     },
     {
       "file": "scripts/site_plan.py",
@@ -400,7 +657,7 @@
     },
     {
       "file": "scripts/studio.py",
-      "sha256": "c503fcd6212cb58245b72bb7012571ae90df5533a1e8a6e74d5187cae58a145c"
+      "sha256": "7f0237a35ffdaf8affa3e0a96b9a3c808f4cc2897b66fa375f82a24b0d5f1825"
     },
     {
       "file": "scripts/study.py",
@@ -411,8 +668,12 @@
       "sha256": "bfd3c9c26321f172c73112c9d31802aa5197781c12534ae388cd64d5aa14ec72"
     },
     {
+      "file": "scripts/tablo.py",
+      "sha256": "9c0e2a3b7e738a633dbafc1bc88f84468b07d43000e7199f5bbf503c9e5409dd"
+    },
+    {
       "file": "scripts/tani.py",
-      "sha256": "ae7fd4da6beb7306a3e1f4820f29df45becaa4f33d12c70e8dbd5c9a60df78bd"
+      "sha256": "c7035e233e57bd07d91ae714cbff7db389dea848a0d53397a493af32bde3c3c6"
     },
     {
       "file": "scripts/turkce.py",
@@ -428,15 +689,31 @@
     },
     {
       "file": "scripts/yatirim_report.py",
-      "sha256": "ad664ce39262c8e7ad4cd61e32cf148ba88abf6ed991eef235d57cc6d9316068"
+      "sha256": "2d42601a1328cb21a35dfafa0c00014c3d1f0a8ec42ecb4827c72962bf581069"
     },
     {
       "file": "tests/akis_vaka.py",
       "sha256": "06c6c11bfc31ff93dba6a8d64da8c636cf42be68412c511ca6b72d9898885dc7"
     },
     {
+      "file": "tests/atolye_vaka.py",
+      "sha256": "54bebb0fb434cbe0529c8f239c4616189bba23747de483f2b2dd656577687694"
+    },
+    {
       "file": "tests/erken_vaka.py",
       "sha256": "f9e051ae1a37f12eee6d346c203be04f9c8d5f4c67a76b4239fef3a4ef3bd125"
+    },
+    {
+      "file": "tests/firsat_vaka.py",
+      "sha256": "72a0d86d9a0512964f6a4860069b172dfd0ad86f7923f4047d4f85306d26c61f"
+    },
+    {
+      "file": "tests/gizlilik_vaka.py",
+      "sha256": "b4e94dae48340fe17b25d63937cb2ca6568e6f3b6e99eb67e932b34af60e4502"
+    },
+    {
+      "file": "tests/onay_vaka.py",
+      "sha256": "2b20b9fddb8382252c55c5ed6c899bdcffca8cd2ed40fe805f7cea428581997b"
     },
     {
       "file": "tests/test_acceptance.py",
@@ -452,15 +729,47 @@
     },
     {
       "file": "tests/test_akis_report.py",
-      "sha256": "f0b787dee9962e0da86224b001e751073b45e3458293a28cb5d0bc55a726f987"
+      "sha256": "fc39f90e2d23a83985cde9501412b745d60f27f2bca48c052cb571888a955e8a"
     },
     {
       "file": "tests/test_akis_sinir.py",
       "sha256": "c8341c29b9cf9d1d1f571a0d682dc1dc385d723115d478c08687177d9c115996"
     },
     {
+      "file": "tests/test_alan_paketi.py",
+      "sha256": "0598e5df8b8c365deeee871c55eec0c9d89b181f71253fb9e6dce09127e1d77f"
+    },
+    {
+      "file": "tests/test_arama.py",
+      "sha256": "43f551ac8aafadd37172914111017454a46a30c8c0e6430782fc888a5c66b954"
+    },
+    {
+      "file": "tests/test_atolye.py",
+      "sha256": "88d296c321b4e3e6602d5c4af7c07afbb33e5f2a2837608534566e67eb3a1e39"
+    },
+    {
+      "file": "tests/test_atolye_form.py",
+      "sha256": "3a436ef07b24c054e72ddd15c575b9626d9be0c2971cb3d911ddfe873da935ff"
+    },
+    {
+      "file": "tests/test_atolye_hakem.py",
+      "sha256": "4103592fc0a5fb1bccf04b45f8daf7ed4ece6e614aad02d408332a63a8c47fe8"
+    },
+    {
+      "file": "tests/test_atolye_komut.py",
+      "sha256": "91e953e94f24cd3695650f71e09116d094313bb8c9b913519b745726b5e37ef7"
+    },
+    {
+      "file": "tests/test_atolye_sina.py",
+      "sha256": "7ab61ef6fd1ba18f9acf0965f04ff0c1d0987b3d8adb076dd27a3cffff5a9999"
+    },
+    {
       "file": "tests/test_calendar.py",
       "sha256": "f62f1fae09ddd43f0c8c69f00de508ce0b1d0a8361e9496ed300f54c64f23f2c"
+    },
+    {
+      "file": "tests/test_canli.py",
+      "sha256": "cec7603ed8ea5f64483a6b161c5b26d4907e0215941247522b4079bde8693c64"
     },
     {
       "file": "tests/test_catalog.py",
@@ -471,8 +780,16 @@
       "sha256": "8a5497c31230241aca1edabcfc6bac588fe043a438956c6e0c88394b689c456a"
     },
     {
+      "file": "tests/test_dil.py",
+      "sha256": "0956a4285e24949438790cbc648a4b97dcceefc8727c3be5ee9df47fc1e03370"
+    },
+    {
       "file": "tests/test_engine.py",
       "sha256": "45e863fd33301b7cc1cb4a20f4af95db471905257705bfc545e4f6142352410e"
+    },
+    {
+      "file": "tests/test_eniyi.py",
+      "sha256": "0d6ad58776b8545b12376810fbf13e89bb781f1530792691485a04ec3c9d371f"
     },
     {
       "file": "tests/test_erken.py",
@@ -480,11 +797,51 @@
     },
     {
       "file": "tests/test_erken_report.py",
-      "sha256": "ab68025ed20a0695488b0de2a99fd2c08d92133ee4b04faa388fb61df75bef01"
+      "sha256": "a0b1ba14f10a5f106f2cf1f0534106b1cbb4bf15524edb56238f9b52e05bacc4"
     },
     {
       "file": "tests/test_filo.py",
       "sha256": "6df4d311856151d9fe1d3af118822871c64c607f3e93398f7d40ced5b20f35d4"
+    },
+    {
+      "file": "tests/test_firsat.py",
+      "sha256": "05cd5e32c48cf3ea2764eb14fd008c304bf873ece4899c3ef3e4a859c3e09aba"
+    },
+    {
+      "file": "tests/test_firsat_cikis.py",
+      "sha256": "6849c118585329de0a94ed07f282e83dbe649bacf93602da9d4e47d446aa2163"
+    },
+    {
+      "file": "tests/test_firsat_deney.py",
+      "sha256": "2919d342bae7a7217af26b81ed12cbf306bf51effb38975a177643618fa121f0"
+    },
+    {
+      "file": "tests/test_firsat_gizlilik.py",
+      "sha256": "6a9c1c2d21d87c17c565ed876d64c116f3eb56d1271b7690d5cdf8295c915f9b"
+    },
+    {
+      "file": "tests/test_firsat_hakem.py",
+      "sha256": "00b3d52de81015f44109dc5a245b5ef9851c0f28771b1861b3318df96cbb25d6"
+    },
+    {
+      "file": "tests/test_firsat_hesap.py",
+      "sha256": "9321030d9dc56cea5e42fe4ee9776efa0e4f2b35593d2e8ef342ab9481dcdecb"
+    },
+    {
+      "file": "tests/test_firsat_karar.py",
+      "sha256": "cb23fda47cc23785c2ecf732f3f7b930dd68ed50daac1edb01b3ddebddd31a1d"
+    },
+    {
+      "file": "tests/test_firsat_onay.py",
+      "sha256": "922b5bd9b9e74190bda6b95dd08c59ab30550511b8555523ec9a3ae6cdde06bc"
+    },
+    {
+      "file": "tests/test_firsat_tablo.py",
+      "sha256": "0bdaacf73996a3a4567f32e2b7f5de850079b4e43876d192f4e7267119d3f275"
+    },
+    {
+      "file": "tests/test_firsat_tekil.py",
+      "sha256": "7eddf5a5808b8e2319b74789b36af9325e44b383f5fa071ec2144ac7f5029ae0"
     },
     {
       "file": "tests/test_forecast.py",
@@ -499,12 +856,28 @@
       "sha256": "78ac30155165ee8ea1b8f43b3789f24c8addca7cae246c5c0189c22b7f024a62"
     },
     {
+      "file": "tests/test_hizli.py",
+      "sha256": "83db0dce1d293195c36ce7012a6adc49e2a407caae08f9982c5cc85b3e56e691"
+    },
+    {
       "file": "tests/test_horizon.py",
       "sha256": "23550c3b3dcbf571ccf86b701dd1dbc52e415d70ef03e687d75d9bf4cbdba423"
     },
     {
+      "file": "tests/test_ic.py",
+      "sha256": "64f1ab02ab2cdd0f204392e9c6b740d877699461068def3867a4d6c397df12d1"
+    },
+    {
       "file": "tests/test_ifade.py",
       "sha256": "8606d7373780d0d09bf86d5c1db477dc04526a0bf161973eb704e150dbc6e8a2"
+    },
+    {
+      "file": "tests/test_kapi.py",
+      "sha256": "53b031e65ef469bb92953e6b4c53cd20f41e9f59ad9ab81165023cc434c9137e"
+    },
+    {
+      "file": "tests/test_karne.py",
+      "sha256": "63f82891b7473202576c99e6ae22747412c03b8e0913937debc8201f127e348a"
     },
     {
       "file": "tests/test_kesinlik.py",
@@ -515,16 +888,40 @@
       "sha256": "e5ac49fb29b0de02508e98a909289df938d8ae471b7ddfebfb7e80dfb42feeb1"
     },
     {
+      "file": "tests/test_kutuphane.py",
+      "sha256": "8425b24af4fd0d6aa9da616faaf6e5601b99717697bb54f6d3d5f36924ff2b96"
+    },
+    {
       "file": "tests/test_lab.py",
       "sha256": "2aa70e2a550b94b74d2a37827dd19e962ee0de7016c7d9fa9dd23bf6935ca137"
     },
     {
+      "file": "tests/test_maske.py",
+      "sha256": "35c1d2e3ed5ee254ab2dabedd2f7c103c1d4ae716f603ee7221d955a377aaf15"
+    },
+    {
+      "file": "tests/test_model.py",
+      "sha256": "323ea498471dc6d0a7bbe6744fb5be59c138ed862d5e654f8b66c8d95b10a04f"
+    },
+    {
       "file": "tests/test_month.py",
-      "sha256": "3b05f37c8ab6d65f896c166f15b65ad9c4eb457911ef39be5a84a4072129f699"
+      "sha256": "004010ed989a264bb1a2018b34fffbdd01aaada254653b98de794fb72fa9dcdb"
+    },
+    {
+      "file": "tests/test_motor.py",
+      "sha256": "0cc6d328a2e57029032d05e32e708355333de599f61e2ae14b56b48efe0394cd"
+    },
+    {
+      "file": "tests/test_mudahale.py",
+      "sha256": "f2decc62dff81cba17de740d30c978743fde07bb4781ed9fb9645198ecb91749"
     },
     {
       "file": "tests/test_notation.py",
-      "sha256": "6461e17adc155cdad4ff1af60a98168bf57205ae6a8c66cef01d4e4430f6a84a"
+      "sha256": "275af1ba0b938e8f8a9f9b130bc212799d1b215780ffb16a7c0e7b05698d62d0"
+    },
+    {
+      "file": "tests/test_onay.py",
+      "sha256": "60139dd2ed0f71480ac4448196f39a99f4144834ac7d85ec098f289920e9537f"
     },
     {
       "file": "tests/test_onbellek.py",
@@ -543,6 +940,18 @@
       "sha256": "bc951f79d46ce563712d667a85d51cf6e5cc25426b63ea7598321092605e9ba9"
     },
     {
+      "file": "tests/test_paket3b.py",
+      "sha256": "e77f9dc31187023dff5639dbfffdfc74ff9ce9134f0cd680f40bdcb08bcea58d"
+    },
+    {
+      "file": "tests/test_pano.py",
+      "sha256": "5fa82d25069e4dd4996022058164895b82f67b2690894d97a4f2c12ec38045e6"
+    },
+    {
+      "file": "tests/test_pencere.py",
+      "sha256": "2a9defebaee13cdcdb4d19ea7667683aa60896ef8a7863f122201d6c36ae36e1"
+    },
+    {
       "file": "tests/test_plots.py",
       "sha256": "f63cf5b6f8cf90e0e29868b1048291c4a378097dc1e200dff98543d8ac5699c0"
     },
@@ -556,7 +965,7 @@
     },
     {
       "file": "tests/test_rams_report.py",
-      "sha256": "a693efcaf4ebf4bd3575b4428f1c08117824f7998b817072fa6f1ee9a7476652"
+      "sha256": "c97687f50cb8a8a1c5fd62f9a9dfdb36460f9eaa3482549a58cded9950cd28bf"
     },
     {
       "file": "tests/test_reliability.py",
@@ -584,7 +993,15 @@
     },
     {
       "file": "tests/test_studio.py",
-      "sha256": "84bcaabc735938ffa009673ba613cb3e8eadb2bb9c3a33fd5ae88df1f1853dc3"
+      "sha256": "bc5947b4552365ac40c9516dce63fc85a9cb7ea02e7e222808f27a88b447503e"
+    },
+    {
+      "file": "tests/test_studio_cikis.py",
+      "sha256": "f58ecef0d5287f416aa3a87d97766b2f9e9f2f3dedaf67eb11999319913f0ddb"
+    },
+    {
+      "file": "tests/test_studio_hesap.py",
+      "sha256": "7c4510bf7a906bc0571f4d5c304f296643e84291e80f7ca8090ace6995cbc082"
     },
     {
       "file": "tests/test_tani.py",
@@ -608,7 +1025,7 @@
     },
     {
       "file": "tests/test_yatirim_report.py",
-      "sha256": "b000a8fb44dcef44f82e50af8e3d73b2c8f7ef130f52c8a1f91ac55755ba1d88"
+      "sha256": "62f32344780a0bde22a63c05db1c184de62603e1f41c49df7274805593207e52"
     },
     {
       "file": "tests/test_yayin_girdi.py",

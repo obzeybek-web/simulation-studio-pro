@@ -1,6 +1,6 @@
 # Simulation Studio Pro 0.6.1
 
-> Bu belge önceki 0.6.1 sürümüne ve 0.6.0 saha modeline aittir. Güncel başlangıç: [0.6.6](docs/yatirim/BASLA.md). Aşağıdaki paket bağlantısı depodaki 0.6.6 dosyasını açar, `kontrol` da 0.6.6 yazar. O günkü paket [v0.6.1 sürümündedir](https://github.com/obzeybek-web/simulation-studio-pro/releases/tag/v0.6.1).
+> Bu belge önceki 0.6.1 sürümüne ve 0.6.0 saha modeline aittir. Güncel başlangıç: [README](README.md#kurulum). Aşağıdaki paket bağlantısı depodaki güncel dosyayı açar, `kontrol` da güncel sürümü yazar. O günkü paket [v0.6.1 sürümündedir](https://github.com/obzeybek-web/simulation-studio-pro/releases/tag/v0.6.1).
 
 **Türkçe süreler ve 3B performans** · 22 Aralık 2026
 

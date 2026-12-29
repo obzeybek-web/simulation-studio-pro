@@ -1,21 +1,28 @@
 """Simulation Studio Pro | Yerel görev, kaynak ve rezervasyon deneyleri."""
+import os
+import sys
+
+if __name__=="__main__":  # Aşağıdaki içe aktarmalar sürerken gelen Ctrl+C iz yazmasın. Yalnız kod yazılır, iki kipte de geçerlidir.
+    sys.excepthook=lambda tur,hata,iz: (sys.stderr.write("SSP-KOMUT-KESILDI\n"),sys.stderr.flush(),os._exit(130)) if tur is KeyboardInterrupt else sys.__excepthook__(tur,hata,iz)
+
 import argparse
-import csv
+import copy
 import hashlib
+import itertools
 import json
 import math
-import os
 import random
-import sys
+import re
+import secrets
 import tempfile
 import time
-import zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from statistics import NormalDist
-from xml.etree import ElementTree as ET
 
 import engine
+import kapi
+import onay
 import operations
 import routing
 import reader
@@ -24,6 +31,10 @@ from reader import check
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 VERSION = "0.3.0"
+KALKAN = ("--onay", "--onay-iste", "--onay-kodu", "--karar")  # Onay komut satırından verilmez.
+TUR = dict(zip(reader.COLUMNS, ("kategori", "kimlik", "saat", "saat", "sure", "metin", "sure", "saat")))
+YEREL = ("rapor.yerel.html", "deney.yerel.json", "olaylar.yerel.jsonl", "karar.yerel.json")  # Ham kimlik yalnız bu dosyalarda kalır.
+PAYLASIM = "paylasim.html"
 
 
 def dump(d):
@@ -133,15 +144,55 @@ def validate_result(m, report):
     check_days(m, report)
 
 
-def get_model(args):
-    path = args.file
-    example = path is None
-    if example:
-        path = ROOT / "examples" / (args.example+".json")
-    model, raw_hash, warnings = reader.read(path, origin=args.origin, cutoff=args.cutoff, kind=args.kind,
-                                           missing=args.interval, allow=args.allow or example)
-    if example:
-        model["source"]="sentetik"
+def yerlesik(ad, iz):
+    """Paketin kilidindeki değişmemiş örnek mi. Karma tutmazsa dosya kullanıcı dosyası sayılır."""
+    return dict(file=ad, sha256=iz) in json.loads((ROOT/"references"/"lock.json").read_bytes())["files"]
+
+
+def sutunlar(path, raw, model):
+    """Döner: sayfa adı, satır sayısı ve pencerede görünen (başlık, tür, dolu hücre) listesi."""
+    ext = path.suffix.lower()
+    if "jobs" in model:
+        n = len(model["jobs"])
+        return "", n, [("kimlik","kimlik",n), ("geliş","saat",n), ("süre","sure",n), ("uygun","metin",n),
+                       ("vardiya","metin",len(model["shifts"]))]
+    if ext == ".json":
+        data = reader.json_oku(raw)
+        rows = data["resources"]+data["tasks"]
+        fields = dict(kimlik=("id",), zaman=("ready","at"), son=("latest",), süre=("duration",), uygun=("eligible",),
+                      geçiş=("transfer",), bilgi=("known",))
+        cols = [(ad, TUR[ad], sum(r.get(k) is not None for r in rows for k in keys)) for ad,keys in fields.items()]
+        return "", len(rows), cols+[("rezervasyon","metin",1)]*(data.get("reserve") is not None)
+    header, *rows = [cells for _,cells in (reader.workbook if ext == ".xlsx" else reader.csv_rows)(raw)]
+    cols = [(ad, TUR[tur], sum(len(r) > i and r[i].strip() != "" for r in rows))
+            for i,(ad,tur) in enumerate(zip(header, reader.canonical(header)))]
+    return reader.sheet_name(raw) if ext == ".xlsx" else "", len(model["resources"])+len(model["tasks"]), cols
+
+
+def yerel_klasor():
+    return Path("deneyler")/f"yerel-{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(2)}"
+
+
+def taslak(args, path, raw, model, iz):
+    """Onay penceresinin içeriği. Ham başlık, dosya ve sayfa adı taşır, ekrana veya dosyaya yazılmaz."""
+    sayfa, n, cols = sutunlar(path, raw, model)
+    return dict(komut=args.action, izler=[iz], yerel_sabit=args.local, yerel_klasor=str(args.out or yerel_klasor()), goster_ek=["kaynak","gorev"],
+                tablolar=[dict(ad="T1", dosya=1, dosya_adi=path.name, sayfa=1, sayfa_adi=sayfa, satir=n,
+                               sutunlar=[dict(yer=f"T1:{i}", baslik=ad, rol=None, tur=tur, birim="dk" if tur=="sure" else None,
+                                              dolu=dolu, kisisel=False, supheli=0, secenekler=[], belirsiz=None,
+                                              belirsiz_secenekler=[], goster=False) for i,(ad,tur,dolu) in enumerate(cols,1)])])
+
+
+def uyari_kodlari(args, model):
+    """Çıkışa yazılabilen uyarılar. Kimlik yerine satır numarası taşır, ham uyarı metni yalnız yerel kayıtta kalır."""
+    satir = {r["id"]:r["row"] for r in model["resources"]}
+    return ([f"SSP-UYARI-ARALIK · {r['row']}. satırda hazır olma saati eksik. Aralık kullanıcı varsayımı."
+             for r in model["resources"] if r.get("inferred")] +
+            [f"SSP-UYARI-HAZIR · {satir[k]}. satırda hazır olma varsayımı değiştirildi." for k,_,_ in args.ready or [] if k in satir])
+
+
+def get_model(args, model, warnings):
+    """Kullanıcının --hazir varsayımlarını modele işler."""
     if args.ready:
         check(not model.get("reserve"), "Rezervasyon için worlds alanını düzenleyin.")
         for name,start,end in args.ready:
@@ -152,13 +203,105 @@ def get_model(args):
             match.update(ready=a,latest=b,inferred=a!=b)
             warnings.append(f"{name} için hazır olma varsayımı değiştirildi.")
     engine.validate(model)
-    return model, raw_hash, warnings
+    return model, warnings
 
 
-def save(args, data):
+def sec(d, alanlar):
+    """Beyaz liste. Adı yazılmayan alan geçmez."""
+    return {k:d[k] for k in alanlar.split() if k in d}
+
+
+def takma_ad(h, yanit):
+    """Bu koşunun takma adları. Yerleşik örnekte kimlikler görünür, rezervasyonun A, B ve A+B adları sabittir."""
+    m=h["model"]
+    goster={"kaynak","gorev"} if h["yerlesik"] else set((yanit or {}).get("goster",()))
+    if "jobs" in m:
+        return kapi.Takma("kuyruk",m["shifts"],[j["id"] for j in m["jobs"]],goster)
+    gorevler=[t["id"] for t in m["tasks"]]
+    if m.get("reserve"):
+        return kapi.Takma(m["kind"],("A","B","A+B"),gorevler,goster|{"kaynak"})
+    return kapi.Takma(m["kind"],[r["id"] for r in m["resources"]],gorevler,goster)
+
+
+def gizli(h, yanit=None):
+    """kapi.son için ham metinler: takma adla yazılan kimlikler, başlık, amaç, not, dosya ve klasör adları."""
+    if h["yerlesik"]:
+        return []
+    args,m=h["args"],h.get("model")
+    adlar=[args.goal,args.note]
+    for p in (h.get("path"),args.out,args.folder,args.checkpoint):
+        if p:
+            adlar+=[str(p),p.as_posix(),p.name,p.stem]
+    if m:
+        takma=takma_ad(h,yanit)
+        kaynaklar,gorevler=(m["shifts"],m["jobs"]) if "jobs" in m else ([r["id"] for r in m["resources"]],m["tasks"])
+        adlar+=[m.get("title"),*(k for k in kaynaklar if takma.kaynak(k)!=k),*(t["id"] for t in gorevler if takma.gorev(t["id"])!=t["id"])]
+    return [x for x in adlar if x]
+
+
+def takma_veri(data, takma):
+    """deney.yerel.json yapısının takma adlı kopyası. Kimlik alan alan eşlenir, kimlikli cümleler yeniden kurulur, listede olmayan alan geçmez."""
+    m,st=data["model"],data["stats"]
+    rez=m.get("reserve")
+    gorev=takma.gorev
+    def kaynak(k):
+        return None if k is None else takma.kaynak(k)
+    def hazir(d):
+        return {kaynak(k):v for k,v in d.items()}
+    def fark(f):
+        return f and dict(f,task=gorev(f["task"]),base=kaynak(f["base"]),policy=kaynak(f["policy"]))
+    def olay(e):
+        k=kaynak(e["resource"])
+        return dict(e,task=gorev(e["task"]),resource=k,reason=f"{k} uygun ve geçişi tamamladı." if k else e["reason"])
+    def sahne(s):
+        ad=s["name"] if rez or s["id"]=="base" else f"{kaynak(st['selected'])} en çok {st['shift']} dk erken"
+        return dict(s,name=ad,ready=hazir(s["ready"]),events=[olay(e) for e in s["events"]])
+    def aday(c):
+        k=c["target"]
+        return dict(c,target=kaynak(k),id=c["id"] if k is None else "advance/"+kaynak(k)+c["id"].removeprefix("advance/"+k))
+    model=dict(sec(m,"schema kind source origin cutoff"),title="Görev ve kaynak planı",
+               resources=[dict(r,id=kaynak(r["id"])) for r in m["resources"]],
+               tasks=[dict(t,id=gorev(t["id"]),eligible=[kaynak(k) for k in t["eligible"]]) for t in m["tasks"]],
+               reserve=rez and dict(sec(rez,"fee loss dual worlds"),task=gorev(rez["task"])))
+    stats=dict(st,recommendation=kaynak(st["recommendation"]))
+    if not rez:
+        stats.update(selected=kaynak(st["selected"]),inferred=[kaynak(k) for k in st["inferred"]],
+                     candidates=[aday(c) for c in st["candidates"]],runner_up=st["runner_up"] and aday(st["runner_up"]))
+    karsi=data["counterexample"]
+    v=dict(sec(data,"mode version engine information_cost decision"),run=data["run"][:12],model=model,stats=stats,warnings=[],
+           options=dict(data["options"],target=kaynak(data["options"]["target"])),provenance=sec(data["provenance"],"unit clock validity rng currency"),
+           scenarios=[sahne(s) for s in data["scenarios"]],first_diff=fark(data["first_diff"]),
+           late_scenarios=data.get("late_scenarios") and [sahne(s) for s in data["late_scenarios"]],
+           late_diff=fark(data.get("late_diff")),counterexample=karsi and dict(karsi,ready=hazir(karsi["ready"])))
+    if not rez:  # Rezervasyon cümleleri yalnız sabit A ve B adlarını taşır. Sınır metni hiçbir zaman kimlik taşımaz.
+        v["decision"]=dict(text="",alternative="",switch="",limit="")
+        explain(model,v)
+        v["decision"]["limit"]=data["decision"]["limit"]
+    return v
+
+
+def paylasim(h, yanit, data):
+    """Paylaşım kopyasının verisi. Son tarama her ayrı metne bir kez bakar, 10.000 görevde de kısa sürer."""
+    v=dict(takma_veri(data,takma_ad(h,yanit)),warnings=h["uyarilar"])
+    metinler=set()
+    def gez(x, f):
+        if isinstance(x,str):
+            return f(x)
+        if isinstance(x,dict):
+            return {gez(k,f):gez(y,f) for k,y in x.items()}
+        return [gez(y,f) for y in x] if isinstance(x,(list,tuple)) else x
+    gez(v,metinler.add)
+    metinler-={v["model"]["origin"],*(g["date"] for g in v["stats"].get("daily",()))}  # Biçimi denetlenmiş tarih. "11-02" gibi bir kimlik takvimi bozmasın.
+    metinler=[s for s in metinler if not kapi.OLAGAN.fullmatch(s)]
+    degisen={a:b for a,b in zip(metinler,kapi.son(metinler,gizli(h,yanit))) if a!=b}
+    return gez(v,lambda s: degisen.get(s,s))
+
+
+def save(args, data, kopya=None):
+    """Yerel kayıt dosyaları ve verilirse paylaşım kopyası. kopya, paylasim() çıktısıdır."""
     dest=args.out
     if dest is None:
-        dest=Path("deneyler")/("ssp-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+        dest=next(p for i in itertools.count(1) if not (p:=Path("deneyler")/(data["run"][:12]+f"-{i}"*(i>1))).exists())
     dest.parent.mkdir(parents=True,exist_ok=True)
     check(not dest.exists(), "Çıktı zaten var. Yeni bir klasör seçin.")
     with tempfile.TemporaryDirectory(prefix=".hazirlik-",dir=dest.parent) as temp:
@@ -166,39 +309,51 @@ def save(args, data):
         folder.mkdir()
         def write(name, text):
             (folder/name).write_text(text,encoding="utf8",newline="\n")
-        write("rapor.html",render(data))
-        write("deney.json",dump(data))
-        write("olaylar.jsonl","".join(dump(dict(e,scenario=s["id"],seq=i,run=data["run"]))+"\n"
+        rapor,deney_adi,olaylar,karar=YEREL
+        write(rapor,render(data))
+        write(deney_adi,dump(data))
+        write(olaylar,"".join(dump(dict(e,scenario=s["id"],seq=i,run=data["run"]))+"\n"
                                    for s in data["scenarios"] for i,e in enumerate(s["events"],1)))
-        write("karar.json",dump(dict(initial=data["decision"],created=now(),state="sonucu bilinmiyor",
-                                    run=data["run"],cutoff=data["model"]["cutoff"])))
-        write("manifest.json",dump({"schema":3,"run":data["run"],"files":{f.name:digest(f) for f in folder.iterdir()}}))
+        write(karar,dump(dict(initial=data["decision"],created=now(),state="sonucu bilinmiyor",
+                                run=data["run"],cutoff=data["model"]["cutoff"])))
+        if kopya is not None:
+            write(PAYLASIM,render(kopya))
+        write("manifest.json",dump({"schema":4,"run":data["run"],"files":{f.name:digest(f) for f in folder.iterdir()}}))
         folder.rename(dest)
     return dest
 
 
 def check_saved(dest):
-    manifest=json.loads((dest/"manifest.json").read_bytes())
-    check(type(manifest.get("schema")) is int and manifest["schema"] in (1, 2, 3) and set(manifest["files"])=={"rapor.html","olaylar.jsonl","deney.json","karar.json"},
+    check((dest/"manifest.json").is_file(), "Kayıt bulunamadı.")
+    manifest=reader.json_oku((dest/"manifest.json").read_bytes())
+    check(type(manifest) is dict and type(manifest.get("schema")) is int and manifest["schema"] in (1, 2, 3, 4) and type(manifest.get("files")) is dict,
           "Kayıt şeması tanınmıyor.")
+    eski=manifest["schema"]<4
+    adlar=[ad.replace(".yerel","") for ad in YEREL] if eski else YEREL
+    check(set(manifest["files"])-({PAYLASIM} if not eski else set())==set(adlar), "Kayıt şeması tanınmıyor.")
     for name,h in manifest["files"].items():
-        check(digest(dest/name)==h,"Bütünlük farkı · "+name)
-    data=json.loads((dest/"deney.json").read_bytes())
-    check(manifest["run"]==data["run"] and data["model"]["schema"]==1, "Deney eşleşmedi.")
+        check((dest/name).is_file() and digest(dest/name)==h,"Bütünlük farkı · "+name)
+    data=reader.json_oku((dest/adlar[1]).read_bytes())
+    check(manifest["run"]==data["run"] and re.fullmatch("[0-9a-f]{64}",str(data["run"])) and data["model"]["schema"]==1, "Deney eşleşmedi.")
     if manifest["schema"] == 1:
         check(data.get("version", "").startswith("0.1."), "Eski kayıt sürümü tanınmıyor.")
         validate_pair(data["model"], data["scenarios"])
     else:
-        check(data.get("version") == {2:"0.2.0",3:VERSION}[manifest["schema"]], "Bu kayıt için doğru sürümü kullanın.")
+        check(data.get("version") == {2:"0.2.0",3:"0.3.0",4:VERSION}[manifest["schema"]], "Bu kayıt için doğru sürümü kullanın.")
         validate_result(data["model"], data)
     return data
+
+
+def izleme(dest):
+    """İzleme notlarının klasörü. Eski kayıt kendi klasöründe sürer, yoksa önceki kararlar görülmezdi."""
+    return dest/("izleme.yerel" if (dest/YEREL[0]).exists() else "izleme")
 
 
 def feedback(args):
     data=check_saved(args.folder)
     if args.state:
         check(args.note and len(args.note)<=400,"1–400 karakterlik gerekçe yazın.")
-        folder=args.folder/"izleme"
+        folder=izleme(args.folder)
         folder.mkdir(exist_ok=True)
         history=[json.loads(p.read_bytes()) for p in sorted(folder.glob("*.json"))]
         states=[i["state"] for i in history]
@@ -238,7 +393,7 @@ def batch(args,m,raw_hash):
     chain=bytes(32)
     check(path.suffix.lower()==".json" and not path.is_symlink(),"Kontrol noktası normal bir JSON dosyası olmalı.")
     if path.exists():
-        state=json.loads(path.read_bytes())
+        state=reader.json_oku(path.read_bytes())
         check(sha(dump(state["body"]).encode())==state["hash"] and state["body"]["key"]==key,"Kontrol noktası farklı veya bozuk.")
         done,total,any_loss=(state["body"][k] for k in ("done","total","any_loss"))
         chain=bytes.fromhex(state["body"]["events"])
@@ -280,7 +435,7 @@ def batch(args,m,raw_hash):
     return state
 
 def explain(m,result):
-    """Separate the displayed realization from the sampled decision."""
+    """Separate the displayed realization from the sampled decision. Sınır dışındaki bütün cümleleri kurar, takma adlı modelle de koşar."""
     stats=result["stats"]
     decision=result["decision"]
     if m.get("reserve"):
@@ -310,6 +465,11 @@ def explain(m,result):
             decision["text"]=(f"Mevcut planı koru. Teyit ortalaması {tr(confirm['mean_gain'])} görev. "
                               f"%95 alt sınır {tr(confirm['interval'][0])} olduğu için "
                               f"{tr(stats['delta'])} eşiğinin aşıldığı doğrulanamadı.")
+    decision["alternative"]="Mevcut düzeni koru." if want else f"{name} kaynağını en çok {stats['shift']} dakika erkene al."
+    alt=stats["runner_up"]
+    if want and alt and alt["mean_missed"] < stats["candidates"][0]["mean_missed"]:
+        decision["alternative"]=(f"{alt['target']} için {alt['shift']} dakika öne alma. "
+                                 f"Ortalama açık {alt['mean_missed']:.4g} görev.")
     diff=result.get("first_diff")
     if diff:
         task=next(t for t in m["tasks"] if t["id"]==diff["task"])
@@ -336,23 +496,27 @@ def explain(m,result):
     stats["break_even"]=min(stats["mean_gain"],confirm["interval"][0]) if confirm else stats["mean_gain"]
 
 
-def guided():
-    print("Yerel deney · C modu ayrı komut ister.")
-    name=input("Dosya yolu veya örnek [rail / depot / ay] ").strip() or "rail"
+def guided(yerel=False):
+    """Soruları sorar, komutun seçeneklerini döner. Yalnız yerel kipte soru metni de yazılmaz."""
+    def soru(text):
+        try:
+            return input("" if yerel else text).strip()
+        except EOFError:
+            raise ValueError("FORM · Yanıt alınamadı.") from None
+    name=soru("Dosya yolu veya örnek [rail / depot / ay] ") or "rail"
     if name in ("rail","depot","ay"):
         args=["--ornek",name]
     else:
-        check(input("Dosyanın yalnız bu cihazda işlenmesine izin var mı? [evet] ").strip()=="evet","İzin alınmadı.")
+        check(soru("Dosyanın yalnız bu cihazda işlenmesine izin var mı? [evet] ")=="evet","İzin alınmadı.")
         args=["--dosya",name,"--yerel-izin"]
         if Path(name).suffix.lower()!=".json":
-            args+=["--baslangic",input("Başlangıç [2027-01-04T00:00:00+03:00] ").strip(),
-                   "--kesim",input("Karar saati [09:00] ").strip()]
-    args+=["--amac",input("Amaç [Görevleri karşılaştır] ").strip() or "Görevleri karşılaştır"]
-    print(json.dumps(main(["kesfet",*args]),ensure_ascii=False,indent=2))
-    check(input("B deneyi çalışsın mı? [evet] ").strip()=="evet","Deney başlatılmadı.")
+            args+=["--baslangic",soru("Başlangıç [2027-01-04T00:00:00+03:00] "),
+                   "--kesim",soru("Karar saati [09:00] ")]
+    args+=["--amac",soru("Amaç [Görevleri karşılaştır] ") or "Görevleri karşılaştır"]
+    check(soru("B deneyi çalışsın mı? [evet] ")=="evet","Deney başlatılmadı.")
     if name!="depot":
-        args+=["--erken",input("Hazırlık kazancı, dakika [10] ").strip() or "10"]
-    return main(["dene",*args])
+        args+=["--erken",soru("Hazırlık kazancı, dakika [10] ") or "10"]
+    return ["dene",*args]+["--yalniz-yerel"]*yerel
 
 
 def day_summary(stats):
@@ -367,10 +531,19 @@ def day_summary(stats):
                          for r in ranked if r["base"]["hits"] or r["policy"]["hits"]][:5])
 
 
-def main(argv=None):
-    if argv==['form'] or (argv is None and sys.argv[1:]==['form']):
-        return guided()
-    cli=argparse.ArgumentParser(description="Simulation Studio Pro · Yerel görev ve kaynak deneyleri")
+class Secenekler(argparse.ArgumentParser):
+    """Kendisi yazmaz ve çıkmaz. argparse'ın iletisi seçenek değerini taşıdığı için kullanılmaz."""
+    def error(self, message=None):
+        raise ValueError("KOMUT · Seçenekler okunamadı. Tam seçenek adını, değer türünü ve değer sayısını denetleyin.") from None
+
+    def exit(self, status=0, message=None):
+        self.error()
+
+
+def ayristirici():
+    cli=Secenekler(prog="lab.py",allow_abbrev=False,add_help=False,description="Simulation Studio Pro · Yerel görev ve kaynak deneyleri")
+    cli.add_argument("-h","--help",dest="help",action="store_true")
+    cli.add_argument("--yalniz-yerel",dest="local",action="store_true")
     cli.add_argument("action",choices=("kesfet","dene","yuk","dogrula","izle","kuyruk","yonlendir","butce"),nargs="?",default="dene")
     src=cli.add_mutually_exclusive_group()
     src.add_argument("--dosya",dest="file",type=Path)
@@ -404,25 +577,143 @@ def main(argv=None):
     cli.add_argument("--teyit-payi",dest="holdout",type=float)
     cli.add_argument("--kayip",dest="loss",type=int)
     cli.add_argument("--bilgi-bedeli",dest="price",type=float)
-    args=cli.parse_args(argv)
-    if args.action=="yonlendir":
-        return dict(route=routing.route(args.goal), intent=routing.intent(args.goal))
-    design={key:getattr(args,key) for key in ("grid","common","budget","holdout","loss")
+    return cli
+
+
+def tasarim(args):
+    return {key:getattr(args,key) for key in ("grid","common","budget","holdout","loss")
             if getattr(args,key) is not None}
+
+
+def denetle(args):
+    """Yalnız seçeneklere bakan denetimler. Dosya okunmadan ve pencere açılmadan koşar."""
+    design=tasarim(args)
     check(not design or (args.mode=="C" and args.action in ("dene","butce")),
           "Izgara ve teyit ayarları yalnız açık C deneyi içindir.")
     if args.action=="kuyruk":
         check(args.mode=="B" and not args.confirm and not args.ready and args.price is None
-              and args.target is None and args.shift is None and args.out is None,
+              and args.target is None and args.shift is None and (args.out is None or args.local),
               "Kuyruk ayrı bir yerel karşılaştırmadır. Sonuç konsola yazılır.")
-        return operations.compare(args.file or ROOT/"examples"/"queue.json",
-                                  args.allow or not args.file, not args.file)
-    if args.action in ("dogrula","izle"):
-        check(args.folder and (args.state is None)==(args.action=="dogrula"),"Kayıt dizini veya durum eksik.")
-        return feedback(args)
+        return
     check(args.state is None and args.folder is None, "İzleme ayrı komut ister.")
-    model,h,warnings=get_model(args)
     check(0<len(args.goal)<=500, "Amaç 1–500 karakter olmalı.")
+    check(args.workers==1 or args.action=="yuk", "İki işçi yalnız yük deneyinde kullanılabilir.")
+    if args.action=="kesfet":
+        return
+    check(not args.confirm or args.mode=="C","C onayı yalnız --mod C ile geçerli.")
+    check(args.mode!="C" or ((args.confirm and args.action=="dene") or args.action=="butce"), "C · --mod C --kapsamli-onay birlikte gerekli.")
+    if args.action=="yuk":
+        check(args.file is None or args.checkpoint.resolve()!=args.file.resolve(), "Girdi üzerine yazılamaz.")
+        check(args.chunk>0, "Pozitif parça boyutu gerekli.")
+
+
+def hazirla(argv):
+    """Seçenekleri ve dosyayı bir kez okur, hesap yapmaz. taslak doluysa hesap için onay gerekir, yoksa None'dır."""
+    argv=list(argv)
+    if argv[:1]==["form"]:
+        check(argv[1:] in ([],["--yalniz-yerel"]), "FORM · Yalnız --yalniz-yerel seçeneği kullanılabilir.")
+        argv=guided(len(argv)>1)
+    if any(x.partition("=")[0] in KALKAN for x in argv):
+        raise onay.OnayHatasi("SSP-ONAY-SECENEK")
+    args=ayristirici().parse_args(argv)
+    h=dict(komut="yardim" if args.help else args.action, args=args, izler=[], yerlesik=False, taslak=None, uyarilar=[])
+    if h["komut"] in ("yardim","yonlendir"):
+        return h
+    if h["komut"] in ("dogrula","izle"):
+        check(args.folder and (args.state is None)==(args.action=="dogrula"),"Kayıt dizini veya durum eksik.")
+        return h
+    denetle(args)
+    ad="examples/"+("queue" if args.action=="kuyruk" else args.example)+".json"
+    path=args.file or ROOT/ad
+    allow=args.allow or args.file is None
+    raw=reader.oku(path, allow)
+    iz=sha(raw)
+    ornek=args.file is None and yerlesik(ad, iz)
+    warnings=[]
+    if args.action=="kuyruk":
+        model,_=operations.read(path, allow, raw)
+    else:
+        model,_,warnings=reader.read(path, origin=args.origin, cutoff=args.cutoff, kind=args.kind,
+                                     missing=args.interval, allow=allow, raw=raw)
+        if ornek:
+            model["source"]="sentetik"
+        engine.validate(model)
+        h["uyarilar"]=uyari_kodlari(args, model)
+    return dict(h, izler=[iz], yerlesik=ornek, path=path, raw=raw, model=model, warnings=warnings,
+                taslak=None if ornek else taslak(args, path, raw, model, iz))
+
+
+def hesapla(hazirlik, o=None):
+    """Ham sonuç. Kullanıcı dosyasında o, bu dosya için bu süreçte verilmiş onaydır. Hazırlığı değiştirmez."""
+    h=hazirlik
+    yanit=onay.dogrula(o, h["izler"]) if h["taslak"] is not None else {}
+    args=copy.copy(h["args"])
+    yerel=args.local or yanit.get("kip")=="yerel"
+    if yerel and args.out is None:
+        args.out=Path(h["taslak"]["yerel_klasor"]) if h["taslak"] else yerel_klasor()
+    if h["komut"]=="yardim":
+        return dict(yardim=ayristirici().format_help())
+    if args.action=="yonlendir":
+        return dict(route=routing.route(args.goal), intent=routing.intent(args.goal))
+    if args.action in ("dogrula","izle"):
+        return feedback(args)
+    if args.action=="kuyruk":
+        return operations.compare(h["path"], True, h["yerlesik"], h["raw"])
+    return deney(args, *get_model(args, copy.deepcopy(h["model"]), list(h["warnings"])), h["izler"][0],
+                 None if yerel else lambda data: paylasim(h, yanit, data))
+
+
+def cikis(komut, ham, hazirlik, yanit=None):
+    """Ham sonucun ekrana yazılan hâli: beyaz liste, takma ad ve kodlu uyarı. yanit, onay.dogrula'nın döndüğüdür, yerleşik örnekte None."""
+    h=hazirlik
+    if komut=="yonlendir":  # Dosya okumaz, kapının dışındadır.
+        return dict(ham)
+    y=dict(sema="gorev-1",komut=komut)
+    if komut=="yardim":
+        return dict(y,yardim=ham["yardim"])
+    if komut in ("dogrula","izle"):
+        y.update(ok=ham["ok"],run=ham["run"][:12],durum=ham["record"])
+        return dict(y,sira=len(list(izleme(h["args"].folder).glob("*.json")))) if komut=="izle" else y
+    if komut=="butce":
+        return dict(y,**sec(ham,"preview simulation mode trials_per_candidate candidates confirmation_pairs stress_evaluations evaluations seconds "
+                                "workers max_evaluations shift_grid common_minutes holdout points_per_miss minimum_gain condition"))
+    if komut=="yuk":
+        return dict(y,**sec(ham,"complete count done elapsed total_missed mean_missed any_miss wilson95 limit"),events=ham["events"][:12],key=ham["key"][:12])
+    takma=takma_ad(h,yanit)
+    if komut=="kuyruk":
+        def satir(r):
+            return dict(sec(r,"row arrival start end wait state"),id=takma.gorev(r["id"]),**({"resource":takma.kaynak(r["resource"])} if "resource" in r else {}))
+        return dict(y,**sec(ham,"horizon unit recommendation alternative rule switch limit"),longer_wait=[takma.gorev(x) for x in ham["longer_wait"]],
+                    options=[dict(sec(o,"rule arrivals completed active waiting not_yet wait_sum max_wait"),trace=[satir(r) for r in o["trace"]]) for o in ham["options"]])
+    if komut=="kesfet":
+        p=ham["profile"]
+        def olcu(d):
+            return {k:v for k,v in d.items() if type(v) in (bool,int,float)}
+        profil=dict(olcu(p),intent=p["intent"],opportunities=p["opportunities"],route=sec(p["route"],"code boundary automatic action"))
+        for alan,hedef in (("parsed","target"),("taslak","hedef")):  # Hedef, amaç metninden gelir. Modelde yoksa "Kaynak ?" yazılır.
+            if alan in p:
+                profil[alan]=dict(olcu(p[alan]),**({hedef:takma.kaynak(p[alan][hedef])} if p[alan].get(hedef) else {}))
+        return dict(y,profile=profil,warnings=h["uyarilar"],action=ham["action"])
+    rapor=Path(ham["rapor"])
+    v=takma_veri(json.loads(rapor.with_name(YEREL[1]).read_bytes()),takma)
+    y.update(run=ham["run"][:12],karar=v["decision"],ilk_fark=v["first_diff"],**sec(ham,"degerlendirme gun_ozeti bilgi ortak_stres"),
+             uyari=h["uyarilar"],yazilan=[PAYLASIM,*YEREL,"manifest.json"])
+    if h["args"].out is None:
+        y["klasor"]="deneyler/"+rapor.parent.name
+    return y
+
+
+def main(argv=None):
+    """Yerleşik örnekte ham sonucu döner. Kullanıcı dosyasında hesap başlamaz, onay iç bölümden alınır."""
+    h=hazirla(sys.argv[1:] if argv is None else argv)
+    if h["taslak"] is not None:
+        raise onay.OnayHatasi("SSP-ONAY-GEREKLI")
+    return hesapla(h)
+
+
+def deney(args, model, warnings, h, kopya=None):
+    """kesfet, yuk, butce ve dene gövdesi. h dosyanın özetidir. kopya, kayıttan paylaşım verisini kurar, yalnız yerel kipte None'dır."""
+    design=tasarim(args)
     profile=reader.profile(model,args.goal)
     profile["route"]=routing.route(args.goal)
     command=routing.intent(args.goal)
@@ -442,16 +733,11 @@ def main(argv=None):
                 args.target=command["target"]
         check(args.shift is None or not args.grid,"Tekil hazırlık ve ızgara çakışıyor.")
     args.shift=10 if args.shift is None else args.shift
-    check(args.workers==1 or args.action=="yuk", "İki işçi yalnız yük deneyinde kullanılabilir.")
     check(args.price is None or model.get("reserve") and args.action=="dene","Bilgi değeri yalnız rezervasyon deneyinde.")
     if args.action=="kesfet":
         return dict(profile=profile,source=model["source"],warnings=warnings,action="Deneyi seçin. B varsayılan, C ayrı izinli.")
     check(profile["intent"]=="görev karşılaştırması" or profile["route"].get("action")=="dene" or (command["shift"] is not None and profile["intent"]!="uzmanlık gerekli"), "AMAÇ · Bu sürüm görev karşılaştırmasını destekliyor. Önce kesfet kullanın.")
-    check(not args.confirm or args.mode=="C","C onayı yalnız --mod C ile geçerli.")
-    check(args.mode!="C" or ((args.confirm and args.action=="dene") or args.action=="butce"), "C · --mod C --kapsamli-onay birlikte gerekli.")
     if args.action=="yuk":
-        check(args.file is None or args.checkpoint.resolve()!=args.file.resolve(), "Girdi üzerine yazılamaz.")
-        check(args.chunk>0, "Pozitif parça boyutu gerekli.")
         return batch(args,model,h)
     extensive=args.mode=="C"
     options=dict(mode=args.mode,seed=args.seed,shift=args.shift,target=args.target,delta=args.delta,
@@ -503,23 +789,13 @@ def main(argv=None):
     if model.get("reserve"):
         stats["information"]=operations.information(stats, args.price if args.price is not None else 0)
         stats["minimax"]={k:max(w["cost"][k] for w in stats["worlds"]) for k in stats["mean_cost"]}
-    else:
-        if stats["runner_up"] and stats["recommendation"] is not None:
-            alt=stats["runner_up"]
-            if alt["mean_missed"] < stats["candidates"][0]["mean_missed"]:
-                result["decision"]["alternative"]=(f"{alt['target']} için {alt['shift']} dakika öne alma. "
-                                                   f"Ortalama açık {alt['mean_missed']:.4g} görev.")
     data=dict(info,run=run_id,**result)
-    dest=save(args,data)
-    return dict(run=run_id,rapor=str(dest/"rapor.html"),degerlendirme=result["stats"]["evaluations"],
+    dest=save(args,data,kopya and kopya(data))
+    return dict(run=run_id,rapor=str(dest/YEREL[0]),degerlendirme=result["stats"]["evaluations"],
                 karar=result["decision"],ilk_fark=result["first_diff"],uyari=warnings,
                 gun_ozeti=day_summary(stats),bilgi=stats.get("information"),ortak_stres=stats.get("stress"))
 
 
 if __name__=="__main__":
-    try:
-        print(json.dumps(main(),ensure_ascii=False,indent=2))
-    except (ValueError, AttributeError, TypeError, KeyError, IndexError, OSError, OverflowError, RuntimeError, csv.Error,
-            zipfile.BadZipFile, ET.ParseError, EOFError, ArithmeticError) as exc:
-        print(f"Deney durdu · {exc}",file=sys.stderr)
-        sys.exit(2)
+    import lab
+    sys.exit(lab.calistir(sys.argv[1:], True))

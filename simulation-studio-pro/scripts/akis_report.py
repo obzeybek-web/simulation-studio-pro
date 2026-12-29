@@ -11,7 +11,7 @@ from horizon import gerekli, oku
 from site_plan import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAKET = "0.6.8"
+PAKET = "0.12.3-dev"
 KOD = ("assets/akis-sahne.js", "assets/akis.html", "assets/three.min.js", "scripts/akis.py", "scripts/akis_denetim.py", "scripts/akis_karar.py",
        "scripts/akis_report.py", "scripts/horizon.py", "scripts/rota.py")
 IKI = {"saha-akis.html", "saha-akis.json"}

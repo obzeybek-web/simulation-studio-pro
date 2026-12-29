@@ -1,6 +1,6 @@
 # Erken uyarı: haftalık inceleme kapasitesi hangi araçlara?
 
-0.6.7-dev ile eklenen, 0.6.8 paketinde hesabı değişmeyen model `erken-1.1`. Yalnız yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın. Ek paket gerekmez.
+0.6.7-dev ile eklenen, 0.12.3-dev paketinde hesabı değişmeyen model `erken-1.1`. Yalnız yerel ve sentetik P3 deneyi. Python 3.12 ile bu paketin skill dizininde çalıştırın. Ek paket gerekmez.
 
 ```powershell
 python -B -X utf8 scripts/lab.py erken-uyari uyari1

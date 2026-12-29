@@ -20,7 +20,7 @@
 body{margin:0;background:var(--zemin);color:var(--ink);font:16px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
 ol,ul{list-style:none}
-h1{font-size:clamp(24px,2.7vw,34px);line-height:1.16;font-weight:600;letter-spacing:-.01em;text-wrap:balance;max-width:34ch}
+h1{font-size:clamp(22px,2.2vw,28px);line-height:1.16;font-weight:600;letter-spacing:-.01em;text-wrap:balance;padding-top:10px}
 h2{font-size:20px;line-height:1.25;font-weight:600}
 h3{font-size:16px;line-height:1.3;font-weight:600}
 b{font-weight:600}
@@ -34,7 +34,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sec);outline-offset:2px}
 .duz,select{background:var(--yuzey);border:1px solid var(--soluk);border-radius:4px;padding:6px 12px;font-size:15px;min-height:36px}
 .duz:hover{background:var(--vurgu)}
-.duz:disabled{opacity:.55;cursor:default}
+.duz:disabled,.duz.ana:disabled,.secim select:disabled{opacity:1;background:var(--zemin);color:var(--soluk);border:1px dashed var(--soluk);cursor:default}
 .duz.ana{background:var(--sec);border-color:var(--sec);color:var(--secyazi)}
 #oynat{min-width:112px}
 .kutu{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:16px 18px;min-width:0}
@@ -49,8 +49,9 @@ thead th{color:var(--soluk);font-size:14px;vertical-align:bottom}
 .sayi{text-align:right;padding-right:22px}
 .kaydir{overflow-x:auto}
 
+.ilk{padding-top:8px}.ilk h2{margin-bottom:6px}.ilk .calar{margin-bottom:10px}
 .cevap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 40px;align-items:start;padding-block:22px 0}
-.cevap ul{display:grid;gap:7px;margin-top:12px}
+.cevap ul{display:grid;gap:7px}
 .cevap li,.degisen li{padding-left:18px;position:relative;max-width:88ch}
 .cevap li::before,.degisen li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border:1.5px solid var(--sec);transform:rotate(45deg)}
 #kpi td b{font-size:20px}
@@ -60,6 +61,8 @@ thead th{color:var(--soluk);font-size:14px;vertical-align:bottom}
 .secim{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(100px,1fr) minmax(110px,1fr);gap:10px;margin:12px 0 8px;align-items:end}
 .secim label{display:grid;gap:3px;font-size:14px;color:var(--soluk)}
 .secim select{width:100%;color:var(--ink);text-overflow:ellipsis}
+.secim.bak{grid-template-columns:repeat(4,minmax(0,1fr)) auto;margin-top:0}
+.bakan{flex-basis:100%;font-size:14px;color:var(--soluk)}
 .sahneler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sahne{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;overflow:hidden;min-width:0}
 .sahne header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:9px 13px}
@@ -121,7 +124,7 @@ footer{padding-block:14px 30px;font-size:14px;color:var(--soluk);overflow-wrap:a
  .uzun{display:none}
  .gorevler{gap:4px}.gorevler button{padding:3px 6px;font-size:13px}
  .sahne header{padding:6px 10px}.gorevler{padding:6px 10px}
- .secim{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.secim .genis{grid-column:1/-1}
+ .secim,.secim.bak{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.secim.bak .duz{grid-column:1/-1}.secim .genis{grid-column:1/-1}
  #oynat{min-width:92px}#saat{font-size:23px;min-width:64px}
  .kutu{padding:12px}
  .calar{padding:7px 9px}
@@ -136,16 +139,9 @@ footer{padding-block:14px 30px;font-size:14px;color:var(--soluk);overflow-wrap:a
 <body>
 <header class="ust"><div class="sar"><b>Simulation Studio Pro</b><span class="soluk">Sentetik deney. Saha, emniyet ve yatırım onayı yok.</span></div></header>
 <main class="sar">
-<div class="cevap">
- <div><h1 id="baslik"></h1><ul id="gerekce"></ul></div>
- <div class="kutu"><table id="kpi" aria-label="İki düzenin karşılaştırması"></table></div>
-</div>
+<h1 id="baslik"></h1>
 
-<section aria-labelledby="sb"><h2 id="sb">Aynı saatte iki düzen</h2>
- <p class="soluk">Solda mevcut düzen, sağda seçtiğiniz düzen. İkisi aynı koşulda ve aynı saatte ilerler. Yerleşim ve ara pozlar temsilidir, durumlar kayıttandır.</p>
- <div class="secim"><label class="genis">Koşul, iki düzene de uygulanır<select id="kosul"></select></label><label class="genis">Sağdaki düzen<select id="duzen"></select></label>
-  <label>Hız<select id="hiz"><option value="5">5 dk/sn</option><option value="12" selected>12 dk/sn</option><option value="30">30 dk/sn</option></select></label><button class="duz" id="kamera" type="button" aria-pressed="false">Üstten bak</button></div>
- <p class="soluk" id="fark-metni"></p>
+<section class="ilk" aria-labelledby="sb"><h2 id="sb">Aynı saatte iki düzen</h2>
  <div class="sahneler" id="sahneler"></div>
  <div class="calar" role="group" aria-label="Zaman denetimi">
   <div class="sira"><button class="duz ana" id="oynat" type="button">Başlat</button><span id="saat" aria-live="off"></span>
@@ -153,7 +149,22 @@ footer{padding-block:14px 30px;font-size:14px;color:var(--soluk);overflow-wrap:a
    <button class="duz" id="fark" type="button">İlk fark</button></div>
   <div><input type="range" id="kaydirici" step="1" aria-label="Saat"><div class="isaretler" id="isaretler" aria-hidden="true"></div></div>
  </div>
+ <p class="soluk">Solda mevcut düzen, sağda seçtiğiniz düzen. İkisi aynı koşulda ve aynı saatte ilerler. Yerleşim ve ara pozlar temsilidir, durumlar kayıttandır.</p>
+ <div class="secim"><label class="genis">Koşul, iki düzene de uygulanır<select id="kosul"></select></label><label class="genis">Sağdaki düzen<select id="duzen"></select></label>
+  <label>Hız<select id="hiz"><option value="5">5 dk/sn</option><option value="12" selected>12 dk/sn</option><option value="30">30 dk/sn</option></select></label><button class="duz" id="kamera" type="button" aria-pressed="false">Üstten bak</button></div>
+ <div class="secim bak" role="group" aria-label="Kamera, ışık ve hava"><label>Kamera<select id="kip"><option value="genel" selected>Genel bakış</option><option value="birinci">Birinci şahıs</option><option value="ucuncu">Üçüncü şahıs</option></select></label>
+  <label>Kimin yerinden<select id="kim" disabled></select></label>
+  <label>Işık<select id="isik"><option value="saat">Saate göre gece ve gündüz</option><option value="sabit" selected>Sabit gündüz</option></select></label>
+  <label>Hava, yalnız görüntü<select id="hava"><option value="acik" selected>Açık</option><option value="yagmur">Yağmur</option><option value="sis">Sis</option><option value="degisen">Gün içinde değişen örnek</option></select></label>
+  <button class="duz" id="varsayilan" type="button" disabled>Varsayılan görünüm</button></div>
+ <p class="soluk" id="gorunum-metni"></p>
+ <p class="soluk" id="fark-metni"></p>
 </section>
+
+<div class="cevap">
+ <div><ul id="gerekce"></ul></div>
+ <div class="kutu"><table id="kpi" aria-label="İki düzenin karşılaştırması"></table></div>
+</div>
 
 <section aria-labelledby="ab"><h2 id="ab">Şu anda kim nerede?</h2>
  <p class="soluk">3B görünümün metin karşılığı. Lokomotif adına basınca nedeni açılır.</p>
@@ -219,7 +230,7 @@ const goster=x=>typeof x!=='string'?x:/^[LG]\d/.test(x)?x:/^[A-Z]\d+$/.test(x)&&
 const olayMetni=o=>S.olay[o[2]].replace(/\{(\w+)\}/g,(_,a)=>a==='lok'?o[3]:goster(o[4+ +a])),nedenMetni=n=>S.neden[n[0]].replace('{kim}',n[1].map(goster).join(', '));
 const ogesi=kod=>{const k=Object.keys(S.onek).sort((a,b)=>b.length-a.length).find(k=>kod.startsWith(k));return k?S.onek[k]:'birlikte'};
 const adet=x=>x.length?x.length+' · '+x.join(', '):'0';
-let kosul=KOSUL[0].id,duzen=V.karar.oneri||V.karar.yalin||(DUZEN[1]||DUZEN[0]).id,t=BAS,oynuyor=false,hiz=12,secili=null,parca=G.parcalar[0].id,sahne=[null,null],yerlesim=['',''],R=[],olay=[],sonDakika=-1,son=0,kare=0,ustten=false;
+let kosul=KOSUL[0].id,duzen=V.karar.oneri||V.karar.yalin||(DUZEN[1]||DUZEN[0]).id,ilkFark=duzen===MEVCUT?null:V.ilk_fark&&V.ilk_fark[kosul]&&V.ilk_fark[kosul][duzen],t=ilkFark&&ilkFark.t!=null?ilkFark.t:BAS,oynuyor=false,hiz=12,secili=null,parca=G.parcalar[0].id,sahne=[null,null],yerlesim=['',''],R=[],olay=[],sonDakika=-1,son=0,kare=0;
 
 /* Kayıttan bir andaki durum. 3B görünüm, tablo ve metin aynı sonucu kullanır. */
 function durum(r,t){
@@ -245,14 +256,16 @@ const HAL={bekliyor:['bekliyor','#b0122c'],manevra:['manevra','#8a5b00'],is:['i�
 
 /* 3B görünüme çevrilen durum. */
 const KD=Object.fromEntries(KOSUL.map(k=>[k.id,k])),DD=Object.fromEntries(DUZEN.map(k=>[k.id,k]));
-function sahaBilgisi(r){
+const sahaBellek=new WeakMap();
+function sahaBilgisi(r){let s=sahaBellek.get(r);if(!s)sahaBellek.set(r,s=sahaOku(r));return s} // Kayda bağlıdır, her karede yeniden kurulmaz.
+function sahaOku(r){
  const tablo=ad=>r.kaynaklar.filter(k=>k.tablo===ad),ek=DD,hepsi=(ad,id)=>[...G[ad],...DUZEN.flatMap(d=>d.degisim.filter(x=>x.tur==='ekle'&&x.tablo===ad).map(x=>x.kayit))].find(x=>x.id===id);
  return {hatlar:tablo('hatlar').map(h=>{const x=hepsi('hatlar',h.id);return {id:h.id,ad:h.ad,aci:x.aci,tur:x.islem.includes('test')?'test':x.islem.some(i=>i.startsWith('onarim'))?'onarim':'hat'}}),giris:G.saha.giris,cikis:G.saha.cikis,
   araclar:tablo('manevra_araclari').map(v=>({id:v.id,aci:hepsi('manevra_araclari',v.id).aci})),loklar:G.lokomotifler.map(l=>l.id),parcalar:G.parcalar.map(p=>p.id),gorevliler:tablo('gorevliler').map(g=>g.id),manevra:tablo('manevra_ekipleri').map(g=>g.id),
   ekipler:tablo('ekipler').map(e=>{const y=(hepsi('ekipler',e.id)||{yetki:[]}).yetki;return {id:e.id,tur:y.includes('test')?'test':y.includes('serbest')?'serbest':'ekip'}})};
 }
 function sahneDurumu(r,s,t){
- const d={kopru:G.kopruler[0].aci,lok:{},arac:{},kisi:{},hat:{},stok:{},kapida:0},ic=(a,b)=>a<=t&&t<b,acik=k=>k.acik.some(p=>ic(p[0],p[1]));
+ const d={t,kopru:G.kopruler[0].aci,lok:{},arac:{},kisi:{},hat:{},stok:{},kapida:0},ic=(a,b)=>a<=t&&t<b,acik=k=>k.acik.some(p=>ic(p[0],p[1]));
  const onceki=r.hareketler.filter(h=>h.faz[0]<=t&&h.kopru===G.kopruler[0].id),gecis=id=>(G.kopruler.find(k=>k.id===id)||DUZEN.flatMap(x=>x.degisim).map(x=>x.kayit).find(k=>k&&k.id===id)||G.kopruler[0]).gecis,parki=id=>saha.find(v=>v.id===id).aci,saha=sahaBilgisi(r).araclar;
  const son=onceki[onceki.length-1];if(son)d.kopru=parki(son.arac);
  const cevir=h=>{const yer=(y,bas)=>r.lokomotifler.find(x=>x.id===h.lok).yerler.filter(z=>z[0]===y&&(bas?z[3]===h.faz[3]:z[2]===h.faz[4]))[0];return {faz:h.faz,t,aci:h.aci,park:parki(h.arac),nereden:[h.nereden,yer(h.nereden,true)[1]],nereye:[h.nereye,yer(h.nereye,false)[1]],gecis:gecis(h.kopru)}};
@@ -262,7 +275,7 @@ function sahneDurumu(r,s,t){
   else if(k.tablo==='hatlar')d.hat[k.id]=acik(k);
   else if(k.tablo==='manevra_ekipleri'){const h=r.hareketler.find(h=>h.ekip===k.id&&ic(h.faz[0],h.faz[6]));d.kisi[k.id]=h?{nerede:'arac',arac:h.arac}:acik(k)?{nerede:'ev'}:null}
   else if(k.tablo==='ekipler'){const i=r.isler.find(i=>i.ekip===k.id&&ic(i.bas,i.bit));d.kisi[k.id]=i?{nerede:'hat',hat:i.hat}:acik(k)?{nerede:'ev'}:null}
-  else if(k.tablo==='gorevliler'){const a=r.ambar.find(a=>a.gorevli===k.id&&ic(a.bas,a.bit));d.kisi[k.id]=!a?(acik(k)?{nerede:'ev'}:null):a.tur==='teslim'?{nerede:'yol',hat:a.hat,oran:t<a.varis?(t-a.bas)/(a.varis-a.bas):1-(t-a.varis)/(a.bit-a.varis)}:{nerede:'raf',parca:a.parca}}
+  else if(k.tablo==='gorevliler'){const a=r.ambar.find(a=>a.gorevli===k.id&&ic(a.bas,a.bit));d.kisi[k.id]=!a?(acik(k)?{nerede:'ev'}:null):a.tur==='teslim'?{nerede:'yol',hat:a.hat,oran:t<a.varis?(t-a.bas)/(a.varis-a.bas):1-(t-a.varis)/(a.bit-a.varis),donus:akisGecis(a.varis-Math.min(.75,(a.varis-a.bas)/2),a.varis+Math.min(.75,(a.bit-a.varis)/2),t)}:{nerede:'raf',parca:a.parca}}
  }
  for(const p of G.parcalar){const x=r.stok.filter(x=>x[1]===p.id&&x[0]<=t).pop();d.stok[p.id]=[x[5],x[6]]}
  d.kapida=r.olaylar.filter(o=>o[2]==='ikmal_geldi'&&o[0]<=t).length-r.ambar.filter(a=>a.tur==='kabul'&&a.bit<=t).length;
@@ -270,36 +283,59 @@ function sahneDurumu(r,s,t){
 }
 
 /* Görünüm */
+const yazili=new Map(),yaz=(id,html)=>{if(yazili.get(id)!==html){yazili.set(id,html);$(id).innerHTML=html;return true}return false}; // Aynı içerik yeniden yazılmaz, odak ve yerleşim korunur.
 const renkli=(m,c)=>'<span class="rozet '+c+'">'+m+'</span>',GD={plan:['zamanında','iyi'],yedek:['yedekle zamanında','orta'],acik:['aksadı','kotu'],bekleniyor:['bekleniyor','notr']};
-$('sahneler').innerHTML=[0,1].map(i=>'<article class="sahne"><header><h3 id="ad'+i+'"></h3><span id="ozet'+i+'"></span></header><canvas id="tuval'+i+'" role="img"></canvas><div class="yok" id="yok'+i+'" hidden></div><div class="gorevler" id="gorev'+i+'"></div></article>').join('');
+$('sahneler').innerHTML=[0,1].map(i=>'<article class="sahne"><header><h3 id="ad'+i+'"></h3><span id="ozet'+i+'"></span><span class="bakan" id="bakan'+i+'" hidden></span></header><canvas id="tuval'+i+'" role="img"></canvas><div class="yok" id="yok'+i+'" hidden></div><div class="gorevler" id="gorev'+i+'"></div></article>').join('');
 function kpi(){
  const [a,b]=R,satir=[['Aksayan görev',adet(a.aksayan),adet(b.aksayan),b.aksayan.length-a.aksayan.length,''],['Yedekle karşılanan görev',adet(a.yedekle),adet(b.yedekle),null,''],['Plandaki araçların gecikmesi',a.gecikme+' dk',b.gecikme+' dk',b.gecikme-a.gecikme,' dk'],
   ['Hazır olana kadar sahada',a.sahada+' dk',b.sahada+' dk',b.sahada-a.sahada,' dk'],['Bunun beklemesi',a.bekleme_dk+' dk',b.bekleme_dk+' dk',b.bekleme_dk-a.bekleme_dk,' dk'],...(a.donus_bekleme_dk||b.donus_bekleme_dk?[['Görev dönüşü yer beklemesi',a.donus_bekleme_dk+' dk',b.donus_bekleme_dk+' dk',b.donus_bekleme_dk-a.donus_bekleme_dk,' dk']]:[]),['Gün sonunda bitmeyen araç',...R.map(r=>adet(r.lokomotifler.filter(x=>x.hazir===null).map(x=>x.id))),null,'']];
  $('kpi').innerHTML='<thead><tr><th scope="col">'+kac(adi(KOSUL,kosul))+'</th><th scope="col">Mevcut</th><th scope="col">Seçili düzen</th><th scope="col" class="sayi">Fark</th></tr></thead><tbody>'+satir.map((x,i)=>'<tr><th scope="row">'+x[0]+'</th><td>'+(i?x[1]:'<b>'+x[1]+'</b>')+'</td><td>'+(i?x[2]:'<b>'+x[2]+'</b>')+'</td><td class="sayi">'+(x[3]===null?'':(x[3]>0?'+':x[3]<0?'−':'')+Math.abs(x[3])+x[4])+'</td></tr>').join('')+'</tbody>';
 }
 function gorevler(s){
- [0,1].forEach(i=>{for(const b of $('gorev'+i).children){const [m,c]=GD[s[i].gorev[b.dataset.gorev]];b.className=c;b.innerHTML=b.dataset.gorev+' <span class="uzun">'+GOREV[b.dataset.gorev].kalkis+'</span> '+(m.startsWith('yedekle')?'yedekle<span class="uzun"> zamanında</span>':m)}});
+ [0,1].forEach(i=>{for(const b of $('gorev'+i).children){const hal=s[i].gorev[b.dataset.gorev],[m,c]=GD[hal];if(b.dataset.hal===hal)continue;b.dataset.hal=hal;b.className=c;b.innerHTML=b.dataset.gorev+' <span class="uzun">'+GOREV[b.dataset.gorev].kalkis+'</span> '+(m.startsWith('yedekle')?'yedekle<span class="uzun"> zamanında</span>':m)}});
 }
 function anlik(s){
- $('simdi').innerHTML='<thead><tr><th scope="col">'+saat(t)+'</th><th scope="col">Mevcut düzen</th><th scope="col">Seçili düzen</th></tr></thead><tbody>'+G.lokomotifler.map(l=>'<tr data-lok="'+l.id+'"><th scope="row"><button class="link" type="button" data-sec="'+l.id+'">'+l.id+'</button></th>'+s.map(x=>'<td data-yer="'+(x.lok[l.id].yer||'')+'"><b>'+kac(yerAdi(x.lok[l.id].yer))+'</b><br>'+kac(x.lok[l.id].metin)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+ yaz('simdi','<thead><tr><th scope="col" id="simdi-saat"></th><th scope="col">Mevcut düzen</th><th scope="col">Seçili düzen</th></tr></thead><tbody>'+G.lokomotifler.map(l=>'<tr data-lok="'+l.id+'"><th scope="row"><button class="link" type="button" data-sec="'+l.id+'">'+l.id+'</button></th>'+s.map(x=>'<td data-yer="'+(x.lok[l.id].yer||'')+'"><b>'+kac(yerAdi(x.lok[l.id].yer))+'</b><br>'+kac(x.lok[l.id].metin)+'</td>').join('')+'</tr>').join('')+'</tbody>');$('simdi-saat').textContent=saat(t);
 }
 function olaylar(){
  [0,1].forEach(i=>{
   const o=olay[i];let n=0;while(n<o.length&&o[n][0]<=t)n++;const a=Math.max(0,Math.min(n-7,o.length-11));
-  $('olay'+i).innerHTML=o.slice(a,a+11).map((x,j)=>'<li class="'+(a+j>=n?'sonra':x[0]===Math.floor(t)?'yeni':'')+'"><span>'+saat(x[0])+'</span><span>'+kac(olayMetni(x))+'</span></li>').join('');
+  yaz('olay'+i,o.slice(a,a+11).map((x,j)=>'<li class="'+(a+j>=n?'sonra':x[0]===Math.floor(t)?'yeni':'')+'"><span>'+saat(x[0])+'</span><span>'+kac(olayMetni(x))+'</span></li>').join(''));
  });
 }
+let zeminRengi=null,cizer=null;
 function goster3(s){
- const zemin=getComputedStyle(document.documentElement).getPropertyValue('--izgara').trim();
- [0,1].forEach(i=>{if(sahne[i]){sahne[i].ayarla(sahneDurumu(R[i],s[i],t));sahne[i].goster(new THREE.Color(zemin))}});
+ zeminRengi=zeminRengi||new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--izgara').trim());
+ [0,1].forEach(i=>{if(sahne[i]){sahne[i].ayarla(sahneDurumu(R[i],s[i],t));sahne[i].goster(zeminRengi)}});
+}
+/* Kamera, ışık ve hava. İki sahne aynı seçimi ve aynı saati alır. Kayda ve karara dokunmaz. */
+const VARSAYILAN={kip:'genel',kim:'gozlemci',isik:'saat',hava:'acik',ustten:false},SECIMLER=['kip','kim','isik','hava'],bak={...VARSAYILAN,isik:'sabit'}; // Görünümün tek kaynağı bak'tır, düğmeler yalnız onu gösterir.
+function gozlemAcisi(){ // İki yerleşimde de boş kalan, güneye en yakın aralık: gözlemci iki sahnede aynı noktada durur.
+ const a=[...new Set(R.flatMap(r=>{const s=sahaBilgisi(r);return [s.giris.aci,s.cikis.aci,...s.hatlar.map(h=>h.aci),...s.araclar.map(v=>v.aci)]}))].sort((x,y)=>x-y),b=a.map((x,i)=>[(i+1<a.length?a[i+1]:a[0]+360)-x,x]),genis=b.filter(x=>x[0]>=24),uzak=x=>Math.abs(x[1]+x[0]/2-270);
+ const s=(genis.length?genis:b).sort((x,y)=>uzak(x)-uzak(y))[0];return {bakis:s[1]+s[0]/2,kenar:-Math.max(0,Math.min(4,s[0]*Math.PI/18-2))}; // Direğin yanında, raylardan uzakta.
+}
+function gorunumAktar(){const v={...bak,...gozlemAcisi()};sahne.forEach(s=>s&&s.gorunum(v))}
+function gorunumDegis(v){
+ Object.assign(bak,v);for(const k of SECIMLER)$(k).value=bak[k];const sahis=bak.kip!=='genel';
+ $('kim').disabled=!sahis;$('kamera').disabled=sahis;$('kamera').textContent=bak.ustten?'Eğik bak':'Üstten bak';$('kamera').setAttribute('aria-pressed',bak.ustten);
+ $('varsayilan').disabled=Object.keys(VARSAYILAN).every(k=>bak[k]===VARSAYILAN[k]);gorunumAktar();guncelle(t,true);
+}
+/* Çalışan listesi bütün düzenlerden kurulur. Bir düzende eklenen çalışan yalnız o düzenin sahnesinde vardır, seçim ve sahne bunu yazar. */
+const calisanlar=new Map(['manevra_ekipleri','ekipler','gorevliler'].flatMap(ad=>DUZEN.flatMap(d=>V.sonuclar[KOSUL[0].id][d.id].kaynaklar.filter(k=>k.tablo===ad).map(k=>[k.id,k.ad])))),duzende=(i,id)=>R[i].kaynaklar.some(k=>k.id===id);
+function kimYaz(){for(const o of $('kim').options)if(calisanlar.has(o.value)){const [a,b]=[0,1].map(i=>duzende(i,o.value));o.textContent=o.value+' '+calisanlar.get(o.value)+(a&&b?'':a?', yalnız mevcut düzende':b?', yalnız seçili düzende':', bu iki düzende yok');o.disabled=!a&&!b}}
+function gorunumYaz(){
+ const i=akisIsik(t,bak.hava),g=sahne.map(s=>s&&s.gorunen()),ilk=g.find(Boolean),e=Math.round(Math.abs(i.el)),hava=[i.yagmur>.02?'yağmur':'',i.sis>.02?'sis':''].filter(Boolean).join(' ve ')||'açık hava';
+ $('gorunum-metni').textContent=(bak.isik==='saat'?saat(t)+', '+(i.el>7?'gündüz':i.el>-7?'alacakaranlık':'gece')+', güneş ufkun '+e+'° '+(i.el<0?'altında':'üstünde')+', ':'Sabit gündüz ışığı, ')+hava+'. '+(ilk&&bak.isik==='saat'?ilk.ariza?'Çevre ışığı beklenmeyen bir hatayla kapandı ('+ilk.ariza+'). Düz ortam ışığı kullanılıyor, bu bir yazılım arızasıdır. ':ilk.destek?'':'Bu aygıt yüksek aralıklı çevre haritasını desteklemiyor, düz ortam ışığı kullanılıyor. ':'')+'Işık ve hava temsilidir, hiçbir süreyi, olayı veya kararı değiştirmez.';
+ const ad=bak.kim==='gozlemci'?'Köprü başındaki gözlemci':G.lokomotifler.some(l=>l.id===bak.kim)?bak.kim+(bak.kip==='birinci'?' kabini':''):calisanlar.has(bak.kim)?bak.kim+' '+calisanlar.get(bak.kim):goster(bak.kim);
+ g.forEach((x,k)=>{const m=$('bakan'+k);m.hidden=!x||x.istenen==='genel';if(!m.hidden)m.textContent=x.var?ad+', '+(x.kip==='birinci'?'birinci':'üçüncü')+' şahıs':ad+(calisanlar.has(bak.kim)&&!duzende(k,bak.kim)?' bu düzende yok, genel bakış':' şu anda sahada değil, genel bakış')});
 }
 function guncelle(yeni,zorla){
  t=Math.max(BAS,Math.min(SON-.001,yeni));const s=R.map(r=>durum(r,t)),d=Math.floor(t);goster3(s);
  if(d!==sonDakika||zorla){
-  sonDakika=d;$('saat').textContent=saat(t);$('kaydirici').value=d;$('kaydirici').setAttribute('aria-valuetext',saat(t));gorevler(s);anlik(s);olaylar();
+  sonDakika=d;gorunumYaz();$('saat').textContent=saat(t);$('kaydirici').value=d;$('kaydirici').setAttribute('aria-valuetext',saat(t));gorevler(s);anlik(s);olaylar();
   [0,1].forEach(i=>$('tuval'+i).setAttribute('aria-label',saat(t)+' '+$('ad'+i).textContent+'. '+Object.entries(s[i].lok).filter(x=>x[1].yer).map(([k,x])=>k+' '+yerAdi(x.yer)+', '+HAL[x.hal][0]).join('. ')));
  }
- document.querySelectorAll('.imlec').forEach(e=>e.setAttribute('transform','translate('+(SOL+(t-BAS)*OLCEK)+' 0)'));
+ const x='translate('+(SOL+(d-BAS)*OLCEK)+' 0)';for(const e of document.getElementsByClassName('imlec'))if(e.getAttribute('transform')!==x)e.setAttribute('transform',x); // Bir dakika çizelgede bir pikselden azdır.
 }
 
 /* Zaman çizelgesi */
@@ -384,19 +420,23 @@ function kur(){
  [0,1].forEach(i=>{$('ozet'+i).innerHTML=R[i].aksayan.length?renkli(R[i].aksayan.length+' görev aksıyor','kotu'):renkli('Aksayan görev yok','iyi');$('olay-ad'+i).textContent=$('ad'+i).textContent;
   $('gorev'+i).innerHTML=G.gorevler.map(g=>'<button type="button" data-gorev="'+g.id+'" data-sec="'+g.id+'"></button>').join('');
   const saha=sahaBilgisi(R[i]),imza=JSON.stringify(saha);if(sahne[i]&&yerlesim[i]===imza)return; // Aynı yerleşim: sahne yeniden kurulmaz, yalnız durumu değişir.
-  yerlesim[i]=imza;if(sahne[i])sahne[i].kapat();sahne[i]=null;const eski=$('tuval'+i),tuval=eski.cloneNode();eski.replaceWith(tuval);
-  try{sahne[i]=akisSahnesi(tuval,saha);sahne[i].ustten(ustten);tuval.hidden=false;$('yok'+i).hidden=true;tuval.addEventListener('webglcontextlost',e=>{e.preventDefault();yokla(i)})}catch{yokla(i)}});
+  yerlesim[i]=imza;if(sahne[i])sahne[i].kapat();sahne[i]=null;const tuval=$('tuval'+i);
+  try{sahne[i]=akisSahnesi(cizerAl(),tuval,saha);tuval.hidden=false;$('yok'+i).hidden=true}catch(e){yokla(i,e)}});
  const f=duzen===MEVCUT?null:V.ilk_fark[kosul][duzen];
  $('fark').disabled=!f;$('fark').dataset.t=f?f.t:'';
  $('fark-metni').textContent=duzen===MEVCUT?'İki tarafta da mevcut düzen açık.':f?'İlk fark '+saat(f.t)+'. '+[['Mevcut',f.mevcut],['Seçili',f.duzen]].map(([a,o])=>a+': '+(o?saat(o[0])+' '+olayMetni(o):'olay yok')).join(' '):'Bu düzen bu koşulda hiçbir olayı değiştirmiyor.';
  const anlar=[...new Set(R.flatMap(r=>r.gorevler.map(g=>g.ihtiyac)))];$('isaretler').innerHTML=anlar.map(x=>'<i style="left:'+100*(x-BAS)/(SON-BAS)+'%"></i>').join('')+(f?'<i class="fark" style="left:'+100*(f.t-BAS)/(SON-BAS)+'%"></i>':'');
- kpi();[0,1].forEach(cizelge);neden();darbogaz();stok();matris();acik();guncelle(t,true);
+ kimYaz();kpi();[0,1].forEach(cizelge);neden();darbogaz();stok();matris();acik();gorunumAktar();guncelle(t,true);
 }
-function yokla(i){
- sahne[i]=null;$('tuval'+i).hidden=true;$('yok'+i).hidden=false;$('yok'+i).innerHTML='<p>3B görünüm açılamadı. Tarayıcı WebGL desteklemiyor veya grafik bağlantısı koptu. Aynı bilgi aşağıdaki "Şu anda kim nerede?" tablosundadır.</p><button class="duz" type="button" data-yenile style="margin-top:8px">Yeniden dene</button>';
+function cizerAl(){ // İki sahne tek çiziciyi paylaşır. Bağlantı koparsa ikisi birlikte metne döner, "Yeniden dene" yeni çizici kurar.
+ if(cizer)return cizer;const c=akisCizici();c.ciz3.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(cizer!==c)return;cizer=null;[0,1].forEach(i=>yokla(i))});return cizer=c;
+}
+function yokla(i,hata){
+ const beklenen=!hata||/creating WebGL context/i.test(hata.message);if(!beklenen)console.error('3B görünüm beklenmeyen bir hatayla açılamadı:',hata);
+ sahne[i]=null;yerlesim[i]='';$('tuval'+i).hidden=true;$('yok'+i).hidden=false;$('yok'+i).innerHTML='<p>'+(beklenen?'3B görünüm açılamadı. Tarayıcı WebGL desteklemiyor veya grafik bağlantısı koptu.':'3B görünüm beklenmeyen bir hatayla açılamadı ('+kac(hata.message)+'). Bu bir yazılım arızasıdır.')+' Aynı bilgi aşağıdaki "Şu anda kim nerede?" tablosundadır.</p><button class="duz" type="button" data-yenile style="margin-top:8px">Yeniden dene</button>';
 }
 function dur(){oynuyor=false;cancelAnimationFrame(kare);$('oynat').textContent=t>=SON-1?'Baştan başlat':'Başlat'}
-function adim(an){if(!oynuyor)return;const g=Math.min(.1,(an-son)/1000);son=an;guncelle(t+g*hiz);if(t>=SON-.01)dur();else kare=requestAnimationFrame(adim)}
+function adim(an){if(!oynuyor)return;const g=Math.max(0,Math.min(.1,(an-son)/1000));son=an;guncelle(t+g*hiz);if(t>=SON-.01)dur();else kare=requestAnimationFrame(adim)}
 function sahneyeGel(){const a=$('sahneler').getBoundingClientRect(),b=document.querySelector('.calar').getBoundingClientRect();if(a.top<0||a.top>b.top-120||a.bottom>b.top+4)$('sahneler').scrollIntoView({block:'start'})}
 function oynat(){if(oynuyor)return dur();if(t>=SON-1)guncelle(BAS);oynuyor=true;$('oynat').textContent='Duraklat';sahneyeGel();son=performance.now();kare=requestAnimationFrame(adim)}
 function git(x){dur();guncelle(+x,true)}
@@ -409,10 +449,13 @@ $('anahtar').innerHTML=[['Bekleme','--beklez','stroke="var(--bekle)" stroke-dash
 $('kurallar').innerHTML=V.kurallar.map((x,i)=>'<li>'+(i+1)+'. '+kac(x)+'</li>').join('');$('sinirlar').innerHTML=V.sinirlar.map(x=>'<li>'+kac(x)+'</li>').join('');
 $('bilgi-denetimi').textContent='Gelecek bilgisi denetimi: '+Object.values(V.gelecek_bilgisi).reduce((n,x)=>n+x.denenen,0)+' kez sonradan öğrenilen bir bilgi değiştirildi, öncesindeki hiçbir olay değişmedi. Bütün senaryolar motordan ayrı yazılmış olay izi denetiminden geçti.';
 $('ingilizce').textContent=V.karar.ingilizce;$('kimlik').textContent='Paket '+V.paket+' · model '+V.model+' · deney '+V.deney.slice(0,16)+' · kip '+V.kip.ad+', en çok '+V.kip.ust_sinir+' değerlendirme · sentetik veri';
+$('kim').add(new Option('Köprü başındaki gözlemci','gozlemci'));for(const [ad,l] of [['Lokomotif kabini',G.lokomotifler.map(x=>[x.id,x.id+' kabini'])],['Çalışan',[...calisanlar]]]){const o=document.createElement('optgroup');o.label=ad;l.forEach(([k,m])=>o.append(new Option(m,k)));$('kim').add(o)}
 $('kaydirici').min=BAS;$('kaydirici').max=SON-1;secili=(V.sonuclar[kosul][MEVCUT].gorevler.find(g=>g.durum==='acik')||G.gorevler[0]).id;
 $('kosul').onchange=e=>{kosul=e.target.value;dur();kur()};$('duzen').onchange=e=>{duzen=e.target.value;dur();kur()};$('parca').onchange=e=>{parca=e.target.value;stok()};$('hiz').onchange=e=>{hiz=+e.target.value};
 $('oynat').onclick=oynat;$('geri').onclick=()=>olayaGit(-1);$('ileri').onclick=()=>olayaGit(1);$('fark').onclick=()=>git($('fark').dataset.t);$('kaydirici').oninput=e=>git(e.target.value);
-$('kamera').onclick=e=>{ustten=!ustten;e.target.setAttribute('aria-pressed',ustten);e.target.textContent=ustten?'Eğik bak':'Üstten bak';sahne.forEach(s=>s&&s.ustten(ustten));guncelle(t)};
+$('kamera').onclick=()=>gorunumDegis({ustten:!bak.ustten});
+for(const k of SECIMLER)$(k).onchange=e=>gorunumDegis({[k]:e.target.value});
+$('varsayilan').onclick=()=>{gorunumDegis(VARSAYILAN);$('kip').focus()};
 document.addEventListener('click',e=>{
  const s=e.target.closest('[data-sec]'),g=e.target.closest('[data-git]'),m=e.target.closest('[data-kosul]'),svg=e.target.closest('.cizelge svg');
  if(svg){const k=svg.getBoundingClientRect(),x=(e.clientX-k.left)*EN/k.width;if(x>SOL)git(BAS+(x-SOL)/OLCEK)}
@@ -422,9 +465,9 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-yenile]'))kur();
 });
 document.addEventListener('keydown',e=>{if(/^(INPUT|SELECT|BUTTON|SUMMARY)$/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key===' '){e.preventDefault();oynat()}else if(e.key==='ArrowRight'){e.preventDefault();olayaGit(1)}else if(e.key==='ArrowLeft'){e.preventDefault();olayaGit(-1)}});
-let bekleyen=0;addEventListener('resize',()=>{cancelAnimationFrame(bekleyen);bekleyen=requestAnimationFrame(()=>guncelle(t))});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>guncelle(t));
+let bekleyen=0;addEventListener('resize',()=>{cancelAnimationFrame(bekleyen);bekleyen=requestAnimationFrame(()=>guncelle(t))});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{zeminRengi=null;guncelle(t)});
 kur();
-window.AKIS={git,durum:()=>R.map(r=>durum(r,t)),sahne:()=>sahne.map(s=>s&&s.bilgi()),an:()=>t,sec:(k,d)=>{kosul=k;duzen=d;dur();kur()}};
+window.AKIS={git,durum:()=>R.map(r=>durum(r,t)),sahne:()=>sahne.map(s=>s&&s.bilgi()),gorunum:()=>sahne.map(s=>s&&s.gorunen()),gorunumSec:gorunumDegis,harita:()=>cizer&&cizer.oku(t,bak.hava),an:()=>t,sec:(k,d)=>{kosul=k;duzen=d;dur();kur()}};
 </script>
 </body>
 </html>

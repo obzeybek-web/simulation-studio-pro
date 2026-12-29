@@ -48,7 +48,7 @@ class Month(unittest.TestCase):
             self.assertIsNone(late["G07"]["resource"])
             self.assertIsNone(data["late_diff"])
             self.assertEqual(report["ilk_fark"]["task"], "G03")
-            self.assertEqual(len((folder/"olaylar.jsonl").read_text(encoding="utf8").splitlines()), 60)
+            self.assertEqual(len((folder/"olaylar.yerel.jsonl").read_text(encoding="utf8").splitlines()), 60)
             rows["2027-01-25"]["base"]["sample_hits"] -= 1
             with self.assertRaisesRegex(ValueError, "Günlük"):
                 studio.validate_result(data["model"], data)
@@ -60,7 +60,7 @@ class Month(unittest.TestCase):
                 self.assertEqual(bool(data["late_scenarios"]), i > 1)
                 self.assertEqual(report["gun_ozeti"]["tekrar"], i)
                 self.assertEqual(data["stats"]["daily"][2]["base"]["sample_hits"], max(0, i-2))
-            path = Path(tmp)/"3"/"rapor.html"
+            path = Path(tmp)/"3"/"rapor.yerel.html"
             path.write_bytes(path.read_bytes()+b" ")
             with self.assertRaisesRegex(ValueError, "Bütünlük"):
                 studio.check_saved(path.parent)

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<meta name="color-scheme" content="light">
+<title>Canlı deney</title>
+<style>
+:root{
+  --zemin:#eef1f3;
+  --yuzey:#ffffff;
+  --tuval:#f5f7f9;
+  --ink:#17222b;
+  --soluk:#475561;
+  --cizgi:#c5d0d8;
+  --kenar:#5d6d7a;
+  --sec:#12456b;
+  --sec-koyu:#0c3350;
+  --secyazi:#ffffff;
+  --vurgu:#e4eef5;
+  --kapali-z:#e3e8ec;
+  --kapali-y:#42505c;
+  --kapali-c:#6b7a87;
+  --iyi:#145e34;
+  --iyiz:#e2f2e8;
+  --kotu:#9e1026;
+  --kotuz:#fbe7ea;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:var(--zemin);color:var(--ink)}
+body{font:15px/1.4 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+h1,p,ol{margin:0;padding:0}
+ol{list-style:none}
+button,select,input{font:inherit;color:inherit;margin:0}
+button{cursor:pointer}
+:focus,:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+.gizli{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.sar{width:min(1480px,100% - 24px);margin-inline:auto;padding-block:10px 18px;display:grid;gap:8px}
+.bas{display:grid;gap:2px;min-width:0}
+.ust-ad{font-size:13px;line-height:1.2;color:var(--soluk);font-weight:600;letter-spacing:.01em}
+#karar{font-size:clamp(20px,1.85vw,26px);line-height:1.18;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+#uyari{margin-top:4px;background:var(--kotuz);color:var(--kotu);border:1px solid var(--kotu);border-left:4px solid var(--kotu);border-radius:6px;padding:7px 12px;font-size:15px;line-height:1.35;font-weight:600;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#hata{background:var(--kotuz);color:var(--kotu);border:1px solid var(--kotu);border-radius:6px;padding:8px 12px;font-weight:600}
+.sahne-alan{display:grid;gap:8px;min-width:0}
+.secenekler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:6px 10px}
+.sec{display:flex;align-items:center;gap:8px;min-width:0}
+.sec label{font-size:14px;font-weight:600;color:var(--soluk);white-space:nowrap}
+.sec select{flex:1 1 0;min-width:0;max-width:100%;text-overflow:ellipsis}
+.sahne-kutu{position:relative;width:100%;background:var(--tuval);border:1px solid var(--cizgi);border-radius:6px;overflow:hidden;min-width:0}
+#sahne{display:block;width:100%;height:max(260px,min(620px,100dvh - 372px));min-height:220px}
+.sahne-kutu::after{content:"";position:absolute;inset:0 auto 0 50%;width:2px;background:var(--yuzey);pointer-events:none}
+#etiketler{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#etiketler>*{position:absolute;background:var(--yuzey);color:var(--ink);border:1px solid var(--kenar);border-radius:3px;padding:1px 6px;font-size:12px;line-height:1.25;font-weight:600;white-space:nowrap;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}
+#etiketler .kapali,#etiketler [data-durum="kapali"]{background:var(--kotuz);color:var(--kotu);border-color:var(--kotu)}
+#etiketler .ek,#etiketler [data-durum="ek"]{background:var(--iyiz);color:var(--iyi);border-color:var(--iyi)}
+#etiketler .kalan,#etiketler .gizli-etiket{background:var(--vurgu);color:var(--ink);border-color:var(--sec)}
+.calar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:7px 10px;min-width:0}
+#oynat{min-width:92px}
+#saat{font-size:16px;font-weight:600;line-height:1.2;color:var(--ink);min-width:124px;white-space:nowrap}
+#dakika{flex:1 1 200px;min-width:0;max-width:100%;height:28px;accent-color:var(--sec);cursor:pointer}
+#dakika:disabled{accent-color:var(--kapali-y);cursor:default;opacity:1}
+.duz,select,input[type="number"]{background:var(--yuzey);color:var(--ink);border:1px solid var(--kenar);border-radius:4px;padding:5px 10px;min-height:36px;font-size:14px;line-height:1.25;max-width:100%}
+.duz:hover:not(:disabled),select:hover:not(:disabled),input[type="number"]:hover:not(:disabled){background:var(--vurgu)}
+.duz.ana{background:var(--sec);border-color:var(--sec);color:var(--secyazi);font-weight:600}
+.duz.ana:hover:not(:disabled){background:var(--sec-koyu);border-color:var(--sec-koyu);color:var(--secyazi)}
+.duz:disabled,.duz.ana:disabled,select:disabled,input[type="number"]:disabled{background:var(--kapali-z);color:var(--kapali-y);border-color:var(--kapali-c);cursor:default;opacity:1}
+input::placeholder{color:var(--soluk);opacity:1}
+input:disabled::placeholder{color:var(--kapali-y);opacity:1}
+.panel{display:grid;gap:10px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:6px;padding:10px 12px;min-width:0}
+#sonuc{background:var(--vurgu);color:var(--ink);border-left:3px solid var(--sec);border-radius:4px;padding:7px 10px;font-size:15px;font-weight:600}
+.mudahale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px 10px;align-items:end;min-width:0}
+.alan{display:grid;gap:3px;min-width:0}
+.alan label{font-size:13px;font-weight:600;color:var(--soluk)}
+.alan select,.alan input{width:100%;min-width:0}
+.eylem{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#m-liste{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#m-liste:empty{display:none}
+#m-liste li{background:var(--zemin);color:var(--ink);border:1px solid var(--cizgi);border-radius:4px;padding:3px 8px;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .mudahale{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .eylem{grid-column:1/-1}
+}
+@media(max-width:680px){
+  .sar{width:calc(100% - 16px);padding-block:8px 14px;gap:6px}
+  .secenekler{grid-template-columns:minmax(0,1fr);gap:6px}
+  #sahne{height:min(500px,62dvh);min-height:360px}
+  .sahne-kutu::after{inset:50% 0 auto 0;width:auto;height:2px}
+  #dakika{order:4;flex:1 0 100%}
+  #saat{min-width:0;font-size:15px}
+  #oynat{min-width:78px}
+  .mudahale{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main class="sar">
+  <header class="bas">
+    <p class="ust-ad">Canlı deney · Simulation Studio Pro</p>
+    <h1 id="karar">Canlı deney</h1>
+    <p id="uyari" role="status" hidden></p>
+  </header>
+  <p id="hata" role="alert" hidden></p>
+  <section class="sahne-alan" aria-label="Karşılaştırmalı sahne">
+    <div class="secenekler">
+      <div class="sec">
+        <label for="sol">Sol</label>
+        <select id="sol"></select>
+      </div>
+      <div class="sec">
+        <label for="sag">Sağ</label>
+        <select id="sag"></select>
+      </div>
+    </div>
+    <div class="sahne-kutu">
+      <canvas id="sahne"></canvas>
+      <div id="etiketler" aria-label="Sahne etiketleri"></div>
+    </div>
+    <div class="calar" role="region" aria-label="Zaman denetimi">
+      <button type="button" id="oynat" class="duz ana">Oynat</button>
+      <output id="saat" for="dakika">Gün 1 · 00.00</output>
+      <label for="dakika" class="gizli">Dakika</label>
+      <input id="dakika" type="range" min="0" max="100" step="1" value="0">
+      <button type="button" id="ilkfark" class="duz">İlk fark</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="Müdahale ve sonuç">
+    <p id="sonuc" aria-live="polite" data-surum="0">Müdahale yok.</p>
+    <div class="mudahale" role="region" aria-label="Müdahale tanımla">
+      <div class="alan">
+        <label for="m-tur">Müdahale</label>
+        <select id="m-tur">
+          <option value="kapat">Hattı kapat</option>
+          <option value="ekle">Ekip ekle</option>
+        </select>
+      </div>
+      <div class="alan">
+        <label for="m-kaynak">Kaynak</label>
+        <select id="m-kaynak"></select>
+      </div>
+      <div class="alan">
+        <label for="m-sure">Süre (dk)</label>
+        <input id="m-sure" type="number" min="1" step="any" inputmode="decimal" placeholder="Sonuna kadar">
+      </div>
+      <div class="alan">
+        <label for="m-adet">Adet</label>
+        <input id="m-adet" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="tamamı" disabled>
+      </div>
+      <div class="eylem">
+        <button type="button" id="m-uygula" class="duz ana">Uygula</button>
+        <button type="button" id="m-geri" class="duz">Geri al</button>
+      </div>
+    </div>
+    <ol id="m-liste" aria-label="Uygulanan müdahaleler"></ol>
+  </section>
+</main>
+<script id="veri" type="application/json">@@VERI@@</script>
+<script>/*VENDOR*/</script>
+<script>/*MOTOR*/</script>
+<script>/*SAHNE*/</script>
+<script>/*CANLI*/</script>
+</body>
+</html>

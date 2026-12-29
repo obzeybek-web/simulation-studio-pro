@@ -132,7 +132,7 @@ put("clockDate","Başlangıç · "+m.origin.slice(0,10).split("-").reverse().joi
 put("range",clock(lo)+" – "+clock(hi)+" · "+events.length+" görev");
 put("limit",decision.limit+" Saatler başlangıç tarihine göredir. Hareketler temsilidir."+(m.reserve?" Ayrılmamış rampa hazır olsa bile o sevkiyatta kullanılamaz.":" Bir kaynağı erken hazırlama seçeneğinin sahada mümkün olduğu ayrıca doğrulanmalıdır."));
 put("warn",[...d.warnings,st.uncertain?"Sahneler seçili sınırı kullanır. Öneri tüm taramaya aittir.":"",m.reserve?"Sahneler H1 gerçekleşmesini gösterir.":"",st.excluded?st.excluded+" kaynak bu taramaya girmedi.":""].filter(Boolean).join(" "));
-put("proof","Deney "+d.run+" · Veri SHA-256 "+d.sourceHash+" · Motor "+d.engine+" · v"+d.version+" · Karar kesimi "+clock(lo)+" · Tohum "+st.seed+" · "+d.goal);
+put("proof","Deney "+d.run+(d.sourceHash?" · Veri SHA-256 "+d.sourceHash:" · Paylaşım kopyası")+" · Motor "+d.engine+" · v"+d.version+" · Karar kesimi "+clock(lo)+" · Tohum "+st.seed+(d.goal?" · "+d.goal:""));
 $("filter").add(new Option("Tüm kaynaklar",""));
 for(const r of m.resources){
   $("filter").add(new Option(r.id,r.id));

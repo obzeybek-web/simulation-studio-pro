@@ -4,7 +4,9 @@ import hashlib
 import io
 import json
 import re
+import struct
 import zipfile
+import zlib
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
@@ -13,6 +15,7 @@ from xml.etree import ElementTree as ET
 MAX_BYTES = 8 * 1024 * 1024
 COLUMNS = "tür kimlik zaman son süre uygun geçiş bilgi".split()
 ALIASES = dict(zip("type id time latest duration eligible transfer known".split(), COLUMNS))
+XLSX_BOZUK = (zipfile.BadZipFile, ET.ParseError, LookupError, RuntimeError, OSError, EOFError, zlib.error, struct.error)
 
 
 def check(ok, message):
@@ -59,9 +62,42 @@ def unique(items):
     return d
 
 
+# Kitaplığın ayrıştırma iletisi girdiden parça veya dosya yolu taşıyabilir. Aşağıda hepsi sabit iletiye çevrilir.
+def oku(path, allow, raw=None):
+    """Dosyayı bir kez okur. raw önceden okunmuş bayttır, verilirse dosya açılmaz."""
+    check(allow, "İZİN · Yerel veri kullanımı için açık izin gerekli.")
+    if raw is not None:
+        return raw
+    try:
+        check(path.is_file() and path.stat().st_size <= MAX_BYTES, "BOYUT · Yerel dosya ve en çok 8 MiB gerekli.")
+        return path.read_bytes()
+    except OSError as e:
+        raise type(e)("Dosya okunamadı.") from None
+
+
+def metin(raw):
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeError:
+        raise UnicodeError("Dosya UTF-8 değil.") from None
+
+
+def tam_sayi(s):
+    check(len(s) <= 20, "ŞEMA · Geçersiz sayı.")
+    return int(s)
+
+
+def json_oku(raw):
+    try:
+        return json.loads(metin(raw), object_pairs_hook=unique, parse_int=tam_sayi,
+                          parse_constant=lambda _: check(False, "ŞEMA · Geçersiz sayı."))
+    except (json.JSONDecodeError, RecursionError):
+        raise ValueError("ŞEMA · JSON okunamadı. Ayraçları ve tırnakları denetleyin.") from None
+
+
 def xml(data):
     # XLSX subset uses UTF-8 only. Block entity declarations even in unused XML.
-    text = data.decode("utf-8-sig")
+    text = metin(data)
     check("\x00" not in text and not re.search(r"<!\s*(?:DOCTYPE|ENTITY)", text, re.I),
           "XLSX · DTD desteklenmiyor.")
     return ET.fromstring(text)
@@ -69,6 +105,19 @@ def xml(data):
 
 def workbook(raw):
     """One worksheet; read cell values without formula evaluation or path extraction."""
+    try:
+        yield from _workbook(raw)
+    except XLSX_BOZUK:
+        raise ValueError("XLSX · Dosya okunamadı. Yeniden XLSX olarak kaydedin.") from None
+
+
+def sheet_name(raw):
+    """workbook() denetiminden geçmiş dosyanın sayfa adı. Yalnız onay penceresinde görünür."""
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        return xml(z.read("xl/workbook.xml")).find(".//{*}sheet").get("name", "")
+
+
+def _workbook(raw):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         names = z.namelist()
         check(len(names) <= 120 and len(names) == len(set(names)) and
@@ -97,7 +146,8 @@ def workbook(raw):
               "XLSX · Formül veya birleştirilmiş hücre.")
         last = 0
         for row in sheet.iterfind(".//{*}row"):
-            index = int(row.get("r", "0"))
+            number = row.get("r", "0")
+            index = int(number) if re.fullmatch(r"\d{1,7}", number) else 0
             check(index > last and row.get("hidden", "0") not in ("1", "true"), "XLSX · Satır sırası/görünürlüğü.")
             last = index
             cells = {}
@@ -110,19 +160,35 @@ def workbook(raw):
                 typ = cell.get("t", "n")
                 check(typ in ("inlineStr", "s", "str", "n"), "XLSX · Metin ve tam dakika kullanın.")
                 if typ == "s":
-                    check(value.isdigit() and int(value) < len(strings), "XLSX · Metin dizini geçersiz.")
+                    check(re.fullmatch(r"\d{1,9}", value) and int(value) < len(strings), "XLSX · Metin dizini geçersiz.")
                     value = strings[int(value)]
                 cells[col] = string(cell) if typ == "inlineStr" else value
             if cells:
                 yield index, [cells.get(i, "") for i in range(max(cells)+1)]
 
 
+def csv_rows(raw):
+    stream = io.StringIO(metin(raw), newline="")
+    delim = ";" if ";" in stream.readline() else ","
+    stream.seek(0)
+    parser = csv.reader(stream, delimiter=delim, strict=True)
+    try:
+        for cells in parser:
+            yield parser.line_num, cells
+    except csv.Error:
+        raise ValueError("TABLO · CSV okunamadı. Tırnakları ve ayırıcıyı denetleyin.") from None
+
+
+def canonical(header):
+    # Türkçe İ ve İngilizce I başlıkta aynı harftir. Kimlik değerlerine dokunma.
+    names = [x.strip().replace("İ", "i").lower() for x in header]
+    return [ALIASES.get(name, name) for name in names]
+
+
 def table(rows, origin, cutoff, kind):
     rows = iter(rows)
     _, header = next(rows, (0, []))
-    # Türkçe İ ve İngilizce I başlıkta aynı harftir. Kimlik değerlerine dokunma.
-    names = [x.strip().replace("İ", "i").lower() for x in header]
-    header = [ALIASES.get(name, name) for name in names]
+    header = canonical(header)
     check(len(set(header)) == len(header), "BAŞLIK · Yinelenen veya eş anlamlı sütun.")
     check(sorted(header) == sorted(COLUMNS), "BAŞLIK · " + " | ".join(COLUMNS))
     resources, tasks = [], []
@@ -155,26 +221,16 @@ def table(rows, origin, cutoff, kind):
     return dict(schema=1, title="Görev ve kaynak planı", kind=kind, origin=origin,
                 cutoff=cutoff, resources=resources, tasks=tasks, reserve=None)
 
-def read(path, *, origin=None, cutoff=None, kind="general", missing=None, allow=False):
+
+def read(path, *, origin=None, cutoff=None, kind="general", missing=None, allow=False, raw=None):
     path = Path(path)
-    check(allow, "İZİN · Yerel veri kullanımı için açık izin gerekli.")
-    check(path.is_file() and path.stat().st_size <= MAX_BYTES, "BOYUT · Yerel dosya ve en çok 8 MiB gerekli.")
-    raw = path.read_bytes()
+    raw = oku(path, allow, raw)
     ext = path.suffix.lower()
     if ext == ".json":
-        data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique,
-                          parse_constant=lambda _: check(False, "ŞEMA · Geçersiz sayı."))
+        data = json_oku(raw)
     elif ext in (".xlsx", ".csv"):
         check(origin is not None and cutoff is not None, "TABLO · --baslangic ve --kesim gerekli.")
-        if ext == ".xlsx":
-            rows = workbook(raw)
-        else:
-            stream = io.StringIO(raw.decode("utf-8-sig"), newline="")
-            delim = ";" if ";" in stream.readline() else ","
-            stream.seek(0)
-            parser = csv.reader(stream, delimiter=delim, strict=True)
-            rows = ((parser.line_num, cells) for cells in parser)
-        data = table(rows, origin, minutes(cutoff), kind)
+        data = table(workbook(raw) if ext == ".xlsx" else csv_rows(raw), origin, minutes(cutoff), kind)
     else:
         raise ValueError("BİÇİM · CSV, JSON veya XLSX bekleniyor.")
     check(isinstance(data, dict) and type(data.get("schema")) is int and data.get("schema") == 1, "ŞEMA · Sürüm 1 gerekli.")
@@ -184,7 +240,10 @@ def read(path, *, origin=None, cutoff=None, kind="general", missing=None, allow=
     check(isinstance(data.get("title"), str) and 0 < len(data["title"]) <= 120, "ŞEMA · Başlık gerekli.")
     check(isinstance(data.get("origin"), str) and re.fullmatch(r"\d{4}-\d\d-\d\dT00:00(?::00)?(?:Z|[+-]\d\d:[0-5]\d)",data["origin"]),
           "ZAMAN · Saat dilimli gece yarısı bekleniyor.")
-    start = datetime.fromisoformat(data["origin"])
+    try:
+        start = datetime.fromisoformat(data["origin"])
+    except ValueError:
+        raise ValueError("ZAMAN · Başlangıç tarihi takvimde yok.") from None
     check(start.tzinfo and 1900 <= start.year <= 9900, "ZAMAN · Başlangıç aralık dışı.")
     check(type(data.get("cutoff")) is int and 0 <= data["cutoff"] <= 10**7, "KESİM · Negatif olmayan tam dakika gerekli.")
     warnings = []
@@ -209,13 +268,14 @@ def read(path, *, origin=None, cutoff=None, kind="general", missing=None, allow=
                 if r.get("ready") is None:
                     check(r.get("latest") is None, "ARALIK · Tek taraflı aralık.")
                     if not missing:
-                        raise ValueError(f"EKSİK · {ident} hazır saati bilinmiyor. Temsili deneme için --aralik {data['cutoff']} {data['cutoff']+60} seçip değiştirebilirsiniz. Bu değer ölçüm değildir.")
+                        raise ValueError(f"EKSİK · {r['row']}. satırda hazır saati bilinmiyor. Temsili deneme için --aralik ile karar saatinden başlayan bir aralık verin. Bu değer ölçüm değildir.")
                     r["ready"],r["latest"] = missing
                     r["inferred"] = True
                     warnings.append(f"{ident} hazır olma saati eksik. Aralık kullanıcı varsayımı.")
                 r["ready"] = minutes(r["ready"])
                 r["latest"] = r["ready"] if r.get("latest") is None else minutes(r["latest"])
                 r["transfer"] = minutes(r.get("transfer"))
+                check(not r.get("inferred") or r["ready"] != r["latest"], "ARALIK · --aralik için iki farklı saat verin.")
                 check(0 <= r["ready"] <= r["latest"] <= 10**7 and 0 <= r["transfer"] <= 10**6,
                       "ARALIK · Geçersiz kaynak aralığı.")
             else:

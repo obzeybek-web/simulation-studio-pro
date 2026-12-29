@@ -12,7 +12,29 @@ python -X utf8 -B scripts/studio.py dogrula --kayit "sabah"
 python -X utf8 -B scripts/studio.py dene --ornek depot --cikti "rampalar"
 ```
 
-Her deneyde yeni çıktı adı kullanın. `rapor.html` dosyasını çift tıklayın. İnternet erişimi veya yan dosya gerekmez. Fareyle kamerayı döndürün, tekerlekle yakınlaştırın. İlk ayrışmaya, görev düğmesine veya kaynak etiketine tıklayın. Boşluk oynatır, R kamerayı sıfırlar. Görünüm kaybolursa olay tablosu ve veriler korunur. Yeni hesap için yerel komutu çalıştırın.
+Her deneyde yeni çıktı adı kullanın. Klasördeki `rapor.yerel.html` dosyasını çift tıklayın. İnternet erişimi veya yan dosya gerekmez. Fareyle kamerayı döndürün, tekerlekle yakınlaştırın. İlk ayrışmaya, görev düğmesine veya kaynak etiketine tıklayın. Boşluk oynatır, R kamerayı sıfırlar. Görünüm kaybolursa olay tablosu ve veriler korunur. Yeni hesap için yerel komutu çalıştırın.
+
+### Kendi dosyanız
+
+Kendi dosyanızla `kesfet`, `dene`, `yuk`, `butce`, `kuyruk` veya `form` çalıştırınca bilgisayarda bir **onay penceresi** açılır. Hesap ancak orada "Onayla" düğmesine basınca başlar. Sohbette "evet" yazmak onay değildir. Uzaktaysanız pencere yine yalnız bilgisayarda açılır. Yukarıdaki yerleşik örnekler pencere açmaz.
+
+- **Onay komutla biter.** Aynı dosyada `kesfet`, ardından `dene` iki pencere açar. Ne deneyeceğinizi biliyorsanız doğrudan `dene` çalıştırın, tek pencere açılır.
+- **Takma adlar.** Ekranda ve `paylasim.html` içinde kimlikler `Kaynak 02`, `Görev 03`, demiryolunda `Araç 07`, kuyrukta `İş 04` diye yazılır. Pencerede "Kaynak kimliklerini göster" veya "Görev kimliklerini göster" seçilirse rakam içeren ya da en çok üç karakterli kimlikler görünür. Ada benzeyen kimlik takma adla kalır.
+- **Yalnız yerel.** `--yalniz-yerel` ekler veya pencerede işaretlerseniz ekrana yalnız `bitti` yazılır. Hata olursa yalnız kod görünür. Raporu kendiniz açarsınız.
+- **Yapay zekâ** ham dosyanızı ve adında "yerel" geçen kayıtları açmaz, pencereye tıklamaz. Bu bir kuraldır. Aynı bilgisayarda komut çalıştırabilen bir yapay zekâyı durduran teknik bir engel yoktur.
+
+Hata kodları ve pencerenin ayrıntısı: [onay penceresi](firsat.md#onay-penceresi).
+
+### Kayıt klasörü
+
+| Dosya | İçerik |
+|---|---|
+| `rapor.yerel.html`, `deney.yerel.json`, `olaylar.yerel.jsonl`, `karar.yerel.json` | Gerçek kimlikli yerel kayıt. Paylaşmayın |
+| `paylasim.html` | Paylaşım kopyası. Kimlikler takma addır, başlık ve amaç yoktur. Saatler, süreler ve sonuçlar gerçektir, göndermeden önce kendiniz bakın |
+| `izleme.yerel/` | `izle` kayıtları ve notlarınız |
+| `manifest.json` | İlk beş dosyanın değişiklik denetimi |
+
+`--cikti` verilmezse klasör `deneyler/` altında açılır. Yalnız yerel kipinde `paylasim.html` üretilmez.
 
 ### Türkçe girdiyi eşleme
 
@@ -23,7 +45,9 @@ python -X utf8 -B scripts/studio.py dene --dosya examples/plan.csv --yerel-izin 
 python -X utf8 -B scripts/studio.py dene --dosya examples/rail.json --yerel-izin --hazir A 605 620 --cikti "gec-hazirlik"
 ```
 
-`--yerel-izin` yalnız yerelde okuma yetkisi varsa kullanılır. Kullanıcı dosyaları yoluyla sentetik örnek verilse bile kaynağı kullanıcı girdisi olarak işaretlenir. CSV ve XLSX için saat dilimli başlangıç ve karar kesimi zorunludur. Bir günlük listenin saatleri eksikse önce `kesfet` ile eksikliği görün. Önerilen örnek pencereyi gerekçeyle düzenleyip `--aralik 09:30 10:30` ekleyin. Çıplak sayılar daima başlangıçtan itibaren tam dakika. Bilinmeyen değerler sıfıra dönüştürülmez.
+İki komut da `--dosya` kullandığı için onay penceresi açar.
+
+`--yerel-izin` yalnız yerelde okuma yetkisi varsa kullanılır, onay yerine geçmez. Kullanıcı dosyaları yoluyla sentetik örnek verilse bile kaynağı kullanıcı girdisi olarak işaretlenir. CSV ve XLSX için saat dilimli başlangıç ve karar kesimi zorunludur. Bir günlük listenin saatleri eksikse önce `kesfet` ile eksikliği görün. Önerilen örnek pencereyi gerekçeyle düzenleyip `--aralik 09:30 10:30` ekleyin. Çıplak sayılar daima başlangıçtan itibaren tam dakika. Bilinmeyen değerler sıfıra dönüştürülmez. `--kaynak` ve `--hazir` dosyadaki gerçek kimliği ister, takma adı tanımaz.
 
 ## Aylık tarama ve gün seçimi
 
@@ -43,7 +67,7 @@ Bu sentetik örnek 1–31 Ocak 2027 arasında altı kaynak ve otuz görev kullan
 
 Saat dilimi başlangıçtaki sabit ofsettir. Günler 1.440 dakikadır. Yaz saati geçişi modellenmez. Her fiziksel kaynak yalnız bir ilk hazır olma aralığı taşır. Sonraki müsaitlik her atamadan ve geçiş süresinden gelir. Her gün tekrar eden bakımı bu alanla temsil etmeyin. Yeni tarih için aynı aracı ayrı kaynak olarak çoğaltmayın. Günlük adetler tek başına saatli takvim üretmez.
 
-`deney.json` içindeki `stats.daily` tüm planlı günleri ve toplamları taşır. `scenarios` ile `olaylar.jsonl` erken veya sabit koşuya, varsa `late_scenarios` geç koşuya aittir. Konsol özetinde kayıt boşlukları ilk ve son görev günü arasındadır. Mevcut düzende açık görülen tekrar sayısına göre ilk beş gün gösterilir. Kayıt şeması 3, model şeması 1’dir. 0.1.x ve 0.2.0 kayıtlarının önceki biçimleri okunur. Eski deneyi değiştirmeden yeni dizine üretin. Bu sürüm eski `yuk` kontrol noktasını sürdürmez. Süre dolarsa yarım taramadan karar üretilmez.
+`deney.yerel.json` içindeki `stats.daily` tüm planlı günleri ve toplamları taşır. `scenarios` ile `olaylar.yerel.jsonl` erken veya sabit koşuya, varsa `late_scenarios` geç koşuya aittir. Konsol özetinde kayıt boşlukları ilk ve son görev günü arasındadır. Mevcut düzende açık görülen tekrar sayısına göre ilk beş gün gösterilir. Kayıt şeması 4, model şeması 1’dir. Şema 1–3 kayıtları eski dosya adlarıyla doğrulanır. Eski deneyi değiştirmeden yeni dizine üretin. Bu sürüm eski `yuk` kontrol noktasını sürdürmez. Süre dolarsa yarım taramadan karar üretilmez.
 
 ## Veri sözlüğü
 
@@ -75,7 +99,7 @@ python -B -X utf8 scripts/studio.py dene --ornek depot --bilgi-bedeli 3 --cikti 
 
 Yönlendirme komutu aşağıdaki otuz sorunun kodunu veya tam soru metnini tanır. Hiçbir yönlendirme çalışma izni vermez. S11 için mutlaka rezervasyon içeren model verin. “A 12 dakika erken” gibi tek ve açık süre değişimini ayrıştırır. Belirsiz ifade, olumsuzluk ya da çakışan sayıda durup isteği netleştirin. Serbest metni yorumlayan ana katman skill'i çalıştıran asistandır.
 
-**Kuyruk** için [örnek veriyi](../examples/queue.json) inceleyin. Yerel kopyanızı `kuyruk --dosya "isler.json" --yerel-izin` ile karşılaştırın. Dakika cinsinden varış, bölünemez işlem süresi, uygun kaynak kimlikleri ve o kaynakların çakışmayan vardiya sınırları gerekir. Her iş yalnız bir kaynak tutar. Geçiş süresi gerekiyorsa işlem süresine dahil edin. İşin tamamı tek vardiyaya sığmalı. Bitiş anı yeni kullanıma açıktır. Her olay anında gelmiş ve sığan işler, geliş sırasıyla veya en kısa iş önce kuralıyla kaynak kimliği sırasına göre atanır. Aynı öncelikte giriş sırası korunur. Gelecekteki gelişlere bakılmaz.
+**Kuyruk** için [örnek veriyi](../examples/queue.json) inceleyin. Yerel kopyanızı `kuyruk --dosya "isler.json" --yerel-izin` ile karşılaştırın. Bu komut onay penceresi açar. Dakika cinsinden varış, bölünemez işlem süresi, uygun kaynak kimlikleri ve o kaynakların çakışmayan vardiya sınırları gerekir. Her iş yalnız bir kaynak tutar. Geçiş süresi gerekiyorsa işlem süresine dahil edin. İşin tamamı tek vardiyaya sığmalı. Bitiş anı yeni kullanıma açıktır. Her olay anında gelmiş ve sığan işler, geliş sırasıyla veya en kısa iş önce kuralıyla kaynak kimliği sırasına göre atanır. Aynı öncelikte giriş sırası korunur. Gelecekteki gelişlere bakılmaz.
 
 Gözlem ufkundan önce girenler sayılır. Çıkan, işlemdeki ve bekleyen işlerin toplamı girişe eşittir. Henüz başlamamış iş için gözlenen bekleme alt sınırdır. Örnekte kısa işi öne almak toplam beklemeyi azaltırken J1 ve J4'ün beklemesini artırır. Çıktıda bu işleri ve her atamanın başlangıcını görün. İki kuralın tamamlanan iş sayıları eşitse önce toplam, sonra en uzun bekleme karşılaştırılır. Bu karşılaştırmanın çıktısı konsolda JSON'dur. Sabit başlangıçlı görev ekranı ayrı bir deney ailesidir.
 
@@ -104,8 +128,8 @@ Yalnız kullanıcı C'yi seçtiğinde aynı seçeneklerle `butce` yerine `dene` 
 - C yalnız açık kullanıcı isteğinde `--mod C --kapsamli-onay --tekrar 2000 --saniye 600 --esik 0` ile açılır. Varsayılan bütçede en çok 16.000 tarama ve 4.000 bağımsız teyit değerlendirmesi. Seçilen tek adayı yeni çekilişlerle tabana karşı sınar. %95 Hoeffding aralığının altı ve tarama farkı eşiği aşmalıdır. Fark ölçüsü, tekrar başına açık görev azalmasıdır. Hesap tek CPU sürecindedir. Süre aşımında yarım rapor yayımlanmaz.
 - Soğuk depo örneği ayrı bir rezervasyon modelidir. İki rampanın da önceden ayrılması ancak açık izinle mümkündür. İlk iki dünya eşit ağırlıklı varsayılır. H3 ve sonrası stres kontrolüdür. Maliyetler örnek birimlerdir. Daha çok bilinmeyen veya farklı kayıp tercihleri doğrudan gerçek karara çevrilmemelidir.
 - Hazır veri ile olayların çizimine dayalı temsili hareketleri ayırın. Ölçülü varlık, fizik denklemi, gerçek zamanlı saha bağlantısı ve aktarma kumandası kapsanmaz. Eksik saatlerde aralıkları görüntüdeki tek örnekle karıştırmayın.
-- `deney.json` tüm seçenekleri, özetleri ve tekrar sayılarını içerir. `olaylar.jsonl` iki gösterim izini verir. `karar.json` ilk kararı korur. `manifest.json` değişiklik denetimi içindir. Kullanıcı kimliğini doğrulayan imza yerine geçmez. Dosyaları okuma hakkı olan alıcılarla sınırlandırın. HTML, etiketler, amaç ve zamanlar dahil izinli model verilerini gömer.
-- İlk karar değişmez. Örneğin `python -B scripts/studio.py izle --kayit sabah --durum kısmi --not "Bir vardiyada denendi"` ile ek kayıt bırakın. Uygulama olmadan gözlem kaydı yazılamaz. Geri bildirim otomatik model eğitmez.
+- `deney.yerel.json` tüm seçenekleri, özetleri ve tekrar sayılarını içerir. `olaylar.yerel.jsonl` iki gösterim izini verir. `karar.yerel.json` ilk kararı korur. `manifest.json` değişiklik denetimi içindir. Kullanıcı kimliğini doğrulayan imza yerine geçmez. Yerel dosyaları okuma hakkı olan alıcılarla sınırlandırın. `rapor.yerel.html`, etiketler, amaç ve zamanlar dahil izinli model verilerini gömer.
+- İlk karar değişmez. Örneğin `python -B scripts/studio.py izle --kayit sabah --durum kısmi --not "Bir vardiyada denendi"` ile ek kayıt bırakın. Not metni yalnız `izleme.yerel/` içinde kalır, ekrana yazılmaz. Uygulama olmadan gözlem kaydı yazılamaz. Geri bildirim otomatik model eğitmez.
 
 ## Yeniden üretim ve aktarım
 

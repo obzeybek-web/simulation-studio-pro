@@ -112,7 +112,7 @@ class ErkenKaydi(unittest.TestCase):
         return [h["arac"] for h in json.loads((Path(d) / "k" / "erken-uyari.json").read_text(encoding="utf-8"))["haftalar"] if h["durum"] == "olculdu"]
 
     def test_kayit_kimligi_ve_kilit(self):
-        self.assertEqual((erken_report.PAKET, lab.VERSION), ("0.6.8", "0.6.8"))
+        self.assertEqual((erken_report.PAKET, lab.VERSION), ("0.12.3-dev", "0.12.3-dev"))
         kayit = json.loads(self.dosya["erken-uyari.json"])
         gomulu = json.loads(self.dosya["erken-uyari.html"].decode("utf-8").split('id="veri">')[1].split("</script>")[0])
         self.assertEqual(gomulu, kayit)  # Sayfa ve JSON tek kayıttır.

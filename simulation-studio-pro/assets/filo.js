@@ -4,7 +4,7 @@
 function filoSahnesi(tuval,saha){
  const T=window.THREE,N=saha.lok.length,YER=saha.yerler.length,ARALIK=8,SATIR=Math.ceil(N/2),SIK=6.6;
  const Z=Math.max(YER*ARALIK,SATIR*SIK)/2+2,X0=-55,X1=52,yerZ=i=>(i-(YER-1)/2)*ARALIK,satirZ=i=>(Math.floor(i/2)-(SATIR-1)/2)*SIK;
- const ciz3=new T.WebGLRenderer({canvas:tuval,antialias:true,preserveDrawingBuffer:true});
+ const ciz3=window.SSP3B.cizici({canvas:tuval,antialias:true,preserveDrawingBuffer:true});
  ciz3.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
  ciz3.shadowMap.enabled=true;ciz3.shadowMap.type=T.PCFShadowMap;ciz3.shadowMap.autoUpdate=false;
  const sahne=new T.Scene(),kam=new T.OrthographicCamera(-1,1,1,-1,.1,600);
@@ -12,7 +12,7 @@ function filoSahnesi(tuval,saha){
  Object.assign(gunes.shadow.camera,{left:-75,right:75,top:60,bottom:-60,near:1,far:240});
  gunes.shadow.mapSize.set(1536,1536);gunes.shadow.bias=-.0005;gunes.shadow.normalBias=.04;
  sahne.add(gunes,new T.HemisphereLight(0xeaf3ff,0xb3ad9c,1.9));
- const kutu=new T.BoxGeometry(1,1,1),teker=new T.CylinderGeometry(.5,.5,1,14),atilacak=[kutu,teker],malzeme={};
+ const kutu=new T.BoxGeometry(1,1,1),atilacak=[kutu],malzeme={};
  const boya=(renk,metal=.12)=>malzeme[renk+'-'+metal]||(malzeme[renk+'-'+metal]=new T.MeshStandardMaterial({color:renk,metalness:metal,roughness:metal>.3?.35:.8}));
  function toplu(liste,mat,geo=kutu){
   const m=new T.InstancedMesh(geo,mat,liste.length),o=new T.Object3D();
@@ -65,17 +65,9 @@ function filoSahnesi(tuval,saha){
   return {g,govde,dolu};
  });
 
- /* Lokomotifler: her parça türü tek çizim çağrısı */
- const PARCA=[[0x26323a,.12,[[0,1.05,0,9,.5,2.5]]],['tur',.18,[[0,2.35,0,8.9,2.1,2.7],[-3.55,3.6,0,1.9,.8,2.6],[3.55,3.6,0,1.9,.8,2.6]]],[0xe9ecdf,.1,[[0,1.6,0,8.96,.3,2.76],[-3.6,4.05,0,2,.14,2.66],[3.6,4.05,0,2,.14,2.66]]],
-  [0x16384a,.45,[[-4.5,3.15,0,.12,.8,2.2],[4.5,3.15,0,.12,.8,2.2],[-3.5,3.25,0,1.5,.6,2.74],[3.5,3.25,0,1.5,.6,2.74]]],[0x6a7982,.3,[[0,3.6,0,4.6,.4,1.7],[-1.2,3.9,0,.9,.3,1.2],[1.2,3.9,0,.9,.3,1.2]]]];
- const TEKER=[];for(const x of [-3.3,-2,2,3.3])for(const z of [-.8,.8])TEKER.push([x,.62,z]);
- const parcalar=PARCA.map(([renk,metal,liste])=>{
-  const m=new T.InstancedMesh(kutu,boya(renk==='tur'?0xffffff:renk,metal),N*liste.length);
-  if(renk==='tur')saha.lok.forEach((k,i)=>liste.forEach((_,j)=>m.setColorAt(i*liste.length+j,new T.Color(saha.renk[k.tur]))));
-  return {m,liste};
- });
- const tekerler=new T.InstancedMesh(teker,boya(0x3a464d,.5),N*TEKER.length);
- [...parcalar.map(p=>p.m),tekerler].forEach(m=>{m.castShadow=m.receiveShadow=true;m.frustumCulled=false;sahne.add(m)});
+ /* Lokomotifler: ortak model kitaplığından tek örnek kümesi */
+ const lok=window.SSP3B.kopyala('lokomotif',N,{golge:true});
+ sahne.add(lok.grup);
  const etiket={},levha=saha.lok.map(()=>{const s=new T.Sprite(new T.SpriteMaterial({depthTest:false,transparent:true}));s.renderOrder=5;atilacak.push(s.material);sahne.add(s);return s});
  const etiketi=(k,h)=>etiket[k+h]||(etiket[k+h]=yazi(k,saha.durum[h],'#ffffff',34));
 
@@ -92,16 +84,20 @@ function filoSahnesi(tuval,saha){
   });
  }
  const yer=saha.lok.map(()=>null);let hedef=yer.slice(),ustten=false,sonHarf='',sonAlt='';
- const o=new T.Object3D();
+ const m4=new T.Matrix4();
  function koy(){
-  const gizli=new T.Matrix4().makeScale(0,0,0);
-  saha.lok.forEach((_,i)=>{
+  let k=0;
+  saha.lok.forEach((l,i)=>{
    const p=yer[i];
-   parcalar.forEach(({m,liste})=>liste.forEach(([x,y,z,l,h,w],j)=>{if(p){o.rotation.set(0,0,0);o.position.set(p[0]+x,y,p[1]+z);o.scale.set(l,h,w);o.updateMatrix()}m.setMatrixAt(i*liste.length+j,p?o.matrix:gizli)}));
-   TEKER.forEach(([x,y,z],j)=>{if(p){o.rotation.set(Math.PI/2,0,0);o.position.set(p[0]+x,y,p[1]+z);o.scale.set(1.05,.34,1.05);o.updateMatrix()}tekerler.setMatrixAt(i*TEKER.length+j,p?o.matrix:gizli)});
-   levha[i].visible=!!p;if(p)levha[i].position.set(p[0],6.4,p[1]);
+   levha[i].visible=!!p;
+   if(p){
+    lok.yer(k,m4.makeScale(.56,.82,.88).setPosition(p[0],.24,p[1]));
+    lok.renk(k,saha.renk[l.tur]);
+    levha[i].position.set(p[0],6.4,p[1]);
+    k++;
+   }
   });
-  [...parcalar.map(p=>p.m),tekerler].forEach(m=>{m.instanceMatrix.needsUpdate=true});ciz3.shadowMap.needsUpdate=true;
+  lok.adet(k);ciz3.shadowMap.needsUpdate=true;
  }
  function ayarla(d,aniden){
   const alt=JSON.stringify([d.acik,d.yeni,d.doluluk]);
@@ -140,5 +136,5 @@ function filoSahnesi(tuval,saha){
   ciz3.render(sahne,kam);
  }
  return {ayarla,ilerle,goster,ustten:v=>{ustten=v},bilgi:()=>({harfler:sonHarf,cizim:ciz3.info.render.calls,ucgen:ciz3.info.render.triangles}),
-  kapat(){sahne.traverse(x=>{if(x.isInstancedMesh)x.dispose()});atilacak.forEach(x=>x.dispose());Object.values(malzeme).forEach(m=>m.dispose());yazilar.forEach(t=>t.dispose());gunes.shadow.dispose();ciz3.dispose()}};
+  kapat(){lok.bitir();sahne.traverse(x=>{if(x.isInstancedMesh)x.dispose()});atilacak.forEach(x=>x.dispose());Object.values(malzeme).forEach(m=>m.dispose());yazilar.forEach(t=>t.dispose());gunes.shadow.dispose();ciz3.dispose()}};
 }

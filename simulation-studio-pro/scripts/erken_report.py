@@ -10,7 +10,7 @@ from horizon import gerekli, tekil
 from site_plan import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAKET = "0.6.8"
+PAKET = "0.12.3-dev"
 KOD = ("assets/erken.html", "scripts/aralik.py", "scripts/erken.py", "scripts/erken_report.py", "scripts/gecmis.py", "scripts/rota.py")
 SINIR = 4 * 1024 * 1024  # Üç yıllık, 40 araçlık kesit yaklaşık yarım MiB tutar.
 ORNEKLER = ("sinyalli", "sinyalsiz", "seyrek")

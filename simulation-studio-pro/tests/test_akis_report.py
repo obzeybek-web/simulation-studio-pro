@@ -105,6 +105,41 @@ class Kayit(unittest.TestCase):
         gomulu = re.search(r'<script type="application/json" id="veri">(.*?)</script>', self.sayfa, re.S).group(1)
         self.assertEqual(json.loads(gomulu), json.loads(self.dosya["saha-akis.json"]))
 
+    def test_gorunum_kayda_girmez(self):
+        """Kamera, ışık ve hava yalnız sayfadadır. Kayıt alanları ve sınırlar 0.6.8 ile aynı kalır."""
+        for kimlik in ("kip", "kim", "isik", "hava", "varsayilan", "gorunum-metni"):
+            self.assertEqual(self.sayfa.count(f'id="{kimlik}"'), 1)
+        self.assertIn("hiçbir süreyi, olayı veya kararı değiştirmez", self.sayfa)
+        self.assertFalse({"kamera", "isik", "hava", "gorunum"} & set(self.out))
+        sahne = (ROOT / "assets/akis-sahne.js").read_text(encoding="utf-8")
+        for rastgele in ("Math.random", "Date.now", "performance.now", "new Date"):
+            self.assertNotIn(rastgele, sahne)
+
+    def test_sahne_yalniz_genel_uyeleri_kullanir(self):
+        """Three.js özel üyesi okunmaz, yazılmaz, yordamı değiştirilmez. Sıfırlama hiçbir düğmeyi tıklatmaz."""
+        sahne, sablon = ((ROOT / "assets" / ad).read_text(encoding="utf-8") for ad in ("akis-sahne.js", "akis.html"))
+        for ad, kod in (("akis-sahne.js", sahne), ("akis.html", sablon)):
+            self.assertEqual(re.findall(r"\._[A-Za-z]\w*|\[['\"]_\w+|\.prototype\b|defineProperty", kod), [], ad)
+        self.assertNotIn(".click()", sablon)
+
+    def test_goruntu_yalniz_kesin_saatten(self):
+        """Işık, gök, hava ve kamera seçiminde tek kaynak vardır: saat ve seçim. Yuvarlanmış saat yalnız hazır harita anahtarındadır."""
+        sahne, sablon = ((ROOT / "assets" / ad).read_text(encoding="utf-8") for ad in ("akis-sahne.js", "akis.html"))
+        self.assertNotIn("Math.round(an", sahne)
+        self.assertEqual(sahne.count("Math.floor(an/"), 2)
+        self.assertRegex(sablon, r"VARSAYILAN=\{kip:'genel',kim:'gozlemci',isik:'saat',hava:'acik',ustten:false\}")
+
+    def test_toplu_cizim_gorunumu_ve_saati_bozmaz(self):
+        """Sabit gündüz genel bakış eski parçalarla çizilir. Damla sayısı, gölge ve gök boyu düşürülmez, kare atlanmaz, oynatma saati geri gitmez."""
+        sahne, sablon = ((ROOT / "assets" / ad).read_text(encoding="utf-8") for ad in ("akis-sahne.js", "akis.html"))
+        self.assertIn("yigin=saatli||sahis||gor.hava!=='acik'", sahne)
+        for deger in ("DAMLA=2600", "mapSize.set(1536,1536)", "GOK_BOY=256", "antialias:true", "Math.min(2,window.devicePixelRatio||1)", "GOLGE_ADIM=6"):
+            self.assertEqual(sahne.count(deger), 1, deger)
+        self.assertIn("const g=Math.max(0,Math.min(.1,(an-son)/1000));son=an;guncelle(t+g*hiz)", sablon)
+        # Aynı satırda "//" sonrası kod kalırsa sessizce kapanır: sahnede açıklamalar satır sonundadır.
+        for i, satir in enumerate(sahne.splitlines(), 1):
+            self.assertNotRegex(re.sub(r"'[^']*'", "''", satir), r"//.*[;{}]\s*$", f"akis-sahne.js:{i}")
+
     def test_cevrimdisi_ve_kisisiz(self):
         sablon = (ROOT / "assets/akis.html").read_text(encoding="utf-8") + (ROOT / "assets/akis-sahne.js").read_text(encoding="utf-8")
         for yasak in ("http:", "https:", "eval(", "fetch(", "XMLHttp", "WebSocket", "<link", "<iframe", " src=", "@import", "url("):
@@ -126,7 +161,7 @@ class Kayit(unittest.TestCase):
         """Kayıttaki serbest metin HTML'e yalnız kac() üzerinden girer."""
         sablon = (ROOT / "assets/akis.html").read_text(encoding="utf-8")
         for i, satir in enumerate(sablon.splitlines(), 1):
-            for m in re.finditer(r"innerHTML", satir):
+            for m in re.finditer(r"innerHTML|\byaz\(", satir):
                 for ad in re.findall(r"(?<!kac\()\b(?:V\.adlar\[[^\]]+\]|[a-z]\.ad\b|[a-z]\.metin\b)", satir[m.end():]):
                     self.fail(f"akis.html:{i} kaçışsız metin: {ad}")
 

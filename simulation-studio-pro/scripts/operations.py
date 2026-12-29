@@ -1,7 +1,6 @@
 """Gözlem ufku, tekil kaynak takvimleri ve öncelik kuralı bulunan yerel kuyruk."""
 from pathlib import Path
 import hashlib
-import json
 import re
 import reader
 from reader import check
@@ -103,13 +102,18 @@ def queue(model, policy):
                 max_wait=max((r["wait"] for r in trace), default=0), trace=trace)
 
 
-def compare(path, allow, synthetic):
+def read(path, allow, raw=None):
+    """Kuyruk dosyası. Döner: denetlenmiş model ve okunan baytlar. raw verilirse dosya açılmaz."""
     path = Path(path)
-    check(allow, "İZİN · Yerel işleme izni gerekli.")
-    check(path.suffix.lower()==".json" and path.is_file() and path.stat().st_size<=reader.MAX_BYTES,
-          "BOYUT · Küçük bir JSON kuyruk planı gerekli.")
-    raw = path.read_bytes()
-    model = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=reader.unique)
+    raw = reader.oku(path, allow, raw)
+    check(path.suffix.lower()==".json", "BİÇİM · JSON kuyruk planı gerekli.")
+    model = reader.json_oku(raw)
+    validate(model)
+    return model, raw
+
+
+def compare(path, allow, synthetic, raw=None):
+    model, raw = read(path, allow, raw)
     choices = [queue(model, name) for name in ("fifo","short")]
     a,b = choices
     def key(c):

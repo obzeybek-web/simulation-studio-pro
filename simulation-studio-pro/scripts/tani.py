@@ -31,8 +31,10 @@ SINIF = [  # İlk eşleşen geçerlidir. Alt sınıf üst sınıftan önce yazı
     (ArithmeticError, "SAYI", "Hesapta tanımsız bir işlem oluştu."),
     ((TypeError, KeyError, IndexError, AttributeError), "ALAN", "Beklenen alan veya tür bulunamadı."),
     (RuntimeError, "CALISMA", "Çalışma sırasında beklenmeyen durum oluştu."),
+    (KeyboardInterrupt, "KESILDI", "İşlem kullanıcı tarafından durduruldu."),
 ]
 _asama = ["komut"]
+_yer = {}  # Girdideki sıra: dosya, sayfa, satır, sütun. Yalnız sayı tutulur.
 
 
 def json_kacisi(hata):
@@ -47,6 +49,15 @@ codecs.register_error("ssp-json", json_kacisi)
 def asama(ad):
     """Şu an yürüyen aşama. Yalnız paketin kendi sabit adları yazılır."""
     _asama[0] = ad
+    _yer.clear()
+
+
+def yer(**no):
+    """Girdide durulan yer. Yalnız sıra numarası alır. Üst sıra değişince alttakiler silinir."""
+    adlar = ("dosya", "sayfa", "satir", "sutun")
+    for ad in adlar[min(map(adlar.index, no)):]:
+        _yer.pop(ad, None)
+    _yer.update({ad: int(v) for ad, v in no.items() if int(v) <= 1_048_576})  # Excel'in satır sınırı. Daha uzun sayı sıra değildir, kimlik veya telefon olabilir.
 
 
 def konumlar(hata):
@@ -64,8 +75,18 @@ def konumlar(hata):
     return list(dict.fromkeys(zincir))[-6:]
 
 
+def satirli_mi(metin):
+    """reader.py iletisi mi: sabit metnin arasında yalnız sıra numarası veya o dosyanın kendi sözü var. Başka modülün biçimlendirilmiş iletisi kimlik taşıyabilir."""
+    from reader import COLUMNS
+    agac = ast.parse((ROOT / "reader.py").read_bytes())
+    sozler = {s for x in ast.walk(agac) if isinstance(x, ast.Constant) and isinstance(x.value, str) for s in x.value.split() if s.isalpha()}
+    deger = r"(?:\d{1,7}|" + "|".join(sorted(sozler, key=len, reverse=True)) + ")"
+    kalip = ("".join(re.escape(p.value) if isinstance(p, ast.Constant) else deger for p in x.values) for x in ast.walk(agac) if isinstance(x, ast.JoinedStr))
+    return metin == "BAŞLIK · " + " | ".join(COLUMNS) or any(re.fullmatch(k, metin) for k in kalip)
+
+
 def sabit_ileti(hata, zincir):
-    """İleti, zincirdeki dosyalardan birinde aynen yazılı sabit metinse döner. Biçimlendirilmiş ileti girdi taşıyabilir, yazılmaz."""
+    """İleti, zincirdeki dosyalardan birinde aynen yazılı sabit metinse döner. Biçimlendirilmiş ileti girdi taşıyabilir, yazılmaz. Yalnız reader.py'nin satır numaralı iletileri ayrıdır."""
     metin = str(hata.args[0]) if isinstance(hata, ValueError) and len(hata.args) == 1 and type(hata.args[0]) is str else None
     if not metin:
         return None
@@ -76,20 +97,21 @@ def sabit_ileti(hata, zincir):
             continue
         if any(isinstance(x, ast.Constant) and x.value == metin for x in ast.walk(agac)):
             return metin
-    return None
+    return metin if any(ad == "reader.py" for ad, _ in zincir) and satirli_mi(metin) else None
 
 
 def tani(hata, args, surum):
     """Güvenli tanı kaydı. args'tan yalnız bilinen komut adı ve seçenek adları alınır, değerleri alınmaz."""
     ad, yardim = next(((ad, yardim) for tur, ad, yardim in SINIF if isinstance(hata, tur)), ("DIGER", "Beklenmeyen hata."))
-    zincir = konumlar(hata)
-    kaynak = (ROOT / "lab.py").read_text(encoding="utf-8") + "".join((ROOT / x).read_text(encoding="utf-8") for x in ("comparison.py", "erken_report.py", "yatirim_report.py"))
+    from onay import OnayHatasi
+    zincir, onay = konumlar(hata), isinstance(hata, OnayHatasi)
+    kaynak = (ROOT / "lab.py").read_text(encoding="utf-8") + "".join((ROOT / x).read_text(encoding="utf-8") for x in ("comparison.py", "erken_report.py", "firsat.py", "studio.py", "yatirim_report.py"))
     bilinen = lambda x: f'"{x}"' in kaynak or f"'{x}'" in kaynak
-    return dict(islem=ISLEM, kod=f"SSP-{_asama[0].upper()}-{ad}", asama=_asama[0], sinif=type(hata).__name__ if type(hata).__module__ in (
-        "builtins", "concurrent.futures.process", "json.decoder", "horizon") else "diğer", neden=sabit_ileti(hata, zincir) or yardim,
+    return dict(islem=ISLEM, kod=hata.kod if onay else f"SSP-{_asama[0].upper()}-{ad}", asama=_asama[0], sinif=type(hata).__name__ if type(hata).__module__ in (
+        "builtins", "concurrent.futures.process", "json.decoder", "horizon", "onay") else "diğer", neden=str(hata) if onay else sabit_ileti(hata, zincir) or yardim,
         konum=[f"{ad}:{no}" for ad, no in zincir], komut=args[0] if args and re.fullmatch(r"[a-z-]{2,24}", args[0]) and bilinen(args[0]) else None,
         secenekler=sorted({x for x in args if re.fullmatch(r"--[a-z-]{2,24}", x) and bilinen(x)}), surum=surum,
-        python=platform.python_version(), sistem=platform.system())
+        python=platform.python_version(), sistem=platform.system(), **({"yer": dict(_yer)} if _yer else {}))
 
 
 def ayir(args):
@@ -120,7 +142,22 @@ def yaz(t, yol):
 def metin(t, kayit):
     """stderr'e yazılan özet. kayit: None (istenmedi), True (yazıldı) veya False (yazılamadı)."""
     satir = [f"Neden: {t['neden']}"] if t["neden"] else []
+    if t.get("yer"):
+        satir.append("Yer: " + ", ".join(f"{v}. {dict(satir='satır', sutun='sütun').get(k, k)}" for k, v in t["yer"].items()))
     satir.append(f"Tanı: {t['kod']} · aşama {t['asama']} · sınıf {t['sinif']} · işlem {t['islem']}" + (f" · konum {' > '.join(t['konum'])}" if t["konum"] else ""))
     satir.append({None: "Aynı tanıyı dosyaya almak için komuta --tani-kaydi YENI_DOSYA.json ekleyin. Girdi, yol ve seçenek değeri yazılmaz.",
                   True: "Tanı kaydı verdiğiniz dosyaya yazıldı.", False: "Tanı kaydı yazılamadı. Yeni bir yerel .json adı verin."}[kayit])
     return "\n".join(satir)
+
+
+def rapor(hata, args, surum, kayit=None, yerel=False):
+    """Döner: çıkış kodu, stderr metni ve hata kodu. Yalnız yerel kipte metin yalnız koddur. İstenen tanı dosyası burada yazılır."""
+    if isinstance(hata, KeyboardInterrupt):
+        kod = f"SSP-{_asama[0].upper()}-KESILDI"
+        return 130, kod + "\n" if yerel else "İşlem kullanıcı tarafından durduruldu.\n", kod
+    t = tani(hata, args, surum)
+    ozet = metin(t, None if kayit is None else yaz(t, kayit))
+    ilk = ("İsteğe bağlı paket eksik. Belge ve çözücü bağımlılıkları için references/yenilikler.md dosyasını denetleyin." if isinstance(hata, ImportError) else
+           "İşlem durdu." if t["kod"].startswith("SSP-ONAY-") else
+           "İşlem durdu. " + ("Girdi, paket veya çıktı adını doğrulayın." if type(hata) != ValueError else "Komutun birimlerini, yetkiyi, dosya türünü ve alanları doğrulayın."))
+    return 2 if isinstance(hata, ESKI) else 1, t["kod"] + "\n" if yerel else ilk + "\n" + ozet + "\n", t["kod"]

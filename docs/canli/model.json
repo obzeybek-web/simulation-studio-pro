@@ -1,0 +1,142 @@
+{
+  "sema": "model-sonuc-1",
+  "komut": "canli",
+  "okuma": [
+    "Kabul peronu: 1 adet, hep açık.",
+    "Onarım holü: 2 adet, hep açık.",
+    "Ek hol: 1 adet, açık olduğu dakikalar (koşunun başından) 480–1200, toplam 12 saat; 1440 dakikada bir (1 gün) yinelenir.",
+    "Kabul (1. aşama): işi Kabul peronu yapar.",
+    "Kabul kuyruğu: bekleyen sayısı sınırsız.",
+    "Onarım (2. aşama): işi Onarım holü ya da Ek hol yapar, biri yeter.",
+    "Onarım kuyruğu: bekleyen sayısı sınırsız.",
+    "Lokomotif: Ortalama 90 dakikada bir gelir (günde 16), aralıklar üstel.",
+    "Lokomotif: İlk geliş bir aralık sonradır.",
+    "Lokomotif, Kabul: iş süresi ortalama 20 dakika, üstel dağılır.",
+    "Lokomotif, Onarım: iş süresi ortalama 100 dakika (yaklaşık 1,667 saat), üstel dağılır.",
+    "Lokomotif: Önceliği 1. Küçük sayı önce alınır, başlamış iş kesilmez.",
+    "Lokomotif: Beklemekten vazgeçmez.",
+    "Vagon: Ortalama 120 dakikada bir gelir (günde 12), aralıklar üstel.",
+    "Vagon: İlk geliş bir aralık sonradır.",
+    "Vagon, Kabul: iş süresi ortalama 15 dakika, üstel dağılır.",
+    "Vagon, Onarım: iş süresi ortalama 80 dakika (yaklaşık 1,333 saat), üstel dağılır.",
+    "Vagon: Önceliği 1. Küçük sayı önce alınır, başlamış iş kesilmez.",
+    "Vagon: Beklemekten vazgeçmez.",
+    "Kuyruk kuralı: aynı öncelikte önce gelen önce.",
+    "Eşitlikte listede önce yazılan iş önce alınır.",
+    "Vardiya bitince başlanan iş tamamlanır.",
+    "Koşu 7200 dakika (5 gün) sürer.",
+    "Isınma 0 dakika: bütün işler sonuca sayılır.",
+    "Koşu 100 kez yapılır, her birinde rastgele değerler değişir.",
+    "Karşılaştırılan seçenekler: Onarım holü adedi 1, 2 ve 3.",
+    "Ölçü: ortalama bekleme.",
+    "Ölçü: beklemesi eşiği aşanların payı (eşik 240 dakika (4 saat)).",
+    "Amaç, en küçük olması istenen: ortalama bekleme."
+  ],
+  "belirli": false,
+  "varsayim": [],
+  "secenekler": [
+    {
+      "no": 1,
+      "deger": 1,
+      "kisitlar": [],
+      "olculer": [
+        {
+          "ad": "bekleme_ort",
+          "tur": null,
+          "kaynak": null,
+          "esik": null,
+          "ort": 625.775938,
+          "aralik": [
+            568.796124,
+            682.755752
+          ]
+        },
+        {
+          "ad": "asan_pay",
+          "tur": null,
+          "kaynak": null,
+          "esik": 240,
+          "ort": 0.731206,
+          "aralik": [
+            0.695614,
+            0.766799
+          ]
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "deger": 2,
+      "kisitlar": [],
+      "olculer": [
+        {
+          "ad": "bekleme_ort",
+          "tur": null,
+          "kaynak": null,
+          "esik": null,
+          "ort": 65.81675,
+          "aralik": [
+            58.784662,
+            72.848838
+          ]
+        },
+        {
+          "ad": "asan_pay",
+          "tur": null,
+          "kaynak": null,
+          "esik": 240,
+          "ort": 0.063401,
+          "aralik": [
+            0.047892,
+            0.07891
+          ]
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "deger": 3,
+      "kisitlar": [],
+      "olculer": [
+        {
+          "ad": "bekleme_ort",
+          "tur": null,
+          "kaynak": null,
+          "esik": null,
+          "ort": 20.204504,
+          "aralik": [
+            18.336249,
+            22.07276
+          ]
+        },
+        {
+          "ad": "asan_pay",
+          "tur": null,
+          "kaynak": null,
+          "esik": 240,
+          "ort": 0.00283,
+          "aralik": [
+            0.000583,
+            0.005078
+          ]
+        }
+      ]
+    }
+  ],
+  "oneri": {
+    "no": 3,
+    "neden": "secildi",
+    "fark": {
+      "rakip": 2,
+      "ort": 45.612246,
+      "aralik": [
+        40.000111,
+        51.22438
+      ],
+      "kesin": true
+    }
+  },
+  "iz": [],
+  "iz_kalan": 0,
+  "sinir": "Sonuç yalnız onaylanan modele aittir, sahadaki ölçümün yerine geçmez. Rastgele modelde aralıklar yalnız tekrar sayısından gelen %95 belirsizliği gösterir, girdilerin doğruluğunu göstermez."
+}
